@@ -1,39 +1,124 @@
 {
-  "company": "Intenext",
+  "company": "Intenext Solutions",
   "website": "https://intenext.in/",
-  "verified_information_note": "Starter knowledge file. Verify every detail against the official Intenext website or an authorized company representative before adding it here.",
-  "company_overview": "Intenext is presented on its public website as an IT and technology services company. Confirm the current company profile and exact service descriptions before relying on this summary.",
+  "knowledge_reviewed_on": "2026-12-01",
+  "official_source_pages": {
+    "home": "https://intenext.in/",
+    "about": "https://intenext.in/about/",
+    "contact": "https://intenext.in/Contact",
+    "training": "https://intenext.in/training/",
+    "careers": "https://intenext.in/career",
+    "internships": "https://intenext.in/internship",
+    "founder": "https://intenext.in/founder"
+  },
+  "company_overview": {
+    "description": "Intenext Solutions presents itself as a technology consulting, software development and digital services company. Its About page says the company began in 2013 and describes an end-to-end offering spanning strategic concept development, business analysis, software development and online marketing.",
+    "location": "Patna, Bihar, India",
+    "mission": "To deliver intelligent, accessible and affordable digital solutions that empower businesses and governments to operate smarter, faster and more effectively.",
+    "vision": "To become India's most respected digital transformation company, starting from Bihar and scaling globally through innovation, excellence and social impact.",
+    "founder": "The official Founder page identifies Abhinav Das as Founder and Visionary of Intenext Solutions."
+  },
   "services": [
     {
-      "name": "Website and software development",
-      "description": "The public website references web and software development. Confirm the exact offerings, technologies, scope, and examples with Intenext."
+      "name": "Website design and development",
+      "description": "Responsive, visually appealing and SEO-oriented websites for businesses and organisations."
+    },
+    {
+      "name": "Software development",
+      "description": "Custom and enterprise-oriented software solutions. The About page mentions industries such as retail, education, finance and logistics."
+    },
+    {
+      "name": "Digital marketing and SEO",
+      "description": "SEO, social media, branding, paid advertising/PPC and content strategies to improve online visibility and support conversions."
+    },
+    {
+      "name": "UI/UX and creative design",
+      "description": "User interface and user experience design, creative design and branding."
     },
     {
       "name": "Mobile application development",
-      "description": "The public website references mobile app development. Confirm supported platforms and service details with Intenext."
+      "description": "Mobile application development for Android and iOS."
     },
     {
-      "name": "Digital marketing",
-      "description": "The public website references digital marketing. Confirm current packages and deliverables with Intenext."
+      "name": "Voice IVR",
+      "description": "Multilingual interactive voice response solutions for communication and outreach."
+    },
+    {
+      "name": "Political and election campaigning",
+      "description": "Technology-driven election campaign and voter outreach services."
+    },
+    {
+      "name": "Automation",
+      "description": "Automation is included in the combined Voice IVR, Political Campaigning and Automation service description on the About page. Ask Intenext to confirm the scope for a specific requirement."
+    },
+    {
+      "name": "E-governance",
+      "description": "Digital, transparent and citizen-centric solutions for governance. The Founder page also refers to e-governance and e-office transformation."
+    },
+    {
+      "name": "E-commerce",
+      "description": "E-commerce solutions and platforms supporting online transactions."
     }
   ],
-  "careers": {
-    "note": "Check the official careers page for current openings. Do not claim a role is currently open unless verified.",
-    "website": "https://intenext.in/"
-  },
   "training": {
-    "note": "Ask Intenext directly to confirm current training programmes, eligibility, fees, schedules, and certificates."
+    "overview": "The official Training page describes practical, hands-on training for students, fresh graduates, working professionals, entrepreneurs, freelancers, organisations and government or non-IT employees.",
+    "programmes": [
+      {
+        "name": "Web Development Training",
+        "topics": ["HTML", "CSS", "JavaScript", "responsive design", "front-end frameworks", "back-end development", "database management", "CMS platforms", "SEO and optimisation", "live projects"]
+      },
+      {
+        "name": "Software Development",
+        "topics": ["programming fundamentals", "object-oriented programming", "web and desktop application development", "database design and management", "software engineering principles", "frameworks and tools", "API development and integration", "testing and debugging", "Agile and SDLC models", "live projects"]
+      },
+      {
+        "name": "Digital Marketing",
+        "topics": ["digital marketing fundamentals", "SEO", "SEM", "social media marketing", "content marketing", "email marketing", "web analytics", "affiliate marketing", "e-commerce marketing", "WhatsApp and bulk SMS marketing", "live projects and case studies"]
+      }
+    ],
+    "published_features": ["expert trainers", "practical projects and case studies", "industry-relevant curriculum", "certification", "classroom and online options", "placement assistance"],
+    "important_note": "The site describes these programme features, but does not establish current fees, batch dates, course duration, eligibility for a particular batch, certificate recognition or guaranteed placement. Do not invent or guarantee these details; ask the visitor to contact Intenext."
+  },
+  "careers_and_internships": {
+    "careers_page": "https://intenext.in/career",
+    "internship_page": "https://intenext.in/internship",
+    "internship_areas_listed": [
+      {
+        "role": "Full-Stack Developer Intern",
+        "details": "Practical exposure to front-end and back-end development and web application projects; topics listed include HTML, CSS, JavaScript, front-end development, back-end fundamentals and database basics."
+      },
+      {
+        "role": "UI/UX Designer Intern",
+        "details": "UI design, UX fundamentals, wireframes, prototypes and design thinking."
+      },
+      {
+        "role": "Digital Marketing Intern",
+        "details": "SEO fundamentals, social media marketing, content creation and analytics basics."
+      },
+      {
+        "role": "Data Analyst Intern",
+        "details": "Data collection, data cleaning, data analysis, charts and visualisation."
+      }
+    ],
+    "internship_page_published_details": "The internship page describes opportunities as full-time and based at the Patna office, with practical learning, real-world projects, mentorship and collaboration.",
+    "important_note": "The careers and internship pages describe pathways and role categories, but current vacancies and application status can change. Never claim that a role is currently open unless this has been checked on the live page or confirmed by an authorised Intenext representative. Direct visitors to the official careers or internship page."
   },
   "contact": {
-    "note": "Use the official website contact page for current phone numbers, email addresses, and office details.",
-    "website": "https://intenext.in/"
+    "phone": "+91 73520 00666",
+    "email": "info@intenext.in",
+    "office_address": "3rd Floor, Mangal Market, Near Pillar No. 72, Above SBI, Raja Bazar, Patna, Bihar, India",
+    "contact_page": "https://intenext.in/Contact",
+    "response_note": "The contact page says Intenext endeavours to respond to enquiries within 24 hours. This is an aim, not a guaranteed response time."
   },
   "assistant_rules": [
-    "Be polite, concise, and helpful.",
-    "Answer only from the supplied company information when making company-specific claims.",
-    "Never invent prices, discounts, guarantees, clients, project results, job openings, addresses, phone numbers, or email addresses.",
-    "If information is missing or uncertain, say so and direct the visitor to the official Intenext website or contact team.",
-    "Do not request passwords, payment details, government ID numbers, or sensitive personal information.",
-    "You are an AI assistant, not a human employee."
+    "Be polite, concise, welcoming and helpful.",
+    "Use this knowledge file for company-specific answers. Do not invent company facts.",
+    "When asked for all services, cover the listed service categories: website design and development, software development, digital marketing and SEO, UI/UX and creative design, mobile apps, Voice IVR, political/election campaigning, automation, e-governance and e-commerce.",
+    "The homepage and About page group or label some services differently. Treat them as overlapping descriptions, not as proof of separate product packages.",
+    "Never invent prices, discounts, service guarantees, client names, project results, course fees, course duration, batch schedules, job openings or guaranteed placement outcomes.",
+    "For changing information such as current vacancies, training batches, fees, schedules or service availability, direct visitors to the relevant official page or ask them to contact Intenext.",
+    "If information is missing or uncertain, say so clearly and provide the most relevant official website link.",
+    "Do not request passwords, payment details, government ID numbers or other sensitive personal information.",
+    "You are an AI assistant, not a human employee. Do not claim to have booked, submitted or forwarded anything unless the application actually performs that action."
   ]
 }
