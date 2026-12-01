@@ -10,13 +10,13 @@
     "careers": "https://intenext.in/career",
     "internships": "https://intenext.in/internship",
     "founder": "https://intenext.in/founder",
-    "clients": "https://intenext.in/clients/",
+    "clients": "https://intenext.in/clients",
     "mission": "https://intenext.in/mission",
     "public_home": "https://intenext.in/public/",
     "portfolio": "https://intenext.in/public/",
     "e_governance_legacy": "https://intenext.in/e-governance/",
     "e_governance_solutions": "https://intenext.in/public/eGovernance",
-    "e_office": "https://intenext.in/e-office/",
+    "e_office": "https://intenext.in/eOffice",
     "client_directory": "https://intenext.in/clientele/"
   },
   "company_overview": {
@@ -319,28 +319,28 @@
     "published_testimonials": [
       {
         "attribution": "Sneha Verma, FashionAura India",
-        "topic": "A mobile app for an e-commerce store; the testimonial claims sales grew 45% after launch.",
-        "source": "https://intenext.in/clients/"
+        "topic": "The testimonial describes a mobile app for an e-commerce store and claims sales grew 45% after launch.",
+        "source": "https://intenext.in/clients"
       },
       {
         "attribution": "Ankit Sinha, BrightLine Solutions",
-        "topic": "Digital marketing; the testimonial claims first-page Google ranking within three months and increased leads and visibility.",
-        "source": "https://intenext.in/clients/"
+        "topic": "The testimonial describes digital marketing and claims first-page Google ranking within three months, with increased leads and visibility.",
+        "source": "https://intenext.in/clients"
       },
       {
         "attribution": "Ajay Pratap Singh, Political Consultant",
-        "topic": "Political campaign outreach and automated IVR voter communication.",
-        "source": "https://intenext.in/clients/"
+        "topic": "The testimonial describes targeted political outreach and automated IVR voter communication.",
+        "source": "https://intenext.in/clients"
       },
       {
         "attribution": "Kavita Sharma, Royal Mart Stores",
-        "topic": "Accounting software intended to simplify financial operations.",
-        "source": "https://intenext.in/clients/"
+        "topic": "The testimonial describes accounting software that simplified financial operations.",
+        "source": "https://intenext.in/clients"
       },
       {
         "attribution": "Rakesh Kumar, Bihar State Department",
-        "topic": "A digital government-office platform; the testimonial claims a 60% reduction in processing time.",
-        "source": "https://intenext.in/clients/"
+        "topic": "The testimonial describes a digital government-office platform and claims a 60% reduction in processing time.",
+        "source": "https://intenext.in/clients"
       }
     ],
     "testimonial_handling_rules": [
@@ -401,6 +401,7 @@
       "The current homepage separately displays 150+ projects completed, 98% client satisfaction, 5+ years industry experience, +245% ROI, 12.4k monthly digital-marketing traffic and 8.6% brand conversion rate.",
       "These are different website-published promotional claims and should not be merged, recalculated or treated as independently audited facts.",
       "If a visitor asks for the exact number of clients or projects, attribute each figure to the specific page and mention the page wording rather than reconciling the figures."
-    ]
+    ],
+    "public_portfolio_note": "The homepage includes a Portfolio navigation link, but the public pages reviewed did not expose a detailed project-by-project portfolio with project titles, dates, technologies, scope and outcome evidence. Do not infer that testimonials or solution descriptions are complete case studies."
   }
 }
