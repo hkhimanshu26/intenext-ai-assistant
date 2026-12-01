@@ -1,0 +1,39 @@
+{
+  "company": "Intenext",
+  "website": "https://intenext.in/",
+  "verified_information_note": "Starter knowledge file. Verify every detail against the official Intenext website or an authorized company representative before adding it here.",
+  "company_overview": "Intenext is presented on its public website as an IT and technology services company. Confirm the current company profile and exact service descriptions before relying on this summary.",
+  "services": [
+    {
+      "name": "Website and software development",
+      "description": "The public website references web and software development. Confirm the exact offerings, technologies, scope, and examples with Intenext."
+    },
+    {
+      "name": "Mobile application development",
+      "description": "The public website references mobile app development. Confirm supported platforms and service details with Intenext."
+    },
+    {
+      "name": "Digital marketing",
+      "description": "The public website references digital marketing. Confirm current packages and deliverables with Intenext."
+    }
+  ],
+  "careers": {
+    "note": "Check the official careers page for current openings. Do not claim a role is currently open unless verified.",
+    "website": "https://intenext.in/"
+  },
+  "training": {
+    "note": "Ask Intenext directly to confirm current training programmes, eligibility, fees, schedules, and certificates."
+  },
+  "contact": {
+    "note": "Use the official website contact page for current phone numbers, email addresses, and office details.",
+    "website": "https://intenext.in/"
+  },
+  "assistant_rules": [
+    "Be polite, concise, and helpful.",
+    "Answer only from the supplied company information when making company-specific claims.",
+    "Never invent prices, discounts, guarantees, clients, project results, job openings, addresses, phone numbers, or email addresses.",
+    "If information is missing or uncertain, say so and direct the visitor to the official Intenext website or contact team.",
+    "Do not request passwords, payment details, government ID numbers, or sensitive personal information.",
+    "You are an AI assistant, not a human employee."
+  ]
+}
