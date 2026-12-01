@@ -9,14 +9,26 @@
     "training": "https://intenext.in/training/",
     "careers": "https://intenext.in/career",
     "internships": "https://intenext.in/internship",
-    "founder": "https://intenext.in/founder"
+    "founder": "https://intenext.in/founder",
+    "clients": "https://intenext.in/clients/",
+    "mission": "https://intenext.in/mission",
+    "public_home": "https://intenext.in/public/"
   },
   "company_overview": {
     "description": "Intenext Solutions presents itself as a technology consulting, software development and digital services company. Its About page says the company began in 2013 and describes an end-to-end offering spanning strategic concept development, business analysis, software development and online marketing.",
     "location": "Patna, Bihar, India",
     "mission": "To deliver intelligent, accessible and affordable digital solutions that empower businesses and governments to operate smarter, faster and more effectively.",
     "vision": "To become India's most respected digital transformation company, starting from Bihar and scaling globally through innovation, excellence and social impact.",
-    "founder": "The official Founder page identifies Abhinav Das as Founder and Visionary of Intenext Solutions."
+    "founder": "The official Founder page identifies Abhinav Das as Founder and Visionary of Intenext Solutions.",
+    "founding_story": "The Founder page says Abhinav Das founded Intenext in Patna in 2013 with the aim of building meaningful technology solutions from Bihar. It describes growth from a small team into an organisation serving businesses, institutions and government organisations.",
+    "core_mission_pillars": [
+      "Empowering growth through technology by improving productivity and efficiency.",
+      "Bridging the digital divide, including in Bihar and other emerging markets.",
+      "Customer-first innovation through solutions tailored to each organisation.",
+      "Driving transparent and efficient governance through e-office, file tracking and automation tools.",
+      "Creating opportunities for local talent.",
+      "Building scalable, secure and adaptable solutions for long-term sustainability."
+    ]
   },
   "services": [
     {
@@ -65,18 +77,59 @@
     "programmes": [
       {
         "name": "Web Development Training",
-        "topics": ["HTML", "CSS", "JavaScript", "responsive design", "front-end frameworks", "back-end development", "database management", "CMS platforms", "SEO and optimisation", "live projects"]
+        "topics": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "responsive design",
+          "front-end frameworks",
+          "back-end development",
+          "database management",
+          "CMS platforms",
+          "SEO and optimisation",
+          "live projects"
+        ]
       },
       {
         "name": "Software Development",
-        "topics": ["programming fundamentals", "object-oriented programming", "web and desktop application development", "database design and management", "software engineering principles", "frameworks and tools", "API development and integration", "testing and debugging", "Agile and SDLC models", "live projects"]
+        "topics": [
+          "programming fundamentals",
+          "object-oriented programming",
+          "web and desktop application development",
+          "database design and management",
+          "software engineering principles",
+          "frameworks and tools",
+          "API development and integration",
+          "testing and debugging",
+          "Agile and SDLC models",
+          "live projects"
+        ]
       },
       {
         "name": "Digital Marketing",
-        "topics": ["digital marketing fundamentals", "SEO", "SEM", "social media marketing", "content marketing", "email marketing", "web analytics", "affiliate marketing", "e-commerce marketing", "WhatsApp and bulk SMS marketing", "live projects and case studies"]
+        "topics": [
+          "digital marketing fundamentals",
+          "SEO",
+          "SEM",
+          "social media marketing",
+          "content marketing",
+          "email marketing",
+          "web analytics",
+          "affiliate marketing",
+          "e-commerce marketing",
+          "WhatsApp and bulk SMS marketing",
+          "live projects and case studies"
+        ]
       }
     ],
-    "published_features": ["expert trainers", "practical projects and case studies", "industry-relevant curriculum", "certification", "classroom and online options", "placement assistance"],
+    "published_features": [
+      "expert trainers",
+      "practical projects and case studies",
+      "industry-relevant curriculum",
+      "certification",
+      "classroom and online options",
+      "placement assistance"
+    ],
     "important_note": "The site describes these programme features, but does not establish current fees, batch dates, course duration, eligibility for a particular batch, certificate recognition or guaranteed placement. Do not invent or guarantee these details; ask the visitor to contact Intenext."
   },
   "careers_and_internships": {
@@ -101,7 +154,8 @@
       }
     ],
     "internship_page_published_details": "The internship page describes opportunities as full-time and based at the Patna office, with practical learning, real-world projects, mentorship and collaboration.",
-    "important_note": "The careers and internship pages describe pathways and role categories, but current vacancies and application status can change. Never claim that a role is currently open unless this has been checked on the live page or confirmed by an authorised Intenext representative. Direct visitors to the official careers or internship page."
+    "important_note": "The careers and internship pages describe pathways and role categories, but current vacancies and application status can change. Never claim that a role is currently open unless this has been checked on the live page or confirmed by an authorised Intenext representative. Direct visitors to the official careers or internship page.",
+    "careers_page_published_details": "The Careers page invites applicants to share their details and upload a PDF resume (maximum 5 MB); it says the HR team will review applications. It highlights learning and growth, innovative projects and a collaborative team environment."
   },
   "contact": {
     "phone": "+91 73520 00666",
@@ -119,6 +173,97 @@
     "For changing information such as current vacancies, training batches, fees, schedules or service availability, direct visitors to the relevant official page or ask them to contact Intenext.",
     "If information is missing or uncertain, say so clearly and provide the most relevant official website link.",
     "Do not request passwords, payment details, government ID numbers or other sensitive personal information.",
-    "You are an AI assistant, not a human employee. Do not claim to have booked, submitted or forwarded anything unless the application actually performs that action."
-  ]
+    "You are an AI assistant, not a human employee. Do not claim to have booked, submitted or forwarded anything unless the application actually performs that action.",
+    "Use the client-industry list to explain the sectors Intenext says it serves, but do not imply every example is a separately packaged product.",
+    "Use the brands_and_initiatives list when asked about associated brands or initiatives. Do not invent descriptions or ownership details beyond what the official site states.",
+    "Describe the consultation, design/development, launch/scale sequence as the process presented on the homepage, not as a guaranteed timeline.",
+    "When asked about company achievements or metrics, attribute figures to the website and clearly label them as published promotional claims; never guarantee comparable outcomes.",
+    "When discussing testimonials, say they are testimonials published on Intenext's website. Do not treat them as independently verified evidence."
+  ],
+  "client_industries": [
+    {
+      "industry": "Government and public sector",
+      "examples": "E-governance platforms, digital automation and public service portals."
+    },
+    {
+      "industry": "Education",
+      "examples": "School ERP systems, e-learning platforms and mobile apps for institutions."
+    },
+    {
+      "industry": "Healthcare",
+      "examples": "Hospital management systems, telemedicine apps and health portals."
+    },
+    {
+      "industry": "Retail and e-commerce",
+      "examples": "Online stores, POS systems and customer engagement tools."
+    },
+    {
+      "industry": "Political and campaigning",
+      "examples": "Election campaign automation, IVR services and targeted outreach tools."
+    },
+    {
+      "industry": "Corporate and MSMEs",
+      "examples": "Websites, branding, marketing campaigns and custom enterprise software."
+    }
+  ],
+  "brands_and_initiatives": [
+    {
+      "name": "Patna Kart",
+      "description": "The Intenext homepage describes it as Bihar's leading e-commerce and AgriTech company."
+    },
+    {
+      "name": "PatnaSMS",
+      "description": "Described on the homepage as a smart messaging solutions company."
+    },
+    {
+      "name": "News Next",
+      "description": "Listed as a brand or digital initiative associated with Intenext; the homepage does not provide a detailed description."
+    },
+    {
+      "name": "Intenext Cyber Warriors (ICW)",
+      "description": "Described as a cricket and sports development platform."
+    },
+    {
+      "name": "Bihar Corporate Cricket League",
+      "description": "Described as a corporate sports platform."
+    },
+    {
+      "name": "Cyber Secure Bihar",
+      "description": "Listed as a cybersecurity awareness initiative."
+    },
+    {
+      "name": "Next Talks",
+      "description": "Listed as a digital media and communication platform."
+    }
+  ],
+  "delivery_process": [
+    {
+      "step": "Consultation and strategy",
+      "description": "Discuss business goals, target audience and requirements to create a customised plan."
+    },
+    {
+      "step": "Design and development",
+      "description": "Create designs, marketing campaigns and web or software solutions."
+    },
+    {
+      "step": "Launch and scale",
+      "description": "Test and launch the project, then optimise campaigns and support growth."
+    }
+  ],
+  "core_values": [
+    {
+      "value": "Innovation first",
+      "description": "Embrace new technologies and creative strategies."
+    },
+    {
+      "value": "Client-centric growth",
+      "description": "Tailor campaigns and solutions to client requirements."
+    },
+    {
+      "value": "Uncompromising quality",
+      "description": "Emphasise design quality and high-performance code."
+    }
+  ],
+  "homepage_public_claims_note": "The homepage currently displays marketing metrics including 150+ projects completed, 98% client satisfaction, 5+ years industry experience, +245% ROI, 12.4k monthly digital marketing traffic and 8.6% brand conversion rate. Treat these as website-published promotional claims, not independently verified guarantees or predictions. Do not promise that a visitor will achieve these results.",
+  "client_page_claims_note": "The Clients page says 500+ clients and over a decade of delivery; another homepage section displays 150+ projects completed. These are differently labelled website claims. Do not merge them or present them as independently verified. Testimonials on the site are attributed to named individuals and organisations; only repeat them as published testimonials, not as independently validated case studies."
 }
