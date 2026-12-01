@@ -12,7 +12,12 @@
     "founder": "https://intenext.in/founder",
     "clients": "https://intenext.in/clients/",
     "mission": "https://intenext.in/mission",
-    "public_home": "https://intenext.in/public/"
+    "public_home": "https://intenext.in/public/",
+    "portfolio": "https://intenext.in/public/",
+    "e_governance_legacy": "https://intenext.in/e-governance/",
+    "e_governance_solutions": "https://intenext.in/public/eGovernance",
+    "e_office": "https://intenext.in/e-office/",
+    "client_directory": "https://intenext.in/clientele/"
   },
   "company_overview": {
     "description": "Intenext Solutions presents itself as a technology consulting, software development and digital services company. Its About page says the company began in 2013 and describes an end-to-end offering spanning strategic concept development, business analysis, software development and online marketing.",
@@ -178,7 +183,12 @@
     "Use the brands_and_initiatives list when asked about associated brands or initiatives. Do not invent descriptions or ownership details beyond what the official site states.",
     "Describe the consultation, design/development, launch/scale sequence as the process presented on the homepage, not as a guaranteed timeline.",
     "When asked about company achievements or metrics, attribute figures to the website and clearly label them as published promotional claims; never guarantee comparable outcomes.",
-    "When discussing testimonials, say they are testimonials published on Intenext's website. Do not treat them as independently verified evidence."
+    "When discussing testimonials, say they are testimonials published on Intenext's website. Do not treat them as independently verified evidence.",
+    "Distinguish a named client, a service category, a described solution, a brand/initiative and an individual case study; they are not interchangeable.",
+    "Only name BPSC, Education Office, Industry Department and PERD as labels displayed under 'Our Client' on the legacy E-Governance page; do not infer contract scope or expand abbreviations without a source.",
+    "Client testimonials are self-published website testimonials. Attribute them as such and never present their claimed outcomes as independently verified or guaranteed.",
+    "If asked for portfolio projects or case studies, explain the limits of the publicly accessible portfolio information and offer the official Portfolio or Clients page rather than fabricating project titles, technologies, dates or results.",
+    "Describe E-Office, e-governance, workflow, employee appraisal, portfolio management, health and family services, education management, performance tracking and e-waste management as publicly described solution areas, not automatically as named completed client projects."
   ],
   "client_industries": [
     {
@@ -265,5 +275,132 @@
     }
   ],
   "homepage_public_claims_note": "The homepage currently displays marketing metrics including 150+ projects completed, 98% client satisfaction, 5+ years industry experience, +245% ROI, 12.4k monthly digital marketing traffic and 8.6% brand conversion rate. Treat these as website-published promotional claims, not independently verified guarantees or predictions. Do not promise that a visitor will achieve these results.",
-  "client_page_claims_note": "The Clients page says 500+ clients and over a decade of delivery; another homepage section displays 150+ projects completed. These are differently labelled website claims. Do not merge them or present them as independently verified. Testimonials on the site are attributed to named individuals and organisations; only repeat them as published testimonials, not as independently validated case studies."
+  "client_page_claims_note": "The Clients page says 500+ clients and over a decade of delivery; another homepage section displays 150+ projects completed. These are differently labelled website claims. Do not merge them or present them as independently verified. Testimonials on the site are attributed to named individuals and organisations; only repeat them as published testimonials, not as independently validated case studies.",
+  "portfolio_and_client_information": {
+    "portfolio_page_status": "The current public homepage links to a Portfolio section and a View Our Work action, but the accessible page content reviewed does not expose a detailed, itemised case-study catalogue with project names, dates, screenshots, technologies, or independently verifiable outcomes. Do not invent a project list.",
+    "published_client_categories": [
+      "Startups and small or medium enterprises",
+      "Large enterprises",
+      "Government bodies and public-sector organisations"
+    ],
+    "client_page_industry_categories": [
+      {
+        "industry": "Government and public sector",
+        "published_examples": "E-governance platforms, digital automation and public-service portals."
+      },
+      {
+        "industry": "Education",
+        "published_examples": "School ERP systems, e-learning platforms and mobile apps for institutions."
+      },
+      {
+        "industry": "Healthcare",
+        "published_examples": "Hospital management systems, telemedicine apps and health portals."
+      },
+      {
+        "industry": "Retail and e-commerce",
+        "published_examples": "Online stores, POS systems and customer-engagement tools."
+      },
+      {
+        "industry": "Political and campaigning",
+        "published_examples": "Election campaign automation, IVR services and targeted outreach tools."
+      },
+      {
+        "industry": "Corporate and MSMEs",
+        "published_examples": "Websites, branding, marketing campaigns and custom enterprise software."
+      }
+    ],
+    "named_organisations_displayed_under_our_client_on_e_governance_page": [
+      "BPSC",
+      "Education Office",
+      "Industry Department",
+      "PERD"
+    ],
+    "client_name_caution": "The legacy E-Governance page visibly lists BPSC, Education Office, Industry Department and PERD under 'Our Client'. Preserve the displayed labels as written. Do not expand PERD, infer contract details, or claim a specific project was delivered to any named organisation unless an official source explicitly connects that organisation to that project.",
+    "published_testimonials": [
+      {
+        "attribution": "Sneha Verma, FashionAura India",
+        "topic": "A mobile app for an e-commerce store; the testimonial claims sales grew 45% after launch.",
+        "source": "https://intenext.in/clients/"
+      },
+      {
+        "attribution": "Ankit Sinha, BrightLine Solutions",
+        "topic": "Digital marketing; the testimonial claims first-page Google ranking within three months and increased leads and visibility.",
+        "source": "https://intenext.in/clients/"
+      },
+      {
+        "attribution": "Ajay Pratap Singh, Political Consultant",
+        "topic": "Political campaign outreach and automated IVR voter communication.",
+        "source": "https://intenext.in/clients/"
+      },
+      {
+        "attribution": "Kavita Sharma, Royal Mart Stores",
+        "topic": "Accounting software intended to simplify financial operations.",
+        "source": "https://intenext.in/clients/"
+      },
+      {
+        "attribution": "Rakesh Kumar, Bihar State Department",
+        "topic": "A digital government-office platform; the testimonial claims a 60% reduction in processing time.",
+        "source": "https://intenext.in/clients/"
+      }
+    ],
+    "testimonial_handling_rules": [
+      "Introduce these only as testimonials published on Intenext's own website, not independently verified case studies.",
+      "Do not present testimonial performance figures as guaranteed, typical or independently audited results.",
+      "The Clients page repeats several testimonials in its page text; do not count repeated copies as separate clients or projects.",
+      "If asked for project case studies, explain that the public site provides service descriptions, client-industry examples and testimonials, but does not provide enough detail for a complete verified case-study catalogue."
+    ],
+    "publicly_described_solution_examples_not_individual_case_studies": [
+      {
+        "solution": "E-Office",
+        "details": "Digital office processes, document management, file storage and retrieval, version control, email and messaging, collaboration, workflow automation, electronic signatures, cloud storage, security measures, and IT support and maintenance.",
+        "source": "https://intenext.in/e-office/"
+      },
+      {
+        "solution": "E-governance platforms",
+        "details": "Web- and mobile-based e-governance solutions for public institutions and departments.",
+        "source": "https://intenext.in/e-governance/"
+      },
+      {
+        "solution": "Employee appraisal systems",
+        "details": "Employee appraisal systems across multiple states or departments are listed among the e-governance offerings.",
+        "source": "https://intenext.in/e-governance/"
+      },
+      {
+        "solution": "Portfolio management",
+        "details": "Portfolio management solutions are listed among the e-governance offerings; the newer public page describes centralised management of projects, portfolios, progress information and institutional records.",
+        "source": "https://intenext.in/public/eGovernance"
+      },
+      {
+        "solution": "Government health and family services",
+        "details": "Health and family services solutions are listed among the e-governance offerings.",
+        "source": "https://intenext.in/e-governance/"
+      },
+      {
+        "solution": "Workflow management",
+        "details": "Workflow management systems and automated workflows for tasks, approvals, communication and process monitoring are described.",
+        "source": "https://intenext.in/public/eGovernance"
+      },
+      {
+        "solution": "Performance tracking",
+        "details": "Performance tracking and management solutions, including dashboards and reporting to monitor activities and progress, are described.",
+        "source": "https://intenext.in/public/eGovernance"
+      },
+      {
+        "solution": "Education management",
+        "details": "Technology-enabled platforms for educational institutions, administration and academic information management are described.",
+        "source": "https://intenext.in/public/eGovernance"
+      },
+      {
+        "solution": "E-waste management",
+        "details": "Digital platforms for e-waste tracking, collection coordination, reporting and management are described on the newer e-governance page.",
+        "source": "https://intenext.in/public/eGovernance"
+      }
+    ],
+    "public_claims_and_count_discrepancies": [
+      "The Clients page says 5,00+ clients (Indian-style number formatting) and over a decade of project delivery.",
+      "The current homepage separately displays 150+ projects completed, 98% client satisfaction, 5+ years industry experience, +245% ROI, 12.4k monthly digital-marketing traffic and 8.6% brand conversion rate.",
+      "These are different website-published promotional claims and should not be merged, recalculated or treated as independently audited facts.",
+      "If a visitor asks for the exact number of clients or projects, attribute each figure to the specific page and mention the page wording rather than reconciling the figures."
+    ]
+  }
 }
