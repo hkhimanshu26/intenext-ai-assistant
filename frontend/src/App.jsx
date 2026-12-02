@@ -1,16 +1,26 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUp, Bot, BriefcaseBusiness, Building2, ChevronRight, CircleHelp, Globe2, MessageCircle, RotateCcw, Sparkles, UserRound, ExternalLink } from 'lucide-react'
+import {
+  ArrowUp, Bot, BriefcaseBusiness, Building2, Check, ChevronRight,
+  CircleHelp, ExternalLink, Globe2, Headphones, MessageCircle,
+  RotateCcw, Send, ShieldCheck, Sparkles, UserRound, X
+} from 'lucide-react'
 import './App.css'
 
 const starterQuestions = [
-  { icon: Building2, label: 'What does Intenext do?', prompt: 'Tell me about Intenext and its services.' },
-  { icon: BriefcaseBusiness, label: 'Explore careers', prompt: 'What career opportunities are available at Intenext?' },
-  { icon: CircleHelp, label: 'How can you help me?', prompt: 'How can Intenext help my business?' },
+  { icon: Building2, label: 'Explore our services', prompt: 'What services does Intenext offer?', description: 'Web, software and digital solutions' },
+  { icon: BriefcaseBusiness, label: 'Careers & internships', prompt: 'What career opportunities are available at Intenext?', description: 'Explore learning and career paths' },
+  { icon: CircleHelp, label: 'About Intenext', prompt: 'Tell me about Intenext.', description: 'Company background and expertise' },
+]
+
+const quickPrompts = [
+  'Web development services',
+  'Training programmes',
+  'How can I contact Intenext?',
 ]
 
 const initialMessage = {
   role: 'assistant',
-  content: "Hello! I'm the Intenext AI Assistant. I can help you explore our services, learn about the company, and find the right way to get in touch. What would you like to know?",
+  content: "Hello! I'm the Intenext Assistant. I can help you explore our services, learn about the company, and find the right way to get in touch. What would you like to know?",
 }
 
 function renderInline(text, keyPrefix = 'text') {
@@ -19,7 +29,7 @@ function renderInline(text, keyPrefix = 'text') {
     if (/^https?:\/\//i.test(part)) {
       const cleanUrl = part.replace(/[.,!?;]+$/, '')
       const trailing = part.slice(cleanUrl.length)
-      return <span key={keyPrefix + index}><a href={cleanUrl} target="_blank" rel="noreferrer">{cleanUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}<ExternalLink size={11} /></a>{trailing}</span>
+      return <span key={keyPrefix + index}><a href={cleanUrl} target="_blank" rel="noreferrer">{cleanUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}<ExternalLink size={12} /></a>{trailing}</span>
     }
     if (/^[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}$/.test(part)) {
       return <a key={keyPrefix + index} href={`mailto:${part}`}>{part}</a>
@@ -38,16 +48,14 @@ function FormattedAnswer({ content }) {
         if (isList) {
           return <ul className="answer-list" key={index}>{lines.map((line, itemIndex) => <li key={itemIndex}>{renderInline(line.replace(/^[•*-]\s+/, ''), `list-${index}-${itemIndex}-`)}</li>)}</ul>
         }
-        return (
-          <p className="answer-paragraph" key={index}>
-            {lines.map((line, lineIndex) => {
-              const labelMatch = line.match(/^([^:]{2,45}):\s*(.*)$/)
-              return <span className="answer-line" key={lineIndex}>
-                {labelMatch ? <><strong>{labelMatch[1]}:</strong> {renderInline(labelMatch[2], `line-${index}-${lineIndex}-`)}</> : renderInline(line, `line-${index}-${lineIndex}-`)}
-              </span>
-            })}
-          </p>
-        )
+        return <p className="answer-paragraph" key={index}>
+          {lines.map((line, lineIndex) => {
+            const labelMatch = line.match(/^([^:]{2,45}):\s*(.*)$/)
+            return <span className="answer-line" key={lineIndex}>
+              {labelMatch ? <><strong>{labelMatch[1]}:</strong> {renderInline(labelMatch[2], `line-${index}-${lineIndex}-`)}</> : renderInline(line, `line-${index}-${lineIndex}-`)}
+            </span>
+          })}
+        </p>
       })}
     </div>
   )
@@ -58,7 +66,9 @@ function App() {
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [mobileInfoOpen, setMobileInfoOpen] = useState(false)
   const chatBodyRef = useRef(null)
+  const inputRef = useRef(null)
 
   useEffect(() => {
     if (chatBodyRef.current) chatBodyRef.current.scrollTo({ top: chatBodyRef.current.scrollHeight, behavior: 'smooth' })
@@ -78,10 +88,7 @@ function App() {
       const response = await fetch(`${apiBase}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: question,
-          history: nextMessages.slice(-12).map(({ role, content }) => ({ role, content })),
-        }),
+        body: JSON.stringify({ message: question, history: nextMessages.slice(-12).map(({ role, content }) => ({ role, content })) }),
       })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || 'The assistant could not respond. Please try again.')
@@ -90,6 +97,7 @@ function App() {
       setError(err.message || 'Unable to connect. Check that the backend is running.')
     } finally {
       setLoading(false)
+      inputRef.current?.focus()
     }
   }
 
@@ -97,68 +105,131 @@ function App() {
     setMessages([initialMessage])
     setError('')
     setInput('')
+    inputRef.current?.focus()
   }
 
+  const hasConversation = messages.length > 1
+
   return (
-    <main className="page-shell">
-      <div className="ambient ambient-one" />
-      <div className="ambient ambient-two" />
-      <header className="topbar">
-        <a className="brand" href="#" aria-label="Intenext Assistant home">
-          <span className="brand-mark">i</span>
-          <span>intenext<span className="brand-dot">.</span></span>
+    <main className="app-shell">
+      <div className="background-orb orb-one" />
+      <div className="background-orb orb-two" />
+
+      <header className="site-header">
+        <a className="brand-lockup" href="https://intenext.in/" target="_blank" rel="noreferrer" aria-label="Intenext website">
+          <span className="brand-symbol">i</span>
+          <span className="brand-wordmark">intenext<span>.</span><small>TECHNOLOGY & DIGITAL SOLUTIONS</small></span>
         </a>
-        <div className="topbar-right"><span className="status-dot" /> AI ASSISTANT <span className="topbar-divider" /> <Globe2 size={15} /> English</div>
+        <div className="header-actions">
+          <span className="availability"><i /> Assistant online</span>
+          <a className="header-link" href="https://intenext.in/" target="_blank" rel="noreferrer">Visit website <ExternalLink size={13} /></a>
+          <button className="mobile-info-toggle" onClick={() => setMobileInfoOpen(value => !value)} aria-label="Toggle assistant information">{mobileInfoOpen ? <X size={18} /> : <CircleHelp size={18} />}</button>
+        </div>
       </header>
 
-      <section className="main-layout">
-        <aside className="intro-panel">
-          <div className="eyebrow"><Sparkles size={14} /> YOUR DIGITAL GUIDE</div>
-          <h1>Ideas start<br />with a <span>conversation.</span></h1>
-          <p className="intro-copy">Discover how Intenext can help you move your ideas forward. Ask about our services, expertise, careers, or anything else you’d like to know.</p>
-          <div className="intro-points">
-            <div><span className="point-icon"><MessageCircle size={17} /></span><span><strong>Ask naturally</strong><small>Just type what you want to know.</small></span></div>
-            <div><span className="point-icon"><Bot size={17} /></span><span><strong>Get helpful guidance</strong><small>Explore information in one place.</small></span></div>
-            <div><span className="point-icon"><UserRound size={17} /></span><span><strong>Find the next step</strong><small>Know how to connect with our team.</small></span></div>
+      <div className="workspace">
+        <aside className={`welcome-panel ${mobileInfoOpen ? 'welcome-panel-open' : ''}`}>
+          <div className="welcome-content">
+            <div className="eyebrow"><span className="eyebrow-line" /> YOUR DIGITAL GUIDE</div>
+            <h1>Good ideas<br />deserve a <em>conversation.</em></h1>
+            <p className="welcome-copy">Get to know Intenext, explore our capabilities and find the right next step for your business or career.</p>
+
+            <div className="feature-stack">
+              <div className="feature-item">
+                <span className="feature-icon"><MessageCircle size={18} /></span>
+                <span><strong>Ask in your own words</strong><small>Natural questions, clear guidance.</small></span>
+              </div>
+              <div className="feature-item">
+                <span className="feature-icon"><ShieldCheck size={18} /></span>
+                <span><strong>Grounded company information</strong><small>Answers based on published details.</small></span>
+              </div>
+              <div className="feature-item">
+                <span className="feature-icon"><Headphones size={18} /></span>
+                <span><strong>Know what to do next</strong><small>Find useful links and contact details.</small></span>
+              </div>
+            </div>
+
+            <div className="trust-note"><span className="trust-icon"><Sparkles size={15} /></span><span><strong>Here to make things easier.</strong><small>Explore at your own pace.</small></span></div>
           </div>
-          <div className="side-note"><span className="note-line" /> Built to make your first conversation easier.</div>
+          <div className="welcome-footer">
+            <span>INTENEXT DIGITAL ASSISTANT</span>
+            <span className="footer-dot" />
+            <span>ALWAYS READY TO HELP</span>
+          </div>
         </aside>
 
-        <section className="chat-card" aria-label="Chat with Intenext assistant">
-          <div className="chat-header">
-            <div className="assistant-avatar"><Bot size={22} /></div>
-            <div className="chat-heading"><strong>Intenext Assistant</strong><span><i /> Here to help you</span></div>
-            <button className="icon-button" onClick={resetChat} title="Start a new conversation" aria-label="Start a new conversation"><RotateCcw size={17} /></button>
+        <section className="assistant-panel" aria-label="Chat with Intenext assistant">
+          <div className="assistant-topbar">
+            <div className="assistant-identity">
+              <div className="assistant-mark"><Bot size={22} /></div>
+              <div><h2>Intenext Assistant</h2><p><span className="online-pulse" /> Here to help you</p></div>
+            </div>
+            <div className="chat-tools">
+              <span className="secure-label"><ShieldCheck size={13} /> Company information</span>
+              <button className="tool-button" onClick={resetChat} title="Start a new conversation" aria-label="Start a new conversation"><RotateCcw size={16} /></button>
+            </div>
           </div>
 
-          <div className="chat-body" ref={chatBodyRef} aria-live="polite">
-            <div className="date-label"><span /> YOUR CONVERSATION <span /></div>
-            {messages.map((message, index) => (
-              <div className={`message-row ${message.role}`} key={`${index}-${message.role}`}>
-                {message.role === 'assistant' && <div className="message-avatar"><Bot size={15} /></div>}
-                <div className="message-content">
-                  <div className="message-name">{message.role === 'assistant' ? 'INTENEXT ASSISTANT' : 'YOU'}</div>
-                  <div className={`bubble ${message.role === 'assistant' ? 'assistant-bubble' : ''}`}>
+          <div className="conversation" ref={chatBodyRef} aria-live="polite">
+            <div className="conversation-divider"><span /> <small>YOUR CONVERSATION</small> <span /></div>
+
+            {!hasConversation && (
+              <div className="welcome-message">
+                <div className="welcome-bot"><Bot size={17} /></div>
+                <div className="welcome-message-body">
+                  <span className="message-author">INTENEXT ASSISTANT</span>
+                  <div className="welcome-bubble">{initialMessage.content}</div>
+                  <div className="starter-heading"><Sparkles size={13} /> SUGGESTED STARTING POINTS</div>
+                  <div className="starter-grid">
+                    {starterQuestions.map(({ icon: Icon, label, prompt, description }) => (
+                      <button className="starter-card" key={label} onClick={() => sendMessage(prompt)}>
+                        <span className="starter-icon"><Icon size={17} /></span>
+                        <span className="starter-copy"><strong>{label}</strong><small>{description}</small></span>
+                        <ChevronRight size={16} className="starter-arrow" />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {messages.slice(hasConversation ? 0 : 1).map((message, index) => (
+              <div className={`chat-message ${message.role}`} key={`${index}-${message.role}`}>
+                {message.role === 'assistant'
+                  ? <div className="message-avatar"><Bot size={16} /></div>
+                  : <div className="message-avatar user-avatar"><UserRound size={15} /></div>}
+                <div className="message-main">
+                  <div className="message-meta"><span>{message.role === 'assistant' ? 'INTENEXT ASSISTANT' : 'YOU'}</span>{message.role === 'assistant' && <span className="message-verified"><Check size={11} /> VERIFIED SOURCE BASE</span>}</div>
+                  <div className={`message-bubble ${message.role === 'assistant' ? 'assistant-response' : 'user-response'}`}>
                     {message.role === 'assistant' ? <FormattedAnswer content={message.content} /> : message.content}
                   </div>
                 </div>
-                {message.role === 'user' && <div className="user-avatar"><UserRound size={15} /></div>}
               </div>
             ))}
-            {loading && <div className="message-row assistant"><div className="message-avatar"><Bot size={15} /></div><div className="message-content"><div className="message-name">INTENEXT ASSISTANT</div><div className="bubble typing"><span /><span /><span /></div></div></div>}
-            {error && <div className="error-message">{error}</div>}
+
+            {loading && <div className="chat-message assistant"><div className="message-avatar"><Bot size={16} /></div><div className="message-main"><div className="message-meta"><span>INTENEXT ASSISTANT</span><span className="message-verified">THINKING</span></div><div className="message-bubble assistant-response typing-indicator"><i /><i /><i /></div></div></div>}
+            {error && <div className="error-card"><CircleHelp size={16} /><span>{error}</span><button onClick={() => sendMessage(messages[messages.length - 1]?.content || '')}>Try again</button></div>}
           </div>
 
-          {messages.length === 1 && <div className="suggestions"><span className="suggestion-label">YOU CAN START WITH</span>{starterQuestions.map(({ icon: Icon, label, prompt }) => <button key={label} className="suggestion" onClick={() => sendMessage(prompt)}><Icon size={16} /><span>{label}</span><ChevronRight size={15} /></button>)}</div>}
+          {hasConversation && (
+            <div className="quick-prompts">
+              <span>TRY ASKING</span>
+              {quickPrompts.map(prompt => <button key={prompt} onClick={() => sendMessage(prompt)} disabled={loading}>{prompt}<ChevronRight size={13} /></button>)}
+            </div>
+          )}
 
-          <form className="composer" onSubmit={e => { e.preventDefault(); sendMessage() }}>
-            <input value={input} onChange={e => setInput(e.target.value)} placeholder="Write your message..." aria-label="Write your message" />
-            <button type="submit" disabled={!input.trim() || loading} aria-label="Send message"><ArrowUp size={19} /></button>
-          </form>
-          <div className="disclaimer">Responses are based on Intenext’s published information. Please verify important details.</div>
+          <div className="composer-area">
+            <form className="message-composer" onSubmit={event => { event.preventDefault(); sendMessage() }}>
+              <input ref={inputRef} value={input} onChange={event => setInput(event.target.value)} placeholder="Ask anything about Intenext..." aria-label="Write your message" />
+              <span className="composer-hint">Press Enter to send</span>
+              <button type="submit" disabled={!input.trim() || loading} aria-label="Send message"><ArrowUp size={19} /></button>
+            </form>
+            <div className="composer-footnote"><span><ShieldCheck size={12} /> Responses use Intenext’s published information.</span><span>AI responses can make mistakes. Verify important details.</span></div>
+          </div>
         </section>
-      </section>
-      <footer className="footer"><span>© {new Date().getFullYear()} Intenext Assistant</span><span>Thoughtful technology. Better conversations.</span></footer>
+      </div>
+
+      <footer className="app-footer"><span>© {new Date().getFullYear()} Intenext Assistant</span><span>Thoughtful technology. Better conversations.</span><a href="https://intenext.in/Contact" target="_blank" rel="noreferrer">Contact Intenext <ExternalLink size={11} /></a></footer>
     </main>
   )
 }
