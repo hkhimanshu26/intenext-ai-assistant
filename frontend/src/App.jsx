@@ -85,7 +85,7 @@ function App() {
   const [mobileInfoOpen, setMobileInfoOpen] = useState(false)
   const [showServiceExplorer, setShowServiceExplorer] = useState(false)
   const [showEnquiryForm, setShowEnquiryForm] = useState(false)
-  const [enquiry, setEnquiry] = useState({ name: '', email: '', company: '', service: 'Website design and development', details: '', consent: false })
+  const [enquiry, setEnquiry] = useState({ name: '', email: '', company: '', service: 'Website design and development', projectType: 'New project', budget: '', timeline: '', referenceUrl: '', details: '', consent: false })
   const [enquiryFiles, setEnquiryFiles] = useState([])
   const [enquirySubmitting, setEnquirySubmitting] = useState(false)
   const [enquiryFeedback, setEnquiryFeedback] = useState({ type: '', message: '' })
@@ -137,7 +137,7 @@ function App() {
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || 'Your enquiry could not be submitted. Please try again.')
       setEnquiryFeedback({ type: 'success', message: data.message || 'Your enquiry has been sent to Intenext successfully.' })
-      setEnquiry({ name: '', email: '', company: '', service: 'Website design and development', details: '', consent: false })
+      setEnquiry({ name: '', email: '', company: '', service: 'Website design and development', projectType: 'New project', budget: '', timeline: '', referenceUrl: '', details: '', consent: false })
       setEnquiryFiles([])
       const fileInput = document.getElementById('enquiry-attachments')
       if (fileInput) fileInput.value = ''
@@ -322,6 +322,10 @@ function App() {
                 <label>Email address<input required type="email" maxLength={160} value={enquiry.email} onChange={e => setEnquiry({...enquiry,email:e.target.value})} placeholder="you@example.com"/></label>
                 <label>Company <span>(optional)</span><input maxLength={120} value={enquiry.company} onChange={e => setEnquiry({...enquiry,company:e.target.value})} placeholder="Company or organisation"/></label>
                 <label>Service<select value={enquiry.service} onChange={e => setEnquiry({...enquiry,service:e.target.value})}>{serviceAreas.map(item=><option key={item}>{item}</option>)}</select></label>
+                <label>Project type<select value={enquiry.projectType} onChange={e => setEnquiry({...enquiry,projectType:e.target.value})}><option>New project</option><option>Redesign or upgrade</option><option>Maintenance or support</option><option>Consultation</option><option>Other</option></select></label>
+                <label>Estimated budget<select value={enquiry.budget} onChange={e => setEnquiry({...enquiry,budget:e.target.value})}><option value="">Not decided</option><option>Under ₹25,000</option><option>₹25,000 – ₹50,000</option><option>₹50,000 – ₹1,00,000</option><option>₹1,00,000 – ₹3,00,000</option><option>₹3,00,000+</option><option>Prefer to discuss</option></select></label>
+                <label>Expected timeline<select value={enquiry.timeline} onChange={e => setEnquiry({...enquiry,timeline:e.target.value})}><option value="">Flexible / not decided</option><option>As soon as possible</option><option>Within 1 month</option><option>1–3 months</option><option>3–6 months</option><option>More than 6 months</option></select></label>
+                <label>Reference URL <span>(optional)</span><input type="url" maxLength={500} value={enquiry.referenceUrl} onChange={e => setEnquiry({...enquiry,referenceUrl:e.target.value})} placeholder="https://example.com"/></label>
                 <label className="enquiry-details">Project requirements<textarea required minLength={10} maxLength={1500} value={enquiry.details} onChange={e => setEnquiry({...enquiry,details:e.target.value})} placeholder="Briefly describe what you would like to build..."/></label>
               </div>
               <div className="attachment-field">
