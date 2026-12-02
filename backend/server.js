@@ -86,8 +86,8 @@ function answerFromKnowledge(message, history, knowledge) {
 
   const detailLink = (label, url) => makeLink(label, url)
   const renderPlans = plans => formatList((plans || []).map(plan =>
-    plan.name + ' — ' + plan.published_price + (plan.published_inclusions ? '\\n' + plan.published_inclusions.map(item => '   - ' + item).join('\\n') : '') +
-    (plan.included ? '\\n' + plan.included.map(item => '   - ' + item).join('\\n') : '')
+    plan.name + ' — ' + plan.published_price + (plan.published_inclusions ? '\n' + plan.published_inclusions.map(item => '   - ' + item).join('\n') : '') +
+    (plan.included ? '\n' + plan.included.map(item => '   - ' + item).join('\n') : '')
   ))
 
   // Specific knowledge routes run before broad service matching so detailed
@@ -101,21 +101,21 @@ function answerFromKnowledge(message, history, knowledge) {
       'These are published website prices. Custom features, extra pages, integrations, hosting or renewal charges, content and timelines should be confirmed in a final quotation.',
       detailLink('View website plans', data.source || knowledge.website),
       detailLink('Request a quotation', contact.contact_page)
-    ].join('\\n\\n')
+    ].join('\n\n')
   }
 
   if (includesAny(q, ['digital marketing package', 'digital marketing packages', 'marketing plan', 'marketing plans', 'digital marketing price', 'digital marketing pricing'])) {
     const data = knowledge.digital_marketing_packages || {}
     const plans = (data.plans || []).map(plan =>
-      plan.name + ' — ' + plan.published_price + '\\n' + formatList(plan.published_inclusions || [])
+      plan.name + ' — ' + plan.published_price + '\n' + formatList(plan.published_inclusions || [])
     )
     return [
       'Intenext publishes these monthly digital marketing plans:',
-      plans.join('\\n\\n'),
+      plans.join('\n\n'),
       'Important: lead volumes are targets, not guaranteed results. Confirm campaign scope, ad-credit terms, platforms, deliverables and exclusions before purchase.',
       detailLink('View digital marketing plans', data.source || knowledge.website),
       detailLink('Contact Intenext', contact.contact_page)
-    ].join('\\n\\n')
+    ].join('\n\n')
   }
 
   if (includesAny(q, ['ivr', 'toll free', 'toll-free', 'missed call', 'missed-call', 'transactional sms', 'promotional sms', 'sms plan', 'sms pricing'])) {
@@ -126,7 +126,7 @@ function answerFromKnowledge(message, history, knowledge) {
     else if (includesAny(q, ['missed call', 'missed-call'])) { selected = plans.missed_call; title = 'Missed-call plans' }
     else if (includesAny(q, ['transactional sms', 'promotional sms', 'sms plan', 'sms pricing'])) { selected = plans.transactional_sms; title = 'SMS services and published package information' }
     else { selected = plans.ivr; title = 'Voice IVR plans' }
-    if (!selected) return 'Please contact Intenext to confirm the current product details.\\n\\n' + detailLink('Contact Intenext', contact.contact_page)
+    if (!selected) return 'Please contact Intenext to confirm the current product details.\n\n' + detailLink('Contact Intenext', contact.contact_page)
     if (selected.plans) {
       return [
         title + ':',
@@ -136,7 +136,7 @@ function answerFromKnowledge(message, history, knowledge) {
         selected.caution || '',
         detailLink('Official plan page', selected.source || knowledge.website),
         detailLink('Contact Intenext', contact.contact_page)
-      ].filter(Boolean).join('\\n\\n')
+      ].filter(Boolean).join('\n\n')
     }
     return [
       title + ':',
@@ -147,7 +147,7 @@ function answerFromKnowledge(message, history, knowledge) {
       selected.caution || '',
       detailLink('Official SMS page', selected.source || knowledge.website),
       detailLink('Contact Intenext', contact.contact_page)
-    ].join('\\n\\n')
+    ].join('\n\n')
   }
 
   if (includesAny(q, ['e governance', 'egovernance', 'e-governance', 'government solution', 'government solutions', 'e office', 'eoffice', 'workflow management', 'employee appraisal', 'education management', 'health and family', 'e waste', 'performance tracking', 'g2c', 'g2g', 'g2e', 'g2b'])) {
@@ -165,7 +165,7 @@ function answerFromKnowledge(message, history, knowledge) {
       data.caution || '',
       detailLink('Explore e-governance', data.source || knowledge.official_source_pages.e_governance_solutions),
       detailLink('Discuss a requirement', contact.contact_page)
-    ].filter(Boolean).join('\\n\\n')
+    ].filter(Boolean).join('\n\n')
   }
 
   if (includesAny(q, ['full stack developer', 'full-stack developer', 'full stack training', 'full-stack training', 'developer training', 'full stack skills'])) {
@@ -180,7 +180,7 @@ function answerFromKnowledge(message, history, knowledge) {
       data.caution || '',
       detailLink('Full Stack Developer information', data.source || knowledge.official_source_pages.full_stack_developer),
       detailLink('Contact Intenext', contact.contact_page)
-    ].filter(Boolean).join('\\n\\n')
+    ].filter(Boolean).join('\n\n')
   }
 
   if (includesAny(q, ['internship', 'internships', 'intern role', 'intern roles'])) {
@@ -193,7 +193,7 @@ function answerFromKnowledge(message, history, knowledge) {
       data.caution || '',
       detailLink('Internship information', data.source || knowledge.official_source_pages.internship_programme),
       detailLink('Careers page', knowledge.official_source_pages.careers)
-    ].filter(Boolean).join('\\n\\n')
+    ].filter(Boolean).join('\n\n')
   }
 
   if (includesAny(q, ['digital marketing services', 'seo services', 'what is included in digital marketing', 'digital marketing details'])) {
@@ -206,7 +206,7 @@ function answerFromKnowledge(message, history, knowledge) {
       data.caution || '',
       detailLink('Digital marketing services', data.source || knowledge.official_source_pages.digital_marketing),
       detailLink('Contact Intenext', contact.contact_page)
-    ].filter(Boolean).join('\\n\\n')
+    ].filter(Boolean).join('\n\n')
   }
 
   const service = findService(q)
