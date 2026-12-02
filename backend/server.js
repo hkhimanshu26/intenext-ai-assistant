@@ -36,64 +36,184 @@ app.use(cors({
 }))
 app.use(express.json({ limit: '1mb' }))
 
-const normalise = value => String(value || '').toLowerCase().replace(/[^a-z0-9+ ]/g, ' ').replace(/\\s+/g, ' ').trim()
+const normalise = value => String(value || '')
+  .toLowerCase()
+  .replace(/[^a-z0-9+ ]/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim()
+
+const includesAny = (text, phrases) => phrases.some(phrase => text.includes(phrase))
+const formatList = items => items.map(item => '• ' + item).join('\n')
+const makeLink = (label, url) => label + ': ' + url
 
 function answerFromKnowledge(message, history, knowledge) {
   const q = normalise(message)
-  const previousUserMessage = [...history].reverse().find(item => item?.role === 'user' && typeof item.content === 'string')
+  const safeHistory = Array.isArray(history) ? history : []
+  const previousUserMessage = [...safeHistory].reverse().find(item =>
+    item && item.role === 'user' && typeof item.content === 'string'
+  )
   const previous = normalise(previousUserMessage?.content)
-  const has = (...terms) => terms.some(term => q.includes(normalise(term)))
-  const link = (label, url) => `${label}: ${url}`
+  const services = knowledge.services || []
+  const contact = knowledge.contact || {}
+  const serviceTopics = [
+    { keys: ['website', 'web design', 'web development', 'web developer', 'website development'], name: 'Website design and development' },
+    { keys: ['software', 'custom software', 'enterprise software', 'application development'], name: 'Software development' },
+    { keys: ['digital marketing', 'seo', 'social media', 'online marketing', 'ppc'], name: 'Digital marketing and SEO' },
+    { keys: ['ui ux', 'ui', 'ux', 'graphic design', 'creative design', 'branding'], name: 'UI/UX and creative design' },
+    { keys: ['mobile app', 'mobile application', 'android app', 'ios app', 'app development'], name: 'Mobile application development' },
+    { keys: ['ivr', 'voice', 'voice call', 'interactive voice'], name: 'Voice IVR' },
+    { keys: ['election', 'political campaign', 'campaigning', 'voter'], name: 'Political and election campaigning' },
+    { keys: ['automation', 'automate', 'workflow'], name: 'Automation' },
+    { keys: ['e governance', 'egovernance', 'government portal', 'e office', 'eoffice'], name: 'E-governance' },
+    { keys: ['e commerce', 'ecommerce', 'online store', 'online shopping'], name: 'E-commerce' }
+  ]
 
-  if (/^(hi|hello|hey|good morning|good afternoon|good evening)\\b/.test(q)) {
-    return "Hello! I'm the Intenext Assistant. I can help with company information, services, training, careers and contact details. What would you like to explore?"
+  const findService = text => {
+    const match = serviceTopics.find(topic => includesAny(text, topic.keys))
+    if (!match) return null
+    return services.find(item => normalise(item.name) === normalise(match.name)) || null
   }
 
-  if (has('career', 'job', 'jobs', 'vacancy', 'vacancies', 'hiring', 'internship', 'intern')) {
-    const roles = knowledge.careers_and_internships.internship_areas_listed.map(item => item.role).join(', ')
-    return `Intenext's official website describes career and internship pathways, including ${roles}. The internship page describes practical learning, real-world projects, mentorship and collaboration, with opportunities based at the Patna office. Current openings can change, so I can't confirm that a particular role is open right now.\\n\\n${link('Careers', knowledge.careers_and_internships.careers_page)}\\n${link('Internships', knowledge.careers_and_internships.internship_page)}`
+  const service = findService(q)
+  const followUp = q.length < 70 && includesAny(q, [
+    'more', 'tell me more', 'explain', 'details', 'what about', 'how about',
+    'pricing', 'price', 'cost', 'fee', 'fees', 'how much', 'duration',
+    'eligibility', 'apply', 'application', 'where', 'contact'
+  ])
+
+  if (/^(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(q)) {
+    return "Hello! I'm the Intenext Assistant. I can help you explore our services, company information, training programmes, careers and contact details. What would you like to know?"
   }
 
-  if (has('training', 'course', 'courses', 'learn', 'class', 'classes', 'certification')) {
-    const programmes = knowledge.training.programmes.map(item => `${item.name}: ${item.topics.slice(0, 6).join(', ')}`).join('\\n')
-    return `Intenext describes practical training programmes for students, graduates, professionals and organisations. Published programmes include:\\n\\n${programmes}\\n\\nThe website also mentions expert trainers, practical projects, certification, classroom and online options, and placement assistance. Fees, duration and upcoming batch dates are not confirmed in the available information.\\n\\n${link('Training page', knowledge.official_source_pages.training)}`
+  if (includesAny(q, ['who are you', 'what is intenext', 'about intenext', 'about the company', 'company background', 'founder', 'mission', 'vision'])) {
+    const company = knowledge.company_overview
+    return [
+      company.description,
+      'Location: ' + company.location,
+      'Founder: ' + company.founder,
+      'Mission: ' + company.mission,
+      makeLink('About Intenext', knowledge.official_source_pages.about)
+    ].join('\n\n')
   }
 
-  if (has('contact', 'phone', 'email', 'address', 'location', 'office', 'reach', 'call')) {
-    const c = knowledge.contact
-    return `You can contact Intenext through these published details:\\n\\nPhone: ${c.phone}\\nEmail: ${c.email}\\nOffice: ${c.office_address}\\n\\n${link('Contact page', c.contact_page)}`
+  if (service) {
+    return [
+      service.name + ': ' + service.description,
+      'Intenext can discuss the scope based on your organisation’s requirements. The public information does not establish a standard price or delivery timeline for every project.',
+      makeLink('Explore Intenext', knowledge.website),
+      makeLink('Contact Intenext', contact.contact_page)
+    ].join('\n\n')
   }
 
-  if (has('service', 'services', 'offer', 'offering', 'what do you do', 'solution', 'solutions')) {
-    const services = knowledge.services.map(item => `• ${item.name} — ${item.description}`).join('\\n')
-    return `Intenext Solutions describes services across web, software and digital technology, including:\\n\\n${services}\\n\\nTell me about your requirement and I can point you to the most relevant service.\\n\\n${link('Official website', knowledge.website)}`
+  if (includesAny(q, ['all services', 'list services', 'services', 'solutions', 'what do you offer', 'what services', 'what do you do', 'offerings'])) {
+    return [
+      'Intenext lists the following service areas:',
+      formatList(services.map(item => item.name + ' — ' + item.description)),
+      'If you share what you are trying to build or improve, I can point you to a relevant service.',
+      makeLink('Official website', knowledge.website)
+    ].join('\n\n')
   }
 
-  if (has('who are you', 'about intenext', 'about the company', 'company', 'founded', 'founder', 'mission', 'vision')) {
-    const c = knowledge.company_overview
-    return `${c.description}\\n\\nLocation: ${c.location}\\nFounder: ${c.founder}\\nMission: ${c.mission}\\n\\n${link('About Intenext', knowledge.official_source_pages.about)}`
+  if (includesAny(q, ['career', 'job', 'jobs', 'vacancy', 'vacancies', 'hiring', 'internship', 'intern', 'apply for job', 'opening', 'openings'])) {
+    const career = knowledge.careers_and_internships
+    const roles = career.internship_areas_listed || []
+    return [
+      'Intenext’s website describes these internship areas:',
+      formatList(roles.map(item => item.role + ' — ' + item.details)),
+      career.internship_page_published_details,
+      career.important_note,
+      makeLink('Careers', career.careers_page),
+      makeLink('Internships', career.internship_page)
+    ].join('\n\n')
   }
 
-  if (has('price', 'pricing', 'cost', 'fee', 'fees', 'how much', 'duration', 'schedule', 'batch')) {
-    return "I don't have verified current pricing, fees, duration or schedule information. These details can change, so please confirm them directly with Intenext.\\n\\n" + link('Contact Intenext', knowledge.contact.contact_page)
+  if (includesAny(q, ['training', 'course', 'courses', 'learn', 'class', 'classes', 'certification', 'training programme', 'training program'])) {
+    const training = knowledge.training
+    const programmes = (training.programmes || []).map(item =>
+      item.name + ': ' + item.topics.join(', ')
+    )
+    return [
+      training.overview,
+      'Published programmes:',
+      formatList(programmes),
+      'Published features: ' + (training.published_features || []).join(', ') + '.',
+      training.important_note,
+      makeLink('Training page', knowledge.official_source_pages.training)
+    ].join('\n\n')
   }
 
-  if (has('portfolio', 'project', 'projects', 'client', 'clients', 'case study', 'case studies', 'work')) {
-    return `${knowledge.portfolio_and_client_information.portfolio_page_status}\\n\\n${link('Clients', knowledge.official_source_pages.clients)}\\n${link('Portfolio', knowledge.official_source_pages.portfolio)}`
+  if (includesAny(q, ['contact', 'phone', 'telephone', 'email', 'address', 'location', 'office', 'reach', 'call'])) {
+    return [
+      'You can contact Intenext using the published details:',
+      'Phone: ' + contact.phone,
+      'Email: ' + contact.email,
+      'Office: ' + contact.office_address,
+      makeLink('Contact page', contact.contact_page)
+    ].join('\n\n')
   }
 
-  // Small follow-up resolver: reuse the previous topic when the visitor asks a short continuation.
-  if (q.length < 45 && previous) {
-    if (has('more', 'tell me more', 'details', 'what about them', 'and these')) {
-      if (has('it', 'them', 'those', 'more', 'details')) {
-        if (previous.includes('career') || previous.includes('intern')) return answerFromKnowledge('career opportunities', [], knowledge)
-        if (previous.includes('training') || previous.includes('course')) return answerFromKnowledge('training courses', [], knowledge)
-        if (previous.includes('service')) return answerFromKnowledge('services', [], knowledge)
+  if (includesAny(q, ['price', 'pricing', 'cost', 'fee', 'fees', 'how much', 'budget', 'quotation', 'quote'])) {
+    if (previous) {
+      const previousService = findService(previous)
+      if (previousService) {
+        return 'I don’t have verified standard pricing for ' + previousService.name + '. The cost depends on the specific requirements, so please request a quotation from Intenext.\n\n' + makeLink('Contact Intenext', contact.contact_page)
       }
+      if (includesAny(previous, ['training', 'course', 'class'])) {
+        return 'I don’t have verified current course fees. Please confirm the fee, duration and next batch directly with Intenext.\n\n' + makeLink('Training page', knowledge.official_source_pages.training) + '\n' + makeLink('Contact Intenext', contact.contact_page)
+      }
+    }
+    return 'I don’t have verified current pricing, fees or quotations. These depend on the service and requirements. Please contact Intenext for current details.\n\n' + makeLink('Contact Intenext', contact.contact_page)
+  }
+
+  if (includesAny(q, ['portfolio', 'project', 'projects', 'client', 'clients', 'case study', 'case studies', 'previous work', 'work'])) {
+    const portfolio = knowledge.portfolio_and_client_information
+    return [
+      portfolio.portfolio_page_status,
+      makeLink('Clients', knowledge.official_source_pages.clients),
+      makeLink('Portfolio', knowledge.official_source_pages.portfolio)
+    ].join('\n\n')
+  }
+
+  if (includesAny(q, ['patna kart', 'patnasms', 'news next', 'cyber warriors', 'bihar corporate cricket', 'cyber secure bihar', 'next talks', 'brands', 'initiatives'])) {
+    const brands = knowledge.brands_and_initiatives || []
+    const selected = brands.filter(item => includesAny(q, [normalise(item.name)]))
+    const entries = selected.length ? selected : brands
+    return 'Intenext’s website lists these associated brands and initiatives:\n\n' +
+      formatList(entries.map(item => item.name + ' — ' + item.description)) +
+      '\n\n' + makeLink('Official website', knowledge.website)
+  }
+
+  if (followUp && previous) {
+    const previousService = findService(previous)
+    if (previousService && includesAny(q, ['more', 'tell me more', 'explain', 'details', 'what about', 'how about'])) {
+      return previousService.name + ': ' + previousService.description + '\n\nFor project-specific scope and a quotation, please contact Intenext.\n\n' + makeLink('Contact Intenext', contact.contact_page)
+    }
+    if (includesAny(previous, ['career', 'job', 'intern'])) {
+      return answerFromKnowledge('career opportunities', [], knowledge)
+    }
+    if (includesAny(previous, ['training', 'course', 'class'])) {
+      return answerFromKnowledge('training programmes', [], knowledge)
+    }
+    if (includesAny(previous, ['service', 'solution'])) {
+      return answerFromKnowledge('all services', [], knowledge)
+    }
+    if (includesAny(previous, ['about intenext', 'company', 'founder'])) {
+      return answerFromKnowledge('about Intenext', [], knowledge)
     }
   }
 
-  return `I can currently answer questions using Intenext's published company information. Try asking about services, careers and internships, training programmes, company background or contact details. If your question needs information that isn't in the verified knowledge available to me, please contact Intenext directly.\\n\\n${link('Official website', knowledge.website)}`
+  if (includesAny(q, ['e office', 'eoffice', 'workflow management', 'employee appraisal', 'education management', 'health and family', 'e waste', 'performance tracking'])) {
+    const examples = knowledge.portfolio_and_client_information.publicly_described_solution_examples || []
+    const match = examples.find(item => includesAny(q, [normalise(item.solution)]))
+    if (match) return match.solution + ': ' + match.details + '\n\n' + makeLink('E-governance solutions', knowledge.official_source_pages.e_governance_solutions)
+  }
+
+  return [
+    'I can answer questions using Intenext’s published company information. You can ask me about a specific service, careers and internships, training programmes, company background, associated initiatives, portfolio information or contact details.',
+    'I don’t want to guess when a detail is not available in the verified information.',
+    makeLink('Official website', knowledge.website),
+    makeLink('Contact Intenext', contact.contact_page)
+  ].join('\n\n')
 }
 
 app.get('/api/health', (_req, res) => {
