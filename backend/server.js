@@ -49,7 +49,17 @@ const makeLink = (label, url) => label + ': ' + url
 function answerFromKnowledge(message, history, knowledge) {
   const q = normalise(message)
   const safeHistory = Array.isArray(history) ? history : []
-  const previousUserMessage = [...safeHistory].reverse().find(item =>
+  // The frontend includes the current question as the final history item.
+  // Exclude it before looking up the previous user topic, while remaining
+  // compatible with clients that send history without the current question.
+  const lastHistoryItem = safeHistory[safeHistory.length - 1]
+  const historyWithoutCurrent = lastHistoryItem &&
+    lastHistoryItem.role === 'user' &&
+    typeof lastHistoryItem.content === 'string' &&
+    normalise(lastHistoryItem.content) === q
+      ? safeHistory.slice(0, -1)
+      : safeHistory
+  const previousUserMessage = [...historyWithoutCurrent].reverse().find(item =>
     item && item.role === 'user' && typeof item.content === 'string'
   )
   const previous = normalise(previousUserMessage?.content)
