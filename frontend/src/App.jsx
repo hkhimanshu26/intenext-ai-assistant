@@ -162,7 +162,7 @@ function App() {
           <div className="assistant-topbar">
             <div className="assistant-identity">
               <div className="assistant-mark"><Bot size={22} /></div>
-              <div><h2>Intenext Assistant</h2><p><span className="online-pulse" /> Here to help you</p></div>
+              <div className="assistant-title-wrap"><span className="chatbot-kicker">LIVE AI CHAT</span><h2>Chat with Intenext</h2><p><span className="online-pulse" /> Ask us anything about Intenext</p></div>
             </div>
             <div className="chat-tools">
               <span className="secure-label"><ShieldCheck size={13} /> Company information</span>
