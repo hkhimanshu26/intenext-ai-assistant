@@ -336,6 +336,8 @@ app.post('/api/enquiries', enquiryLimiter, (req, res, next) => {
     const fields = {
       name: clean(name), email: clean(email), company: clean(company),
       service: clean(service), details: clean(details),
+      projectType: clean(req.body.projectType), budget: clean(req.body.budget),
+      timeline: clean(req.body.timeline), referenceUrl: clean(req.body.referenceUrl),
     }
     const allowedServices = new Set([
       'Website design and development', 'Software development', 'Digital marketing and SEO',
@@ -348,6 +350,8 @@ app.post('/api/enquiries', enquiryLimiter, (req, res, next) => {
     if (fields.company.length > 120) return res.status(400).json({ error: 'Company name must be 120 characters or fewer.' })
     if (!allowedServices.has(fields.service)) return res.status(400).json({ error: 'Please select a valid service.' })
     if (fields.details.length < 10 || fields.details.length > 1500) return res.status(400).json({ error: 'Project requirements must be 10–1,500 characters.' })
+    if (fields.projectType.length > 60 || fields.budget.length > 60 || fields.timeline.length > 60 || fields.referenceUrl.length > 500) return res.status(400).json({ error: 'Please check the project planning details and reference URL.' })
+    if (fields.referenceUrl && !/^https?:\\/\\//i.test(fields.referenceUrl)) return res.status(400).json({ error: 'Reference URL must start with http:// or https://.' })
 
     const files = req.files || []
     if (files.reduce((total, file) => total + file.size, 0) > maxTotalSize) {
@@ -394,12 +398,14 @@ app.post('/api/enquiries', enquiryLimiter, (req, res, next) => {
         `Enquiry reference: ${enquiryId}`,
         `Name: ${fields.name}`, `Email: ${fields.email}`,
         `Company: ${fields.company || 'Not provided'}`, `Service: ${fields.service}`,
+        `Project type: ${fields.projectType || 'Not provided'}`, `Budget: ${fields.budget || 'Not decided'}`,
+        `Timeline: ${fields.timeline || 'Not decided'}`, `Reference URL: ${fields.referenceUrl || 'Not provided'}`,
         `Project requirements: ${fields.details}`,
         attachmentLinks.length ? 'Attachments:' : 'No files attached.',
         ...attachmentLinks.map(file => `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB): ${file.url}`),
         'The visitor consented to sharing these details and attachments with Intenext.',
       ].join('\n'),
-      html: `<h2>New project enquiry</h2><p><strong>Reference:</strong> ${enquiryId}</p><p><strong>Name:</strong> ${escapeHtml(fields.name)}</p><p><strong>Email:</strong> ${escapeHtml(fields.email)}</p><p><strong>Company:</strong> ${escapeHtml(fields.company || 'Not provided')}</p><p><strong>Service:</strong> ${escapeHtml(fields.service)}</p><p><strong>Project requirements:</strong><br>${escapeHtml(fields.details).replace(/\n/g, '<br>')}</p>${attachmentHtml}<p>The visitor consented to sharing these details and attachments with Intenext.</p>`,
+      html: `<h2>New project enquiry</h2><p><strong>Reference:</strong> ${enquiryId}</p><p><strong>Name:</strong> ${escapeHtml(fields.name)}</p><p><strong>Email:</strong> ${escapeHtml(fields.email)}</p><p><strong>Company:</strong> ${escapeHtml(fields.company || 'Not provided')}</p><p><strong>Service:</strong> ${escapeHtml(fields.service)}</p><p><strong>Project type:</strong> ${escapeHtml(fields.projectType || 'Not provided')}</p><p><strong>Budget:</strong> ${escapeHtml(fields.budget || 'Not decided')}</p><p><strong>Timeline:</strong> ${escapeHtml(fields.timeline || 'Not decided')}</p><p><strong>Reference URL:</strong> ${escapeHtml(fields.referenceUrl || 'Not provided')}</p><p><strong>Project requirements:</strong><br>${escapeHtml(fields.details).replace(/\n/g, '<br>')}</p>${attachmentHtml}<p>The visitor consented to sharing these details and attachments with Intenext.</p>`,
     })
     if (emailResult.error) throw new Error('The enquiry email could not be delivered. Please try again.')
 
