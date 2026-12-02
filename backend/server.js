@@ -59,10 +59,10 @@ function answerFromKnowledge(message, history, knowledge) {
     normalise(lastHistoryItem.content) === q
       ? safeHistory.slice(0, -1)
       : safeHistory
-  const previousUserMessage = [...historyWithoutCurrent].reverse().find(item =>
-    item && item.role === 'user' && typeof item.content === 'string'
-  )
-  const previous = normalise(previousUserMessage?.content)
+  const previousUserMessages = historyWithoutCurrent
+    .filter(item => item && item.role === 'user' && typeof item.content === 'string')
+    .map(item => normalise(item.content))
+  const previous = previousUserMessages[previousUserMessages.length - 1] || ''
   const services = knowledge.services || []
   const contact = knowledge.contact || {}
   const serviceTopics = [
@@ -163,14 +163,17 @@ function answerFromKnowledge(message, history, knowledge) {
   }
 
   if (includesAny(q, ['price', 'pricing', 'cost', 'fee', 'fees', 'how much', 'budget', 'quotation', 'quote'])) {
-    if (previous) {
-      const previousService = findService(previous)
-      if (previousService) {
-        return 'I don’t have verified standard pricing for ' + previousService.name + '. The cost depends on the specific requirements, so please request a quotation from Intenext.\n\n' + makeLink('Contact Intenext', contact.contact_page)
-      }
-      if (includesAny(previous, ['training', 'course', 'class'])) {
-        return 'I don’t have verified current course fees. Please confirm the fee, duration and next batch directly with Intenext.\n\n' + makeLink('Training page', knowledge.official_source_pages.training) + '\n' + makeLink('Contact Intenext', contact.contact_page)
-      }
+    // Resolve pricing against the most recent specific topic anywhere in the
+    // conversation, not only the immediately preceding short follow-up.
+    const serviceContext = [...previousUserMessages].reverse().map(findService).find(Boolean)
+    const trainingContext = [...previousUserMessages].reverse().find(item =>
+      includesAny(item, ['training', 'course', 'class', 'certification'])
+    )
+    if (serviceContext) {
+      return 'I don’t have verified standard pricing for ' + serviceContext.name + '. The cost depends on your requirements and project scope. Please request a quotation directly from Intenext.\n\n' + makeLink('Contact Intenext', contact.contact_page)
+    }
+    if (trainingContext) {
+      return 'I don’t have verified current course fees. Please confirm the fee, duration and next batch directly with Intenext.\n\n' + makeLink('Training page', knowledge.official_source_pages.training) + '\n' + makeLink('Contact Intenext', contact.contact_page)
     }
     return 'I don’t have verified current pricing, fees or quotations. These depend on the service and requirements. Please contact Intenext for current details.\n\n' + makeLink('Contact Intenext', contact.contact_page)
   }
