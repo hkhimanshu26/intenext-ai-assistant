@@ -84,6 +84,8 @@ function App() {
   const [error, setError] = useState('')
   const [mobileInfoOpen, setMobileInfoOpen] = useState(false)
   const [showServiceExplorer, setShowServiceExplorer] = useState(false)
+  const [showEnquiryForm, setShowEnquiryForm] = useState(false)
+  const [enquiry, setEnquiry] = useState({ name: '', email: '', company: '', service: 'Website design and development', details: '', consent: false })
   const chatBodyRef = useRef(null)
   const inputRef = useRef(null)
 
@@ -116,6 +118,14 @@ function App() {
       setLoading(false)
       inputRef.current?.focus()
     }
+  }
+
+  function submitEnquiry(event) {
+    event.preventDefault()
+    if (!enquiry.consent) return
+    const subject = encodeURIComponent('Project enquiry from ' + enquiry.name)
+    const body = encodeURIComponent(`Name: ${enquiry.name}\nEmail: ${enquiry.email}\nCompany: ${enquiry.company || 'Not provided'}\nService: ${enquiry.service}\nProject details: ${enquiry.details}\n\nShared with consent through the Intenext website assistant.`)
+    window.location.href = `mailto:info@intenext.in?subject=${subject}&body=${body}`
   }
 
   function resetChat() {
@@ -248,9 +258,24 @@ function App() {
             <div className="quick-prompts">
               <span>TRY ASKING</span>
               {quickPrompts.map(prompt => <button key={prompt} onClick={() => sendMessage(prompt)} disabled={loading}>{prompt}<ChevronRight size={13} /></button>)}
+              <button onClick={() => setShowEnquiryForm(value => !value)} aria-expanded={showEnquiryForm}><BriefcaseBusiness size={13}/> Project enquiry <ChevronRight size={13}/></button>
             </div>
           )}
 
+          {showEnquiryForm && (
+            <form className="enquiry-panel" onSubmit={submitEnquiry}>
+              <div className="enquiry-heading"><div><strong>Tell us about your project</strong><small>Share a few details and prepare an enquiry for Intenext.</small></div><button type="button" className="enquiry-close" onClick={() => setShowEnquiryForm(false)} aria-label="Close enquiry form"><X size={17}/></button></div>
+              <div className="enquiry-fields">
+                <label>Your name<input required maxLength={80} value={enquiry.name} onChange={e => setEnquiry({...enquiry,name:e.target.value})} placeholder="Your full name"/></label>
+                <label>Email address<input required type="email" maxLength={160} value={enquiry.email} onChange={e => setEnquiry({...enquiry,email:e.target.value})} placeholder="you@example.com"/></label>
+                <label>Company <span>(optional)</span><input maxLength={120} value={enquiry.company} onChange={e => setEnquiry({...enquiry,company:e.target.value})} placeholder="Company or organisation"/></label>
+                <label>Service<select value={enquiry.service} onChange={e => setEnquiry({...enquiry,service:e.target.value})}>{serviceAreas.map(item=><option key={item}>{item}</option>)}</select></label>
+                <label className="enquiry-details">Project requirements<textarea required minLength={10} maxLength={1500} value={enquiry.details} onChange={e => setEnquiry({...enquiry,details:e.target.value})} placeholder="Briefly describe what you would like to build..."/></label>
+              </div>
+              <label className="enquiry-consent"><input type="checkbox" required checked={enquiry.consent} onChange={e => setEnquiry({...enquiry,consent:e.target.checked})}/> I agree to share these details with Intenext for the purpose of responding to my enquiry.</label>
+              <div className="enquiry-actions"><span>Your email app will open with a draft. You must send it to complete the enquiry.</span><button type="submit"><Send size={14}/> Prepare email</button></div>
+            </form>
+          )}
           <div className="composer-area">
             <form className="message-composer" onSubmit={event => { event.preventDefault(); sendMessage() }}>
               <input ref={inputRef} value={input} onChange={event => setInput(event.target.value)} placeholder="Ask anything about Intenext..." aria-label="Write your message" />
