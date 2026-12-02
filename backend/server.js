@@ -255,11 +255,6 @@ app.post('/api/chat', async (req, res) => {
 })
 
 
-import multer from 'multer'
-import { createClient } from '@supabase/supabase-js'
-import { Resend } from 'resend'
-import { rateLimit } from 'express-rate-limit'
-import { randomUUID } from 'node:crypto'
 
 const allowedFiles = new Map([
   ['.pdf', new Set(['application/pdf'])],
