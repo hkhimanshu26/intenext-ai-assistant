@@ -17,7 +17,7 @@ const configuredOrigins = (process.env.FRONTEND_ORIGIN || '')
   .map(value => value.trim())
   .filter(Boolean)
   .map(value => {
-    try { return new URL(value).origin } catch { return value.replace(/\\/$/, '') }
+    try { return new URL(value).origin } catch { return value }
   })
 
 app.use(cors({
