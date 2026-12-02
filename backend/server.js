@@ -74,7 +74,7 @@ app.post('/api/chat', async (req, res) => {
       contents.push({ role: 'user', parts: [{ text: message }] })
     }
 
-    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash'
+    const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite'
     const geminiResponse = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(process.env.GEMINI_API_KEY)}`,
       {
