@@ -297,3 +297,51 @@ a{color:inherit}
 .company-logo{display:block;width:82px;height:68px;object-fit:contain;object-position:left center;}
 .brand-lockup{min-width:110px;}
 @media(max-width:560px){.company-logo{width:73px;height:60px;}}
+
+
+/* Milestone 1 — interactive service explorer */
+.service-explorer{
+  margin-top:16px;
+  padding:14px;
+  border:1px solid #e3dffc;
+  border-radius:14px;
+  background:linear-gradient(145deg,#faf9ff,#f4f2ff);
+  animation:serviceExplorerIn .22s ease-out;
+}
+@keyframes serviceExplorerIn{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.service-explorer-heading{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:11px;
+}
+.service-explorer-heading strong,.service-explorer-heading small{display:block}
+.service-explorer-heading strong{font-size:11px;font-weight:800;color:#34315f}
+.service-explorer-heading small{margin-top:3px;font-size:9px;color:#8582a6}
+.service-count{
+  flex-shrink:0;padding:5px 7px;border-radius:20px;
+  background:#ebe8ff;color:#655ac4;font-size:7px;font-weight:850;letter-spacing:.8px;
+}
+.service-explorer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.service-option{
+  display:flex;align-items:center;gap:8px;min-width:0;text-align:left;
+  padding:9px 8px;border:1px solid #e7e4f8;border-radius:10px;
+  background:#fff;color:#48466e;font-size:9px;font-weight:650;line-height:1.4;
+  transition:transform .18s,border-color .18s,background .18s,box-shadow .18s;
+}
+.service-option:hover{
+  transform:translateY(-1px);border-color:#bdb5f2;background:#fff;
+  box-shadow:0 5px 13px #5146ad12;
+}
+.service-option-icon{
+  width:27px;height:27px;flex-shrink:0;display:grid;place-items:center;
+  border-radius:8px;background:#f0eeff;color:#6257c4;
+}
+.service-option>span:nth-child(2){flex:1;min-width:0}
+.service-option-arrow{flex-shrink:0;color:#a19bcf}
+@media(max-width:560px){
+  .service-explorer{padding:11px;margin-top:12px}
+  .service-explorer-grid{grid-template-columns:1fr}
+  .service-option{font-size:10px;padding:9px}
+}
