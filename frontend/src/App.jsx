@@ -20,6 +20,20 @@ const quickPrompts = [
   'How can I contact Intenext?',
 ]
 
+// Service names are taken from backend/knowledge/intenext-data.json.
+const serviceAreas = [
+  'Website design and development',
+  'Software development',
+  'Digital marketing and SEO',
+  'UI/UX and creative design',
+  'Mobile application development',
+  'Voice IVR',
+  'Political and election campaigning',
+  'Automation',
+  'E-governance',
+  'E-commerce',
+]
+
 const initialMessage = {
   role: 'assistant',
   content: "Hello! I'm the Intenext Assistant. I can help you explore our services, learn about the company, and find the right way to get in touch. What would you like to know?",
@@ -69,6 +83,7 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [mobileInfoOpen, setMobileInfoOpen] = useState(false)
+  const [showServiceExplorer, setShowServiceExplorer] = useState(false)
   const chatBodyRef = useRef(null)
   const inputRef = useRef(null)
 
@@ -183,13 +198,30 @@ function App() {
                   <div className="starter-heading"><Sparkles size={13} /> SUGGESTED STARTING POINTS</div>
                   <div className="starter-grid">
                     {starterQuestions.map(({ icon: Icon, label, prompt, description }) => (
-                      <button className="starter-card" key={label} onClick={() => sendMessage(prompt)}>
+                      <button className="starter-card" key={label} onClick={() => label === 'Explore our services' ? setShowServiceExplorer(value => !value) : sendMessage(prompt)} aria-expanded={label === 'Explore our services' ? showServiceExplorer : undefined}>
                         <span className="starter-icon"><Icon size={17} /></span>
                         <span className="starter-copy"><strong>{label}</strong><small>{description}</small></span>
                         <ChevronRight size={16} className="starter-arrow" />
                       </button>
                     ))}
                   </div>
+                  {showServiceExplorer && (
+                    <section className="service-explorer" aria-label="Explore Intenext services">
+                      <div className="service-explorer-heading">
+                        <span><strong>Explore our services</strong><small>Choose a service to learn more.</small></span>
+                        <span className="service-count">{serviceAreas.length} AREAS</span>
+                      </div>
+                      <div className="service-explorer-grid">
+                        {serviceAreas.map((service, serviceIndex) => (
+                          <button className="service-option" key={service} onClick={() => sendMessage(`Tell me about ${service}.`)}>
+                            <span className="service-option-icon"><Globe2 size={15} /></span>
+                            <span>{service}</span>
+                            <ChevronRight size={14} className="service-option-arrow" />
+                          </button>
+                        ))}
+                      </div>
+                    </section>
+                  )}
                 </div>
               </div>
             )}
