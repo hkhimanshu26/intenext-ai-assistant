@@ -128,3 +128,69 @@ a{color:inherit}
 @media(max-width:560px){.app-shell{padding:0 15px}.site-header{height:68px}.brand-symbol{height:35px;width:35px}.brand-wordmark{font-size:19px}.brand-wordmark small{font-size:6px;top:21px}.header-actions{gap:10px}.availability{font-size:9px}.header-link{font-size:10px;padding:8px 9px}.header-link svg{display:none}.workspace{padding:20px 0 18px;gap:15px}.welcome-panel{padding:5px 1px 0}.eyebrow{font-size:8px;letter-spacing:1.6px}.welcome-panel h1{font-size:35px;line-height:1.08;letter-spacing:-1.8px;margin:13px 0 9px}.welcome-copy{font-size:11px;line-height:1.65}.assistant-panel{height:calc(100dvh - 245px);min-height:500px;border-radius:17px}.assistant-topbar{height:67px;padding:0 13px}.assistant-mark{height:37px;width:37px;border-radius:12px}.assistant-identity h2{font-size:12px}.assistant-identity p{font-size:9px}.chat-tools{gap:6px}.tool-button{width:32px;height:32px}.conversation{padding:17px 13px 12px}.conversation-divider{margin-bottom:18px}.conversation-divider small{font-size:7px}.welcome-message{gap:7px}.welcome-bot,.message-avatar{height:27px;width:27px;border-radius:9px}.welcome-bubble{font-size:11px;padding:11px 12px}.starter-heading{margin:17px 0 8px}.starter-card{padding:9px;gap:8px}.starter-icon{height:30px;width:30px}.starter-copy strong{font-size:10px}.starter-copy small{font-size:8px}.starter-arrow{width:14px}.chat-message{gap:7px;margin-bottom:15px}.message-main{max-width:calc(100% - 34px)}.message-bubble{font-size:11px}.assistant-response{padding:11px 12px}.user-response{padding:10px 12px}.message-meta{font-size:7px}.message-verified{font-size:6px}.quick-prompts{padding:9px 12px;gap:6px}.quick-prompts>span{display:none}.quick-prompts button{font-size:8px;padding:6px 8px}.composer-area{padding:10px 11px 11px}.message-composer{padding:5px 6px 5px 12px}.message-composer input{font-size:11px}.composer-hint{display:none}.message-composer button{height:35px;width:36px}.composer-footnote{font-size:7px;line-height:1.4}.composer-footnote span:last-child{display:none}.app-footer{min-height:42px;font-size:8px}.app-footer span:nth-child(2){display:none}}
 @media(max-width:360px){.header-link{display:none}.welcome-panel h1{font-size:32px}.assistant-panel{height:calc(100dvh - 225px)}.app-footer{justify-content:center}.app-footer a{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Modern indigo + violet theme */
+:root{color:#20213a;background:#f5f5fb}
+.app-shell{--ink:#20213a;--muted:#777892;--green:#5146a8;--green-2:#7065d8;--line:#e8e7f2;background:radial-gradient(ellipse at 8% 18%,#e9e8ff 0,transparent 36%),radial-gradient(ellipse at 92% 82%,#eee9ff 0,transparent 34%),#f8f8fc}
+.orb-one{background:#dcd9ff}.orb-two{background:#e5ddff}
+.site-header{border-color:#e8e7f1}
+.brand-symbol{background:linear-gradient(145deg,#7568e8,#43378f);box-shadow:0 6px 18px #5146a833}
+.brand-wordmark{color:#252541}.brand-wordmark>span{color:#8276ee}.brand-wordmark small{color:#85849f}
+.availability{color:#777792}.availability i,.online-pulse{background:#7a6dec;box-shadow:0 0 0 4px #7a6dec20}
+.header-link{color:#5548b5;border-color:#e1def9;background:#ffffffbd}
+.header-link:hover{border-color:#c4bef6}
+.mobile-info-toggle{color:#5c51b9}
+.eyebrow{color:#6559c4}.eyebrow-line{background:#958be9}
+.welcome-panel h1{color:#242440}.welcome-panel h1 em{color:#776be0}
+.welcome-copy{color:#777790}
+.feature-icon{border-color:#e7e4fa;background:#ffffffc7;color:#665bd0}
+.feature-item strong{color:#30304e}.feature-item small{color:#9291a9}
+.trust-note{border-color:#e7e4f8;background:#ffffff9c}
+.trust-icon{background:#f0efff;color:#7064d8}
+.trust-note strong{color:#4d4a75}.trust-note small{color:#9291a9}
+.welcome-footer{color:#9998ae}.footer-dot{background:#a49ce9}
+.assistant-panel{border-color:#e8e7f2;box-shadow:0 28px 85px #302b6712,0 3px 12px #302b6708}
+.assistant-topbar{border-color:#efeff6}
+.assistant-mark{background:linear-gradient(145deg,#f0efff,#e8e5ff);color:#6256c8}
+.assistant-identity h2{color:#2b2a49}.assistant-identity p{color:#9291a8}
+.secure-label{color:#9291a8}
+.tool-button{border-color:#ecebf5;background:#fafaff;color:#77769a}
+.tool-button:hover{background:#f0efff;color:#5549bd;border-color:#dcd8fb}
+.conversation{scrollbar-color:#dcdaf0 transparent}
+.conversation::-webkit-scrollbar-thumb{background:#dcdaf0}
+.conversation-divider span{background:#efeff6}.conversation-divider small{color:#a09fb3}
+.welcome-bot,.message-avatar{background:#f0efff;color:#6258c8}
+.message-author,.message-meta{color:#9998ad}
+.welcome-bubble{background:#f5f4ff;color:#555472}
+.starter-heading{color:#766bd1}
+.starter-card{border-color:#ecebf5}
+.starter-card:hover{border-color:#d0cbf7;box-shadow:0 7px 18px #5146a80e}
+.starter-icon{background:#f2f0ff;color:#685dd0}
+.starter-copy strong{color:#3b3a5b}.starter-copy small{color:#9291a9}
+.starter-arrow{color:#a4a2ba}.starter-card:hover .starter-arrow{color:#6256c8}
+.message-verified{color:#8c83d4}
+.assistant-response{border-color:#e9e7fa;background:#f6f5ff;color:#4d4c6d}
+.user-response{background:linear-gradient(135deg,#675bd2,#463b9c);box-shadow:0 5px 16px #5146a82c}
+.answer-paragraph strong{color:#39366e}
+.answer-list li{border-color:#ebe9fa}
+.answer-list li:before{background:#887be9}
+.formatted-answer a{color:#5d51c1;border-color:#d2cdf7}
+.formatted-answer a:hover{color:#40358f;border-color:#887be9}
+.typing-indicator i{background:#8b80e8}
+.error-card{background:#fff3f4;color:#a34e66}
+.error-card button{color:#98435d}
+.quick-prompts{border-color:#efeff6}
+.quick-prompts>span{color:#a09fb3}
+.quick-prompts button{border-color:#e9e7f5;color:#716f91}
+.quick-prompts button:hover:not(:disabled){background:#f4f2ff;border-color:#d5d0fa;color:#5145ad}
+.composer-area{border-color:#efeff6}
+.message-composer{border-color:#e7e5f3;background:#fcfcff}
+.message-composer:focus-within{border-color:#aaa1ee;box-shadow:0 0 0 3px #f0efff}
+.message-composer input{color:#3c3b5c}
+.message-composer button{background:#5146ad}
+.message-composer button:hover:not(:disabled){background:#6a5ed2}
+.message-composer button:disabled{background:#e8e6f5;color:#a4a1c0}
+.composer-footnote{color:#a09fb3}.composer-footnote span:first-child{color:#8179bd}
+.app-footer{border-color:#e8e7f1;color:#a09fb3}
+.app-footer a{color:#7065c8}.app-footer a:hover{color:#463a9b}
+@media(prefers-color-scheme:dark){/* Keep the intentionally light brand canvas consistent across devices. */}
