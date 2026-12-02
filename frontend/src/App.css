@@ -345,3 +345,25 @@ a{color:inherit}
   .service-explorer-grid{grid-template-columns:1fr}
   .service-option{font-size:10px;padding:9px}
 }
+
+
+/* Milestone 2 — consent-based project enquiry form */
+.enquiry-panel{margin:0 18px 12px;padding:16px;border:1px solid #ded9fb;border-radius:15px;background:linear-gradient(145deg,#fbfaff,#f5f3ff);box-shadow:0 8px 24px #5146ad0b}
+.enquiry-heading{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:13px}
+.enquiry-heading strong,.enquiry-heading small{display:block}
+.enquiry-heading strong{font-size:13px;font-weight:850;color:#302d58}
+.enquiry-heading small{font-size:10px;color:#8581a4;margin-top:4px}
+.enquiry-close{border:0;background:transparent;color:#817bb0;padding:3px}
+.enquiry-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.enquiry-fields label{display:flex;flex-direction:column;gap:5px;color:#514d79;font-size:10px;font-weight:750}
+.enquiry-fields label span{display:inline;color:#9995b2;font-weight:500}
+.enquiry-fields input,.enquiry-fields select,.enquiry-fields textarea{width:100%;min-width:0;border:1px solid #e2def5;border-radius:9px;padding:9px 10px;background:#fff;color:#393653;font-size:11px;outline:none}
+.enquiry-fields input:focus,.enquiry-fields select:focus,.enquiry-fields textarea:focus{border-color:#8e83e4;box-shadow:0 0 0 3px #7569df15}
+.enquiry-details{grid-column:1/-1}
+.enquiry-fields textarea{min-height:76px;resize:vertical}
+.enquiry-consent{display:flex;align-items:flex-start;gap:8px;margin-top:12px;color:#716d8e;font-size:9px;line-height:1.5}
+.enquiry-consent input{margin:1px 0 0;accent-color:#6559cf}
+.enquiry-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px}
+.enquiry-actions>span{font-size:9px;color:#8b87a5;line-height:1.4}
+.enquiry-actions button{display:flex;align-items:center;gap:7px;flex-shrink:0;border:0;border-radius:9px;padding:10px 13px;background:linear-gradient(135deg,#7165df,#5146ad);color:white;font-size:10px;font-weight:800;box-shadow:0 4px 12px #5146ad25}
+@media(max-width:560px){.enquiry-panel{margin:0 10px 10px;padding:12px}.enquiry-fields{grid-template-columns:1fr}.enquiry-details{grid-column:auto}.enquiry-actions{align-items:stretch;flex-direction:column}.enquiry-actions button{justify-content:center}}
