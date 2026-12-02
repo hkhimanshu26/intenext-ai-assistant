@@ -12,3 +12,19 @@
 .footer{position:relative;z-index:1;border-top:1px solid #e2e8df;min-height:55px;display:flex;align-items:center;justify-content:space-between;color:#9aa49b;font-size:10px}
 @media(max-width:850px){.page-shell{padding:0 5%}.main-layout{grid-template-columns:1fr;gap:28px;padding:38px 0}.intro-panel h1{font-size:48px}.intro-points{grid-template-columns:1fr 1fr;gap:15px}.side-note{margin-top:28px}.chat-card{min-height:570px}.intro-copy{max-width:560px}}
 @media(max-width:520px){.topbar{height:68px}.topbar-right{font-size:9px;letter-spacing:.6px}.topbar-divider{margin:0 2px}.main-layout{padding:30px 0}.intro-panel h1{font-size:43px;letter-spacing:-2px}.intro-copy{font-size:13px}.intro-points{grid-template-columns:1fr}.intro-points>div:nth-child(n+3){display:none}.side-note{margin-top:23px}.chat-card{min-height:570px;border-radius:15px}.chat-header{padding:0 15px}.chat-body{padding:18px 14px 5px}.suggestions{padding:12px 14px}.footer{font-size:9px;gap:10px}.footer span:last-child{text-align:right}}
+
+/* Structured assistant response styling */
+.assistant-bubble{padding:14px 16px;background:#f3f7f1;border:1px solid #e8efe5;color:#3e4d42}
+.formatted-answer{display:grid;gap:11px}
+.answer-paragraph{margin:0;line-height:1.75;white-space:normal}
+.answer-line{display:block}
+.answer-line+.answer-line{margin-top:5px}
+.answer-paragraph strong{font-weight:700;color:#263d2d}
+.answer-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.answer-list li{position:relative;padding:9px 11px 9px 29px;background:#fff;border:1px solid #e7eee4;border-radius:9px;line-height:1.6}
+.answer-list li:before{content:"";position:absolute;left:13px;top:17px;width:6px;height:6px;border-radius:50%;background:#7d9b75}
+.formatted-answer a{display:inline-flex;align-items:center;gap:4px;color:#356b48;font-weight:650;text-decoration:none;border-bottom:1px solid #c6d9c2;overflow-wrap:anywhere}
+.formatted-answer a:hover{color:#1e4c32;border-color:#6f9871}
+.message-row.assistant .message-content{max-width:88%;min-width:0}
+.message-row.assistant .bubble{font-size:13px}
+@media(max-width:520px){.message-row.assistant .message-content{max-width:calc(100% - 36px)}.assistant-bubble{padding:12px 13px}.answer-list li{padding:8px 9px 8px 25px}.answer-list li:before{left:11px}}
