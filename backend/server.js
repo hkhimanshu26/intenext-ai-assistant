@@ -12,10 +12,33 @@ const PORT = process.env.PORT || 5000
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const knowledgePath = path.join(__dirname, 'knowledge', 'intenext-data.json')
 
+const configuredOrigins = (process.env.FRONTEND_ORIGIN || '')
+  .split(',')
+  .map(value => value.trim())
+  .filter(Boolean)
+  .map(value => {
+    try { return new URL(value).origin } catch { return value.replace(/\\/$/, '') }
+  })
+
 app.use(cors({
-  origin: process.env.FRONTEND_ORIGIN
-    ? process.env.FRONTEND_ORIGIN.split(',').map(value => value.trim())
-    : 'http://localhost:5173',
+  origin(origin, callback) {
+    // Requests without an Origin header (for example, server-to-server health checks) are allowed.
+    if (!origin) return callback(null, true)
+
+    let isAllowedVercelDeployment = false
+    try {
+      const parsed = new URL(origin)
+      isAllowedVercelDeployment =
+        parsed.protocol === 'https:' && parsed.hostname.endsWith('.vercel.app')
+    } catch {
+      isAllowedVercelDeployment = false
+    }
+
+    const isAllowedLocalhost =
+      origin === 'http://localhost:5173' || origin === 'http://127.0.0.1:5173'
+
+    callback(null, configuredOrigins.includes(origin) || isAllowedVercelDeployment || isAllowedLocalhost)
+  },
 }))
 app.use(express.json({ limit: '1mb' }))
 
