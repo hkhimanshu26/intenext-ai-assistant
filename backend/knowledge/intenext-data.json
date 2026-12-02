@@ -1,7 +1,7 @@
 {
   "company": "Intenext Solutions",
   "website": "https://intenext.in/",
-  "knowledge_reviewed_on": "2026-12-01",
+  "knowledge_reviewed_on": "2026-12-02",
   "official_source_pages": {
     "home": "https://intenext.in/",
     "about": "https://intenext.in/about/",
@@ -17,7 +17,11 @@
     "e_governance_legacy": "https://intenext.in/e-governance/",
     "e_governance_solutions": "https://intenext.in/public/eGovernance",
     "e_office": "https://intenext.in/eOffice",
-    "client_directory": "https://intenext.in/clientele/"
+    "client_directory": "https://intenext.in/clientele/",
+    "web_development_plans": "https://intenext.in/webDevelopmentPlans",
+    "full_stack_training": "https://intenext.in/public/fullStackDeveloper",
+    "digital_marketing": "https://intenext.in/digitalMarketing",
+    "public_internships": "https://intenext.in/public/internship"
   },
   "company_overview": {
     "description": "Intenext Solutions presents itself as a technology consulting, software development and digital services company. Its About page says the company began in 2013 and describes an end-to-end offering spanning strategic concept development, business analysis, software development and online marketing.",
@@ -188,7 +192,13 @@
     "Only name BPSC, Education Office, Industry Department and PERD as labels displayed under 'Our Client' on the legacy E-Governance page; do not infer contract scope or expand abbreviations without a source.",
     "Client testimonials are self-published website testimonials. Attribute them as such and never present their claimed outcomes as independently verified or guaranteed.",
     "If asked for portfolio projects or case studies, explain the limits of the publicly accessible portfolio information and offer the official Portfolio or Clients page rather than fabricating project titles, technologies, dates or results.",
-    "Describe E-Office, e-governance, workflow, employee appraisal, portfolio management, health and family services, education management, performance tracking and e-waste management as publicly described solution areas, not automatically as named completed client projects."
+    "Describe E-Office, e-governance, workflow, employee appraisal, portfolio management, health and family services, education management, performance tracking and e-waste management as publicly described solution areas, not automatically as named completed client projects.",
+    "When asked about website development package prices, use the web_development_packages section and reproduce the published package prices and inclusions accurately. State that they are website-published prices and a final quote must be confirmed with Intenext.",
+    "Do not apply website development package prices to unrelated services or custom requirements.",
+    "When asked about digital marketing, use digital_marketing_details to explain the published service scope and technical SEO approach. Never guarantee rankings or campaign outcomes.",
+    "When asked about e-governance, use e_governance_details for the current solution catalogue, G2C/G2G/G2E/G2B models and implementation approach. Distinguish solution descriptions from completed client projects.",
+    "When asked about full-stack training, use full_stack_training_details. Do not invent course duration, fees, batch dates or placement guarantees.",
+    "When asked about internships, use internship_details and do not claim a listed role is currently open without checking the live official page."
   ],
   "client_industries": [
     {
@@ -403,5 +413,264 @@
       "If a visitor asks for the exact number of clients or projects, attribute each figure to the specific page and mention the page wording rather than reconciling the figures."
     ],
     "public_portfolio_note": "The homepage includes a Portfolio navigation link, but the public pages reviewed did not expose a detailed project-by-project portfolio with project titles, dates, technologies, scope and outcome evidence. Do not infer that testimonials or solution descriptions are complete case studies."
+  },
+  "web_development_packages": {
+    "source": "https://intenext.in/webDevelopmentPlans",
+    "published_on_site": true,
+    "currency": "INR",
+    "packages": [
+      {
+        "name": "Starter",
+        "published_price": "₹4,999",
+        "positioning": "Build a digital foundation and establish an online presence.",
+        "published_inclusions": [
+          "5 pages",
+          "524 MB SSD disk space",
+          "Online order form",
+          "2 web mail accounts",
+          "Free .in domain",
+          "Social media page integration",
+          "SEO-friendly setup",
+          "Free SSL certificate",
+          "1 year support"
+        ]
+      },
+      {
+        "name": "Basic (also labelled Growth Plan)",
+        "published_price": "₹7,999",
+        "positioning": "Expand reach, improve engagement and generate leads.",
+        "published_inclusions": [
+          "10–15 pages",
+          "1 GB SSD disk space",
+          "Online order form",
+          "5 web mail accounts",
+          "Free .in or .com domain",
+          "Social media page integration",
+          "SEO-friendly setup",
+          "Free SSL certificate",
+          "1 year support"
+        ]
+      },
+      {
+        "name": "Premium",
+        "published_price": "₹14,999",
+        "positioning": "Strengthen the brand and expand digital reach.",
+        "published_inclusions": [
+          "15–20 pages",
+          "2 GB SSD disk space",
+          "Online order form",
+          "10 web mail accounts",
+          "Free .in or .com domain",
+          "Social media page integration",
+          "SEO-friendly setup",
+          "Free SSL certificate",
+          "1 year support"
+        ]
+      }
+    ],
+    "pricing_response_rules": [
+      "These are prices currently displayed on the official Web Development Plans page; present them as published website prices, not a guaranteed final quotation.",
+      "Explain that the listed package inclusions are the published scope. Confirm custom features, integrations, extra pages, hosting or renewal charges, content, timelines and any other exclusions directly with Intenext before purchase.",
+      "For requirements outside the listed packages, recommend requesting a customised quotation through https://intenext.in/Contact.",
+      "Do not assume these website packages apply to custom software, mobile apps, e-governance, digital marketing or other services."
+    ]
+  },
+  "digital_marketing_details": {
+    "source": "https://intenext.in/digitalMarketing",
+    "published_services": [
+      "Search engine optimisation (SEO)",
+      "Social media marketing",
+      "Pay-per-click advertising (PPC)",
+      "Online reputation management",
+      "Website design and development"
+    ],
+    "technical_seo_approach": [
+      "Review website navigation and usability",
+      "Review title tags and metadata",
+      "Optimise images",
+      "Review website loading speed",
+      "Conduct an initial technical SEO audit",
+      "Implement recommended changes or guide the client's team, depending on the client's preference"
+    ],
+    "positioning": "The official page describes customer-centric search marketing and digital campaigns intended to improve visibility and engagement.",
+    "caution": "Do not promise search rankings, leads, sales, ROI or a specific performance result. Explain that outcomes depend on the website, market, competition, budget, implementation and other factors."
+  },
+  "e_governance_details": {
+    "source": "https://intenext.in/public/eGovernance",
+    "overview": "Digital governance uses technology to improve government administration, public-service delivery, information management and coordination.",
+    "solution_catalogue": [
+      {
+        "name": "E-Office Solutions",
+        "details": "Digital office management for document handling, file movement, approvals and administrative workflows."
+      },
+      {
+        "name": "E-Waste Management",
+        "details": "Digital platforms supporting e-waste tracking, collection coordination, reporting and management processes."
+      },
+      {
+        "name": "Workflow Management",
+        "details": "Structured workflows for task assignment, approvals, communication and process monitoring."
+      },
+      {
+        "name": "Employee Appraisal",
+        "details": "Employee performance reviews, appraisal records and evaluation management."
+      },
+      {
+        "name": "Portfolio Management",
+        "details": "Centralised management of projects, portfolios, progress information and institutional records."
+      },
+      {
+        "name": "Health & Family Services",
+        "details": "Digital service management for health-related records and family-service administration."
+      },
+      {
+        "name": "Education Management",
+        "details": "Technology-enabled platforms for educational administration and academic information management."
+      },
+      {
+        "name": "Performance Tracking",
+        "details": "Dashboards and reporting tools to monitor activities, progress and organisational performance."
+      }
+    ],
+    "governance_interaction_models": [
+      {
+        "model": "G2C",
+        "meaning": "Government to Citizen",
+        "description": "Accessible digital public services and citizen engagement."
+      },
+      {
+        "model": "G2G",
+        "meaning": "Government to Government",
+        "description": "Information sharing and coordination between departments."
+      },
+      {
+        "model": "G2E",
+        "meaning": "Government to Employee",
+        "description": "Digital employee services and internal administration."
+      },
+      {
+        "model": "G2B",
+        "meaning": "Government to Business",
+        "description": "Digital interaction and service delivery for businesses."
+      }
+    ],
+    "published_application_sectors": [
+      "Police and public safety",
+      "Education",
+      "Healthcare",
+      "Agriculture",
+      "Rural development",
+      "Public administration"
+    ],
+    "published_benefits": [
+      "Improved administrative efficiency",
+      "Greater workflow transparency",
+      "Better coordination between teams and departments",
+      "Organised information and reporting to support data-driven decisions"
+    ],
+    "implementation_approach": [
+      {
+        "step": "Understand",
+        "details": "Understand institutional needs, challenges and project objectives."
+      },
+      {
+        "step": "Design",
+        "details": "Plan solution architecture, features and user experience."
+      },
+      {
+        "step": "Develop",
+        "details": "Build and test the digital platform according to requirements."
+      },
+      {
+        "step": "Deploy & Support",
+        "details": "Implement the solution and discuss ongoing technical support."
+      }
+    ],
+    "faq_guidance": {
+      "customisation": "The official page says digital solutions can be planned and customised according to departmental requirements, workflows and project scope.",
+      "post_implementation": "Post-implementation support and maintenance requirements can be discussed and defined according to the project agreement."
+    },
+    "caution": "These are publicly described solution categories and capabilities, not proof that every listed module is a separately packaged product or a completed project for a named client. Confirm exact scope and integrations with Intenext."
+  },
+  "full_stack_training_details": {
+    "source": "https://intenext.in/public/fullStackDeveloper",
+    "overview": "The programme page describes learning to build complete web applications, from responsive user interfaces to server-side logic, databases and APIs.",
+    "learning_areas": [
+      {
+        "name": "Frontend Development",
+        "details": "Responsive layouts, interactive interfaces and accessible user experiences for websites and web applications."
+      },
+      {
+        "name": "Backend Development",
+        "details": "Server-side logic, form handling, authentication, business rules and API development."
+      },
+      {
+        "name": "Database Skills",
+        "details": "Database concepts and the role of SQL and NoSQL systems in application development."
+      }
+    ],
+    "learning_approach": [
+      "Learn",
+      "Build",
+      "Test",
+      "Improve"
+    ],
+    "caution": "The page does not establish current fees, duration, batch dates, eligibility or guaranteed placement. Direct visitors to Intenext for current programme details."
+  },
+  "internship_details": {
+    "source": "https://intenext.in/public/internship",
+    "published_context": "The page describes full-time internship opportunities based at the Patna office, with practical learning, real-world projects and collaboration with professionals.",
+    "tracks": [
+      {
+        "role": "Full-Stack Developer Intern",
+        "learning_areas": [
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Front-end development",
+          "Back-end fundamentals",
+          "Database basics"
+        ],
+        "description": "Practical experience contributing to front-end and back-end web application projects."
+      },
+      {
+        "role": "UI/UX Designer Intern",
+        "learning_areas": [
+          "UI design",
+          "UX fundamentals",
+          "Wireframes",
+          "Prototypes",
+          "Design thinking"
+        ],
+        "description": "Create intuitive layouts and user-focused digital experiences."
+      },
+      {
+        "role": "Digital Marketing Intern",
+        "learning_areas": [
+          "SEO fundamentals",
+          "Social media marketing",
+          "Content creation",
+          "Analytics basics"
+        ],
+        "description": "Learn digital marketing practices and campaign analysis."
+      },
+      {
+        "role": "Data Analyst Intern",
+        "learning_areas": [
+          "Data collection",
+          "Data cleaning",
+          "Data analysis",
+          "Charts and visualisation"
+        ],
+        "description": "Develop analytical skills and use data to support insights and decisions."
+      }
+    ],
+    "internship_learning_cycle": [
+      "Learn",
+      "Create",
+      "Collaborate",
+      "Innovate"
+    ],
+    "caution": "The page describes internship tracks but does not confirm current openings or application status. Check the official internship page or contact Intenext before saying a role is currently available."
   }
 }
