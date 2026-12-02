@@ -351,7 +351,14 @@ app.post('/api/enquiries', enquiryLimiter, (req, res, next) => {
     if (!allowedServices.has(fields.service)) return res.status(400).json({ error: 'Please select a valid service.' })
     if (fields.details.length < 10 || fields.details.length > 1500) return res.status(400).json({ error: 'Project requirements must be 10–1,500 characters.' })
     if (fields.projectType.length > 60 || fields.budget.length > 60 || fields.timeline.length > 60 || fields.referenceUrl.length > 500) return res.status(400).json({ error: 'Please check the project planning details and reference URL.' })
-    if (fields.referenceUrl && !/^https?:\\/\\//i.test(fields.referenceUrl)) return res.status(400).json({ error: 'Reference URL must start with http:// or https://.' })
+    if (fields.referenceUrl) {
+      try {
+        const parsedReference = new URL(fields.referenceUrl)
+        if (!['http:', 'https:'].includes(parsedReference.protocol)) throw new Error('invalid protocol')
+      } catch {
+        return res.status(400).json({ error: 'Please enter a valid http:// or https:// reference URL.' })
+      }
+    }
 
     const files = req.files || []
     if (files.reduce((total, file) => total + file.size, 0) > maxTotalSize) {
