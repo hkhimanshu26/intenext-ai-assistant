@@ -274,3 +274,20 @@ a{color:inherit}
   .assistant-title-wrap .chatbot-kicker{font-size:7px}
   .message-composer button{width:39px;height:37px}
 }
+
+
+/* Slightly stronger chatbot typography for easier reading */
+.assistant-identity h2{font-weight:800}
+.assistant-identity p{font-weight:650}
+.message-author,.message-meta{font-weight:850}
+.welcome-bubble{font-weight:500}
+.starter-copy strong{font-weight:700}
+.starter-copy small{font-weight:500}
+.message-bubble{font-weight:500}
+.assistant-response{font-weight:500}
+.answer-paragraph{font-weight:500}
+.answer-list li{font-weight:500}
+.answer-paragraph strong{font-weight:800}
+.formatted-answer a{font-weight:750}
+.message-composer input{font-weight:500}
+.quick-prompts button{font-weight:600}
