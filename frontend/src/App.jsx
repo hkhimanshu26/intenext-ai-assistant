@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { ArrowUp, Bot, BriefcaseBusiness, Building2, ChevronRight, CircleHelp, Globe2, MessageCircle, RotateCcw, Sparkles, UserRound } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowUp, Bot, BriefcaseBusiness, Building2, ChevronRight, CircleHelp, Globe2, MessageCircle, RotateCcw, Sparkles, UserRound, ExternalLink } from 'lucide-react'
 import './App.css'
 
 const starterQuestions = [
@@ -13,11 +13,56 @@ const initialMessage = {
   content: "Hello! I'm the Intenext AI Assistant. I can help you explore our services, learn about the company, and find the right way to get in touch. What would you like to know?",
 }
 
+function renderInline(text, keyPrefix = 'text') {
+  const pattern = /(https?:\/\/[^\s)]+|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,})/g
+  return text.split(pattern).filter(Boolean).map((part, index) => {
+    if (/^https?:\/\//i.test(part)) {
+      const cleanUrl = part.replace(/[.,!?;]+$/, '')
+      const trailing = part.slice(cleanUrl.length)
+      return <span key={keyPrefix + index}><a href={cleanUrl} target="_blank" rel="noreferrer">{cleanUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}<ExternalLink size={11} /></a>{trailing}</span>
+    }
+    if (/^[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}$/.test(part)) {
+      return <a key={keyPrefix + index} href={`mailto:${part}`}>{part}</a>
+    }
+    return part
+  })
+}
+
+function FormattedAnswer({ content }) {
+  const blocks = String(content || '').split(/\n\s*\n/).map(block => block.trim()).filter(Boolean)
+  return (
+    <div className="formatted-answer">
+      {blocks.map((block, index) => {
+        const lines = block.split('\n').map(line => line.trim()).filter(Boolean)
+        const isList = lines.length > 0 && lines.every(line => /^[•*-]\s+/.test(line))
+        if (isList) {
+          return <ul className="answer-list" key={index}>{lines.map((line, itemIndex) => <li key={itemIndex}>{renderInline(line.replace(/^[•*-]\s+/, ''), `list-${index}-${itemIndex}-`)}</li>)}</ul>
+        }
+        return (
+          <p className="answer-paragraph" key={index}>
+            {lines.map((line, lineIndex) => {
+              const labelMatch = line.match(/^([^:]{2,45}):\s*(.*)$/)
+              return <span className="answer-line" key={lineIndex}>
+                {labelMatch ? <><strong>{labelMatch[1]}:</strong> {renderInline(labelMatch[2], `line-${index}-${lineIndex}-`)}</> : renderInline(line, `line-${index}-${lineIndex}-`)}
+              </span>
+            })}
+          </p>
+        )
+      })}
+    </div>
+  )
+}
+
 function App() {
   const [messages, setMessages] = useState([initialMessage])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const chatBodyRef = useRef(null)
+
+  useEffect(() => {
+    if (chatBodyRef.current) chatBodyRef.current.scrollTo({ top: chatBodyRef.current.scrollHeight, behavior: 'smooth' })
+  }, [messages, loading, error])
 
   async function sendMessage(text = input) {
     const question = text.trim()
@@ -86,14 +131,16 @@ function App() {
             <button className="icon-button" onClick={resetChat} title="Start a new conversation" aria-label="Start a new conversation"><RotateCcw size={17} /></button>
           </div>
 
-          <div className="chat-body">
+          <div className="chat-body" ref={chatBodyRef} aria-live="polite">
             <div className="date-label"><span /> YOUR CONVERSATION <span /></div>
             {messages.map((message, index) => (
               <div className={`message-row ${message.role}`} key={`${index}-${message.role}`}>
                 {message.role === 'assistant' && <div className="message-avatar"><Bot size={15} /></div>}
                 <div className="message-content">
                   <div className="message-name">{message.role === 'assistant' ? 'INTENEXT ASSISTANT' : 'YOU'}</div>
-                  <div className="bubble">{message.content}</div>
+                  <div className={`bubble ${message.role === 'assistant' ? 'assistant-bubble' : ''}`}>
+                    {message.role === 'assistant' ? <FormattedAnswer content={message.content} /> : message.content}
+                  </div>
                 </div>
                 {message.role === 'user' && <div className="user-avatar"><UserRound size={15} /></div>}
               </div>
@@ -108,7 +155,7 @@ function App() {
             <input value={input} onChange={e => setInput(e.target.value)} placeholder="Write your message..." aria-label="Write your message" />
             <button type="submit" disabled={!input.trim() || loading} aria-label="Send message"><ArrowUp size={19} /></button>
           </form>
-          <div className="disclaimer">AI-generated responses may not always be accurate. Please verify important details.</div>
+          <div className="disclaimer">Responses are based on Intenext’s published information. Please verify important details.</div>
         </section>
       </section>
       <footer className="footer"><span>© {new Date().getFullYear()} Intenext Assistant</span><span>Thoughtful technology. Better conversations.</span></footer>
