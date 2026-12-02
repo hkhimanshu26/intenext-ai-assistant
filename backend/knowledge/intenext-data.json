@@ -213,7 +213,8 @@
     "When asked about Full Stack Developer skills or role expectations, use full_stack_training_details and accurately list the technologies and project areas shown on the official page. Do not invent course duration or fees.",
     "When asked about IVR, toll-free, missed-call or SMS pricing, use communication_product_plans and identify the specific product. Do not mix plan features between products or invent missing plan durations.",
     "For SMS questions, distinguish the transactional messaging use cases and features from the promotional SMS package table. Explain that exact rates, taxes and compliance details need confirmation.",
-    "All package prices are website-published figures, not guaranteed quotations. Encourage visitors to confirm current price, taxes, scope, availability and terms with Intenext before ordering."
+    "All package prices are website-published figures, not guaranteed quotations. Encourage visitors to confirm current price, taxes, scope, availability and terms with Intenext before ordering.",
+    "The current official IVR and toll-free plan pages each list 3-month, 6-month and 12-month options. Use the latest plan names, prices, minutes and GST notes stored in communication_product_plans; do not omit the 3-month plan."
   ],
   "client_industries": [
     {
@@ -795,10 +796,19 @@
     "ivr": {
       "source": "https://intenext.in/ivrPlans",
       "currency": "INR",
-      "tax_note": "The page states 18% GST extra for the 12-month plan and says add-ons are charged separately; confirm tax and plan terms for all options.",
+      "tax_note": "The official page states all plan prices are exclusive of 18% GST. Add-on services are charged separately. Confirm current plan terms with Intenext.",
       "plans": [
         {
-          "name": "Business 6 Month Plan",
+          "name": "Starter — 3 Month Plan",
+          "published_price": "₹5,500 / 3 months",
+          "included": [
+            "1,500 free minutes",
+            "2 GB recording storage",
+            "2 agents"
+          ]
+        },
+        {
+          "name": "Business — 6 Month Plan",
           "published_price": "₹10,800 / 6 months",
           "included": [
             "4,500 free minutes",
@@ -832,8 +842,18 @@
       "currency": "INR",
       "plans": [
         {
-          "name": "6 Month Plan",
-          "published_price": "₹17,400",
+          "name": "Starter — 3 Month Plan",
+          "published_price": "₹9,200 / 3 months",
+          "included": [
+            "3,000 free minutes",
+            "2 GB recording storage",
+            "2 agents",
+            "Toll-free calling service"
+          ]
+        },
+        {
+          "name": "Business — 6 Month Plan",
+          "published_price": "₹17,400 / 6 months",
           "included": [
             "5,000 free minutes",
             "2 GB recording storage",
@@ -843,7 +863,7 @@
         },
         {
           "name": "12 Month Plan",
-          "published_price": "₹26,500",
+          "published_price": "₹26,500 / 12 months",
           "included": [
             "7,000 free minutes",
             "2 GB recording storage",
