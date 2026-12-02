@@ -291,3 +291,9 @@ a{color:inherit}
 .formatted-answer a{font-weight:750}
 .message-composer input{font-weight:500}
 .quick-prompts button{font-weight:600}
+
+
+/* Official Intenext Solutions logo */
+.company-logo{display:block;width:82px;height:68px;object-fit:contain;object-position:left center;}
+.brand-lockup{min-width:110px;}
+@media(max-width:560px){.company-logo{width:73px;height:60px;}}
