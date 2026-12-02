@@ -84,6 +84,131 @@ function answerFromKnowledge(message, history, knowledge) {
     return services.find(item => normalise(item.name) === normalise(match.name)) || null
   }
 
+  const detailLink = (label, url) => makeLink(label, url)
+  const renderPlans = plans => formatList((plans || []).map(plan =>
+    plan.name + ' — ' + plan.published_price + (plan.published_inclusions ? '\\n' + plan.published_inclusions.map(item => '   - ' + item).join('\\n') : '') +
+    (plan.included ? '\\n' + plan.included.map(item => '   - ' + item).join('\\n') : '')
+  ))
+
+  // Specific knowledge routes run before broad service matching so detailed
+  // package, product and programme questions are answered from their sections.
+  if (includesAny(q, ['website package', 'website packages', 'web development package', 'web development packages', 'website plan', 'website plans', 'web design price', 'website price', 'website pricing'])) {
+    const data = knowledge.web_development_packages || {}
+    return [
+      'Intenext publishes these website development packages:',
+      renderPlans(data.packages),
+      'Additional capabilities: ' + (data.additional_service_capabilities || []).join('; ') + '.',
+      'These are published website prices. Custom features, extra pages, integrations, hosting or renewal charges, content and timelines should be confirmed in a final quotation.',
+      detailLink('View website plans', data.source || knowledge.website),
+      detailLink('Request a quotation', contact.contact_page)
+    ].join('\\n\\n')
+  }
+
+  if (includesAny(q, ['digital marketing package', 'digital marketing packages', 'marketing plan', 'marketing plans', 'digital marketing price', 'digital marketing pricing'])) {
+    const data = knowledge.digital_marketing_packages || {}
+    const plans = (data.plans || []).map(plan =>
+      plan.name + ' — ' + plan.published_price + '\\n' + formatList(plan.published_inclusions || [])
+    )
+    return [
+      'Intenext publishes these monthly digital marketing plans:',
+      plans.join('\\n\\n'),
+      'Important: lead volumes are targets, not guaranteed results. Confirm campaign scope, ad-credit terms, platforms, deliverables and exclusions before purchase.',
+      detailLink('View digital marketing plans', data.source || knowledge.website),
+      detailLink('Contact Intenext', contact.contact_page)
+    ].join('\\n\\n')
+  }
+
+  if (includesAny(q, ['ivr', 'toll free', 'toll-free', 'missed call', 'missed-call', 'transactional sms', 'promotional sms', 'sms plan', 'sms pricing'])) {
+    const plans = knowledge.communication_product_plans || {}
+    let selected = null
+    let title = ''
+    if (includesAny(q, ['toll free', 'toll-free'])) { selected = plans.toll_free; title = 'Toll-free plans' }
+    else if (includesAny(q, ['missed call', 'missed-call'])) { selected = plans.missed_call; title = 'Missed-call plans' }
+    else if (includesAny(q, ['transactional sms', 'promotional sms', 'sms plan', 'sms pricing'])) { selected = plans.transactional_sms; title = 'SMS services and published package information' }
+    else { selected = plans.ivr; title = 'Voice IVR plans' }
+    if (!selected) return 'Please contact Intenext to confirm the current product details.\\n\\n' + detailLink('Contact Intenext', contact.contact_page)
+    if (selected.plans) {
+      return [
+        title + ':',
+        renderPlans(selected.plans),
+        selected.tax_note || '',
+        selected.charges_after_included_minutes || '',
+        selected.caution || '',
+        detailLink('Official plan page', selected.source || knowledge.website),
+        detailLink('Contact Intenext', contact.contact_page)
+      ].filter(Boolean).join('\\n\\n')
+    }
+    return [
+      title + ':',
+      'Use cases: ' + (selected.use_cases || []).join(', ') + '.',
+      'Features: ' + (selected.features || []).join(', ') + '.',
+      'The page separately lists these promotional SMS packages:',
+      renderPlans(selected.promotional_packages),
+      selected.caution || '',
+      detailLink('Official SMS page', selected.source || knowledge.website),
+      detailLink('Contact Intenext', contact.contact_page)
+    ].join('\\n\\n')
+  }
+
+  if (includesAny(q, ['e governance', 'egovernance', 'e-governance', 'government solution', 'government solutions', 'e office', 'eoffice', 'workflow management', 'employee appraisal', 'education management', 'health and family', 'e waste', 'performance tracking', 'g2c', 'g2g', 'g2e', 'g2b'])) {
+    const data = knowledge.e_governance_details || {}
+    const selected = (data.solution_catalogue || []).filter(item => includesAny(q, [normalise(item.name)]))
+    const catalogue = selected.length ? selected : (data.solution_catalogue || [])
+    const models = (data.governance_interaction_models || []).map(item => item.model + ' (' + item.meaning + '): ' + item.description)
+    return [
+      data.overview || 'Intenext describes digital governance solutions for public-sector workflows and service delivery.',
+      'Solution areas:',
+      formatList(catalogue.map(item => item.name + ' — ' + item.details)),
+      selected.length ? '' : 'Governance models: ' + models.join('; ') + '.',
+      'Application sectors: ' + (data.published_application_sectors || []).join(', ') + '.',
+      'Typical approach: ' + (data.implementation_approach || []).map(item => item.step + ' — ' + item.details).join(' | '),
+      data.caution || '',
+      detailLink('Explore e-governance', data.source || knowledge.official_source_pages.e_governance_solutions),
+      detailLink('Discuss a requirement', contact.contact_page)
+    ].filter(Boolean).join('\\n\\n')
+  }
+
+  if (includesAny(q, ['full stack developer', 'full-stack developer', 'full stack training', 'full-stack training', 'developer training', 'full stack skills'])) {
+    const data = knowledge.full_stack_training_details || {}
+    const tech = data.technologies || {}
+    return [
+      'The Full Stack Developer programme information covers:',
+      formatList((data.learning_areas || []).map(item => item.name + ' — ' + item.details)),
+      'Technologies listed: Frontend: ' + (tech.frontend || []).join(', ') + '; Backend: ' + (tech.backend || []).join(', ') + '; Database: ' + (tech.database || []).join(', ') + '; Tools: ' + (tech.tools || []).join(', ') + '.',
+      'Project areas: ' + (data.project_areas || []).join(', ') + '.',
+      data.candidate_profile || '',
+      data.caution || '',
+      detailLink('Full Stack Developer information', data.source || knowledge.official_source_pages.full_stack_developer),
+      detailLink('Contact Intenext', contact.contact_page)
+    ].filter(Boolean).join('\\n\\n')
+  }
+
+  if (includesAny(q, ['internship', 'internships', 'intern role', 'intern roles'])) {
+    const data = knowledge.internship_details || {}
+    return [
+      data.published_context || '',
+      'Listed internship tracks:',
+      formatList((data.tracks || []).map(item => item.role + ' — ' + item.description + ' Skills: ' + item.learning_areas.join(', '))),
+      'Learning cycle: ' + (data.internship_learning_cycle || []).join(' → ') + '.',
+      data.caution || '',
+      detailLink('Internship information', data.source || knowledge.official_source_pages.internship_programme),
+      detailLink('Careers page', knowledge.official_source_pages.careers)
+    ].filter(Boolean).join('\\n\\n')
+  }
+
+  if (includesAny(q, ['digital marketing services', 'seo services', 'what is included in digital marketing', 'digital marketing details'])) {
+    const data = knowledge.digital_marketing_details || {}
+    return [
+      'Intenext lists these digital marketing services:',
+      formatList(data.published_services || []),
+      'Its published technical SEO approach includes: ' + (data.technical_seo_approach || []).join('; ') + '.',
+      data.positioning || '',
+      data.caution || '',
+      detailLink('Digital marketing services', data.source || knowledge.official_source_pages.digital_marketing),
+      detailLink('Contact Intenext', contact.contact_page)
+    ].filter(Boolean).join('\\n\\n')
+  }
+
   const service = findService(q)
   const followUp = q.length < 70 && includesAny(q, [
     'more', 'tell me more', 'explain', 'details', 'what about', 'how about',
