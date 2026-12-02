@@ -86,7 +86,10 @@ function answerFromKnowledge(message, history, knowledge) {
 
   const detailLink = (label, url) => makeLink(label, url)
   const renderPlans = plans => formatList((plans || []).map(plan =>
-    plan.name + ' — ' + plan.published_price + (plan.published_inclusions ? '\n' + plan.published_inclusions.map(item => '   - ' + item).join('\n') : '') +
+    plan.name + ' — ' + plan.published_price +
+    (plan.volume ? ' — ' + plan.volume : '') +
+    (plan.listed_rate ? ' — ' + plan.listed_rate : '') +
+    (plan.published_inclusions ? '\n' + plan.published_inclusions.map(item => '   - ' + item).join('\n') : '') +
     (plan.included ? '\n' + plan.included.map(item => '   - ' + item).join('\n') : '')
   ))
 
