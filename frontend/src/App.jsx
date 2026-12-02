@@ -150,7 +150,7 @@ function App() {
 
   function addEnquiryFiles(event) {
     const selected = Array.from(event.target.files || [])
-    const allowed = /\\.(pdf|doc|docx|jpg|jpeg|png|zip)$/i
+    const allowed = /\.(pdf|doc|docx|jpg|jpeg|png|zip)$/i
     const current = [...enquiryFiles]
     for (const file of selected) {
       if (!allowed.test(file.name)) {
