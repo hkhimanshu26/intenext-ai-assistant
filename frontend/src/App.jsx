@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowUp, Bot, BriefcaseBusiness, Building2, Check, ChevronRight,
-  CircleHelp, ExternalLink, FileText, Globe2, Headphones, MessageCircle, Paperclip,
-  RotateCcw, Send, ShieldCheck, Sparkles, Trash2, UserRound, X
+  CircleHelp, ExternalLink, Globe2, Headphones, MessageCircle,
+  RotateCcw, Send, ShieldCheck, Sparkles, UserRound, X
 } from 'lucide-react'
 import './App.css'
 
@@ -85,10 +85,7 @@ function App() {
   const [mobileInfoOpen, setMobileInfoOpen] = useState(false)
   const [showServiceExplorer, setShowServiceExplorer] = useState(false)
   const [showEnquiryForm, setShowEnquiryForm] = useState(false)
-  const [enquiry, setEnquiry] = useState({ name: '', email: '', company: '', service: 'Website design and development', projectType: 'New project', budget: '', timeline: '', referenceUrl: '', details: '', consent: false })
-  const [enquiryFiles, setEnquiryFiles] = useState([])
-  const [enquirySubmitting, setEnquirySubmitting] = useState(false)
-  const [enquiryFeedback, setEnquiryFeedback] = useState({ type: '', message: '' })
+  const [enquiry, setEnquiry] = useState({ name: '', email: '', company: '', service: 'Website design and development', details: '', consent: false })
   const chatBodyRef = useRef(null)
   const inputRef = useRef(null)
 
@@ -123,61 +120,12 @@ function App() {
     }
   }
 
-  async function submitEnquiry(event) {
+  function submitEnquiry(event) {
     event.preventDefault()
-    if (!enquiry.consent || enquirySubmitting) return
-    setEnquirySubmitting(true)
-    setEnquiryFeedback({ type: '', message: '' })
-    try {
-      const formData = new FormData()
-      Object.entries(enquiry).forEach(([key, value]) => formData.append(key, String(value)))
-      enquiryFiles.forEach(file => formData.append('attachments', file))
-      const apiBase = (import.meta.env.VITE_API_BASE_URL || 'https://intenext-ai-assistant.onrender.com').replace(/\\/$/, '')
-      const response = await fetch(`${apiBase}/api/enquiries`, { method: 'POST', body: formData })
-      const data = await response.json()
-      if (!response.ok) throw new Error(data.error || 'Your enquiry could not be submitted. Please try again.')
-      setEnquiryFeedback({ type: 'success', message: data.message || 'Your enquiry has been sent to Intenext successfully.' })
-      setEnquiry({ name: '', email: '', company: '', service: 'Website design and development', projectType: 'New project', budget: '', timeline: '', referenceUrl: '', details: '', consent: false })
-      setEnquiryFiles([])
-      const fileInput = document.getElementById('enquiry-attachments')
-      if (fileInput) fileInput.value = ''
-    } catch (err) {
-      setEnquiryFeedback({ type: 'error', message: err.message || 'Unable to submit your enquiry. Please try again.' })
-    } finally {
-      setEnquirySubmitting(false)
-    }
-  }
-
-  function addEnquiryFiles(event) {
-    const selected = Array.from(event.target.files || [])
-    const allowed = /\.(pdf|doc|docx|jpg|jpeg|png|zip)$/i
-    const current = [...enquiryFiles]
-    for (const file of selected) {
-      if (!allowed.test(file.name)) {
-        setEnquiryFeedback({ type: 'error', message: 'Only PDF, DOC, DOCX, JPG, PNG and ZIP files are allowed.' })
-        continue
-      }
-      if (file.size > 10 * 1024 * 1024) {
-        setEnquiryFeedback({ type: 'error', message: `${file.name} is larger than the 10 MB per-file limit.` })
-        continue
-      }
-      if (current.length >= 5) {
-        setEnquiryFeedback({ type: 'error', message: 'You can attach up to 5 files.' })
-        break
-      }
-      if (current.some(item => item.name === file.name && item.size === file.size)) continue
-      if (current.reduce((sum, item) => sum + item.size, file.size) > 25 * 1024 * 1024) {
-        setEnquiryFeedback({ type: 'error', message: 'The total attachment size cannot exceed 25 MB.' })
-        break
-      }
-      current.push(file)
-    }
-    setEnquiryFiles(current)
-    event.target.value = ''
-  }
-
-  function formatFileSize(bytes) {
-    return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+    if (!enquiry.consent) return
+    const subject = encodeURIComponent('Project enquiry from ' + enquiry.name)
+    const body = encodeURIComponent(`Name: ${enquiry.name}\nEmail: ${enquiry.email}\nCompany: ${enquiry.company || 'Not provided'}\nService: ${enquiry.service}\nProject details: ${enquiry.details}\n\nShared with consent through the Intenext website assistant.`)
+    window.location.href = `mailto:info@intenext.in?subject=${subject}&body=${body}`
   }
 
   function resetChat() {
@@ -316,28 +264,16 @@ function App() {
 
           {showEnquiryForm && (
             <form className="enquiry-panel" onSubmit={submitEnquiry}>
-              <div className="enquiry-heading"><div><strong>Tell us about your project</strong><small>Share your requirements and attach useful project files.</small></div><button type="button" className="enquiry-close" onClick={() => setShowEnquiryForm(false)} aria-label="Close enquiry form"><X size={17}/></button></div>
+              <div className="enquiry-heading"><div><strong>Tell us about your project</strong><small>Share a few details and prepare an enquiry for Intenext.</small></div><button type="button" className="enquiry-close" onClick={() => setShowEnquiryForm(false)} aria-label="Close enquiry form"><X size={17}/></button></div>
               <div className="enquiry-fields">
                 <label>Your name<input required maxLength={80} value={enquiry.name} onChange={e => setEnquiry({...enquiry,name:e.target.value})} placeholder="Your full name"/></label>
                 <label>Email address<input required type="email" maxLength={160} value={enquiry.email} onChange={e => setEnquiry({...enquiry,email:e.target.value})} placeholder="you@example.com"/></label>
                 <label>Company <span>(optional)</span><input maxLength={120} value={enquiry.company} onChange={e => setEnquiry({...enquiry,company:e.target.value})} placeholder="Company or organisation"/></label>
                 <label>Service<select value={enquiry.service} onChange={e => setEnquiry({...enquiry,service:e.target.value})}>{serviceAreas.map(item=><option key={item}>{item}</option>)}</select></label>
-                <label>Project type<select value={enquiry.projectType} onChange={e => setEnquiry({...enquiry,projectType:e.target.value})}><option>New project</option><option>Redesign or upgrade</option><option>Maintenance or support</option><option>Consultation</option><option>Other</option></select></label>
-                <label>Estimated budget<select value={enquiry.budget} onChange={e => setEnquiry({...enquiry,budget:e.target.value})}><option value="">Not decided</option><option>Under ₹25,000</option><option>₹25,000 – ₹50,000</option><option>₹50,000 – ₹1,00,000</option><option>₹1,00,000 – ₹3,00,000</option><option>₹3,00,000+</option><option>Prefer to discuss</option></select></label>
-                <label>Expected timeline<select value={enquiry.timeline} onChange={e => setEnquiry({...enquiry,timeline:e.target.value})}><option value="">Flexible / not decided</option><option>As soon as possible</option><option>Within 1 month</option><option>1–3 months</option><option>3–6 months</option><option>More than 6 months</option></select></label>
-                <label>Reference URL <span>(optional)</span><input type="url" maxLength={500} value={enquiry.referenceUrl} onChange={e => setEnquiry({...enquiry,referenceUrl:e.target.value})} placeholder="https://example.com"/></label>
                 <label className="enquiry-details">Project requirements<textarea required minLength={10} maxLength={1500} value={enquiry.details} onChange={e => setEnquiry({...enquiry,details:e.target.value})} placeholder="Briefly describe what you would like to build..."/></label>
               </div>
-              <div className="attachment-field">
-                <div className="attachment-field-heading"><span><strong>Project attachments</strong><small>PDF, DOC, DOCX, JPG, PNG or ZIP · Up to 5 files · 10 MB each</small></span><span className="attachment-total">{enquiryFiles.length}/5</span></div>
-                <label className="attachment-picker" htmlFor="enquiry-attachments"><Paperclip size={16}/><span>Choose files</span><small>Attach briefs, designs or reference documents</small></label>
-                <input id="enquiry-attachments" className="attachment-input" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.zip" multiple onChange={addEnquiryFiles}/>
-                {enquiryFiles.length > 0 && <div className="attachment-list">{enquiryFiles.map((file,index)=><div className="attachment-item" key={file.name+file.size}><span className="attachment-file-icon"><FileText size={15}/></span><span className="attachment-file-info"><strong>{file.name}</strong><small>{formatFileSize(file.size)}</small></span><button type="button" onClick={()=>setEnquiryFiles(items=>items.filter((_,i)=>i!==index))} aria-label={`Remove ${file.name}`}><Trash2 size={14}/></button></div>)}</div>}
-                <small className="attachment-security"><ShieldCheck size={12}/> Files are stored privately. Intenext receives secure, time-limited download links by email.</small>
-              </div>
-              <label className="enquiry-consent"><input type="checkbox" required checked={enquiry.consent} onChange={e => setEnquiry({...enquiry,consent:e.target.checked})}/> I agree to share these details and attached files with Intenext so the team can respond to my enquiry.</label>
-              {enquiryFeedback.message && <div className={`enquiry-feedback ${enquiryFeedback.type}`} role="status">{enquiryFeedback.message}</div>}
-              <div className="enquiry-actions"><span>Your enquiry and attachments will be sent securely to Intenext.</span><button type="submit" disabled={enquirySubmitting || !enquiry.consent}>{enquirySubmitting ? <><span className="enquiry-spinner"/> Sending…</> : <><Send size={14}/> Submit enquiry</>}</button></div>
+              <label className="enquiry-consent"><input type="checkbox" required checked={enquiry.consent} onChange={e => setEnquiry({...enquiry,consent:e.target.checked})}/> I agree to share these details with Intenext for the purpose of responding to my enquiry.</label>
+              <div className="enquiry-actions"><span>Your email app will open with a draft. You must send it to complete the enquiry.</span><button type="submit"><Send size={14}/> Prepare email</button></div>
             </form>
           )}
           <div className="composer-area">
