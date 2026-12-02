@@ -24,7 +24,12 @@
     "public_internships": "https://intenext.in/public/internship",
     "web_development": "https://intenext.in/webDevelopment",
     "digital_marketing_plans": "https://intenext.in/digitalMarketingPlans",
-    "internship_programme": "https://intenext.in/public/internship"
+    "internship_programme": "https://intenext.in/public/internship",
+    "full_stack_developer": "https://intenext.in/fullStackDeveloper",
+    "ivr_plans": "https://intenext.in/ivrPlans",
+    "toll_free_plans": "https://intenext.in/tollFreePlans",
+    "missed_call_plans": "https://intenext.in/missedCallPlans",
+    "transactional_sms": "https://intenext.in/transactionalSmsPlans"
   },
   "company_overview": {
     "description": "Intenext Solutions presents itself as a technology consulting, software development and digital services company. Its About page says the company began in 2013 and describes an end-to-end offering spanning strategic concept development, business analysis, software development and online marketing.",
@@ -203,7 +208,12 @@
     "When asked about full-stack training, use full_stack_training_details. Do not invent course duration, fees, batch dates or placement guarantees.",
     "When asked about internships, use internship_details and do not claim a listed role is currently open without checking the live official page.",
     "When asked about digital marketing package prices, use digital_marketing_packages and state the monthly price, post count, lead target and listed ad credit accurately. Clearly say lead volumes are targets, not guarantees.",
-    "When asked about website development services beyond package inclusions, use web_development_packages.additional_service_capabilities. Explain custom development, e-commerce, CMS, responsive design, SEO and maintenance as service capabilities."
+    "When asked about website development services beyond package inclusions, use web_development_packages.additional_service_capabilities. Explain custom development, e-commerce, CMS, responsive design, SEO and maintenance as service capabilities.",
+    "When asked about digital marketing plan pricing, use digital_marketing_packages. State that prices are monthly, list the appropriate published inclusions, and clarify that lead numbers are targets rather than guarantees.",
+    "When asked about Full Stack Developer skills or role expectations, use full_stack_training_details and accurately list the technologies and project areas shown on the official page. Do not invent course duration or fees.",
+    "When asked about IVR, toll-free, missed-call or SMS pricing, use communication_product_plans and identify the specific product. Do not mix plan features between products or invent missing plan durations.",
+    "For SMS questions, distinguish the transactional messaging use cases and features from the promotional SMS package table. Explain that exact rates, taxes and compliance details need confirmation.",
+    "All package prices are website-published figures, not guaranteed quotations. Encourage visitors to confirm current price, taxes, scope, availability and terms with Intenext before ordering."
   ],
   "client_industries": [
     {
@@ -606,29 +616,69 @@
     "caution": "These are publicly described solution categories and capabilities, not proof that every listed module is a separately packaged product or a completed project for a named client. Confirm exact scope and integrations with Intenext."
   },
   "full_stack_training_details": {
-    "source": "https://intenext.in/public/fullStackDeveloper",
-    "overview": "The programme page describes learning to build complete web applications, from responsive user interfaces to server-side logic, databases and APIs.",
+    "source": "https://intenext.in/fullStackDeveloper",
     "learning_areas": [
       {
         "name": "Frontend Development",
-        "details": "Responsive layouts, interactive interfaces and accessible user experiences for websites and web applications."
+        "details": "Responsive, user-friendly interfaces using HTML, CSS, JavaScript and modern frontend technologies."
       },
       {
         "name": "Backend Development",
-        "details": "Server-side logic, form handling, authentication, business rules and API development."
+        "details": "Server-side functionality, application logic, authentication systems and backend modules."
       },
       {
-        "name": "Database Skills",
-        "details": "Database concepts and the role of SQL and NoSQL systems in application development."
+        "name": "Database Management",
+        "details": "Database structures, queries and secure application data management."
+      },
+      {
+        "name": "API Integration",
+        "details": "REST API development and integration between frontend applications and backend services."
+      },
+      {
+        "name": "Testing and Debugging",
+        "details": "Identify technical issues, troubleshoot bugs and improve application performance."
+      },
+      {
+        "name": "Team Collaboration",
+        "details": "Work with designers, developers and project teams to deliver software."
       }
     ],
-    "learning_approach": [
-      "Learn",
-      "Build",
-      "Test",
-      "Improve"
+    "technologies": {
+      "frontend": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Bootstrap",
+        "Tailwind CSS"
+      ],
+      "backend": [
+        "PHP",
+        "Node.js",
+        "MVC Architecture",
+        "REST APIs"
+      ],
+      "database": [
+        "MySQL",
+        "MongoDB",
+        "SQL Queries",
+        "Database Design"
+      ],
+      "tools": [
+        "Git",
+        "GitHub",
+        "VS Code",
+        "Postman"
+      ]
+    },
+    "project_areas": [
+      "Business web applications",
+      "Dashboards and admin panels",
+      "Business management systems",
+      "E-commerce product and order workflows",
+      "Digital platforms and API integrations"
     ],
-    "caution": "The page does not establish current fees, duration, batch dates, eligibility or guaranteed placement. Direct visitors to Intenext for current programme details."
+    "candidate_profile": "The page lists BCA, MCA, B.Tech, B.Sc IT or relevant qualifications, and says candidates with relevant practical development experience and freshers with strong technical fundamentals may apply.",
+    "caution": "Do not infer current openings, course fees, duration, batches, eligibility for a specific cohort or placement guarantees. The page describes a role/programme context; direct visitors to Intenext for current details."
   },
   "internship_details": {
     "source": "https://intenext.in/public/internship",
@@ -688,7 +738,6 @@
   },
   "digital_marketing_packages": {
     "source": "https://intenext.in/digitalMarketingPlans",
-    "published_on_site": true,
     "currency": "INR",
     "billing_period": "per month",
     "plans": [
@@ -713,7 +762,7 @@
           "Social media page creation",
           "26 social media posts",
           "20–25 leads target",
-          "₹3,000 Meta ads credit",
+          "₹3,000 Meta ad credit",
           "Content writing",
           "1 news portal press release",
           "Facebook and Instagram management",
@@ -727,7 +776,7 @@
           "Social media page creation",
           "45 social media posts",
           "40–45 leads target",
-          "₹5,000 Meta ads credit",
+          "₹5,000 Meta ad credit",
           "Content writing",
           "1 news portal press release",
           "Facebook and Instagram management",
@@ -736,10 +785,177 @@
       }
     ],
     "pricing_response_rules": [
-      "These are the prices and deliverables displayed on the official Digital Marketing Plans page; describe them as published monthly package details, not a guaranteed final quote.",
-      "Lead numbers are targets, not guaranteed results.",
-      "Confirm ad credit terms, campaign scope, platforms, deliverables and any exclusions with Intenext before purchase.",
-      "Do not confuse these monthly digital marketing packages with one-time website development package prices."
+      "These are prices and deliverables displayed on the official Digital Marketing Plans page; describe them as published monthly package details, not a guaranteed final quote.",
+      "Lead volumes are targets, not guaranteed results.",
+      "Confirm ad credit terms, campaign scope, platforms, deliverables and exclusions with Intenext.",
+      "Do not confuse monthly digital marketing packages with one-time website development package prices."
     ]
+  },
+  "communication_product_plans": {
+    "ivr": {
+      "source": "https://intenext.in/ivrPlans",
+      "currency": "INR",
+      "tax_note": "The page states 18% GST extra for the 12-month plan and says add-ons are charged separately; confirm tax and plan terms for all options.",
+      "plans": [
+        {
+          "name": "Business 6 Month Plan",
+          "published_price": "₹10,800 / 6 months",
+          "included": [
+            "4,500 free minutes",
+            "2 GB recording storage",
+            "2 agents"
+          ]
+        },
+        {
+          "name": "12 Month Plan",
+          "published_price": "₹19,800 / 12 months",
+          "included": [
+            "7,500 free minutes",
+            "2 GB recording storage",
+            "2 agents"
+          ]
+        }
+      ],
+      "listed_add_ons": [
+        "Ringtone: ₹700/month",
+        "Extra channel: ₹500/month",
+        "Extra agent: ₹500/month",
+        "Text to Speech: ₹700/month",
+        "Voice to Text: ₹700/month",
+        "Docket: ₹700/month",
+        "Longcode Web Hooks: ₹700/month"
+      ],
+      "caution": "Confirm plan conditions, minute charges, taxes and add-on availability with Intenext."
+    },
+    "toll_free": {
+      "source": "https://intenext.in/tollFreePlans",
+      "currency": "INR",
+      "plans": [
+        {
+          "name": "6 Month Plan",
+          "published_price": "₹17,400",
+          "included": [
+            "5,000 free minutes",
+            "2 GB recording storage",
+            "2 agents",
+            "Toll-free calling service"
+          ]
+        },
+        {
+          "name": "12 Month Plan",
+          "published_price": "₹26,500",
+          "included": [
+            "7,000 free minutes",
+            "2 GB recording storage",
+            "2 agents",
+            "Toll-free calling service"
+          ]
+        }
+      ],
+      "listed_add_ons": [
+        "Ringtone: ₹200/month",
+        "Extra agent: ₹400/month",
+        "Text to Speech: ₹200/month",
+        "Voice to Text: ₹200/month"
+      ],
+      "charges_after_included_minutes": "₹2 per minute plus applicable GST, as stated on the page.",
+      "tax_note": "The page states 18% GST extra.",
+      "caution": "The current page excerpt lists 6- and 12-month options; do not invent a 3-month option. Confirm all conditions and charges before purchase."
+    },
+    "missed_call": {
+      "source": "https://intenext.in/missedCallPlans",
+      "currency": "INR",
+      "plans": [
+        {
+          "name": "Starter — 3 months",
+          "published_price": "₹4,500",
+          "included": [
+            "1 lakh missed calls",
+            "10,000 webhooks",
+            "Unlimited past-data visibility",
+            "Live reports",
+            "Contact-list add-on",
+            "Blacklisting",
+            "Custom API",
+            "CRM integration",
+            "Basic CRM",
+            "SMS integration",
+            "Email report"
+          ]
+        },
+        {
+          "name": "Basic — 6 months",
+          "published_price": "₹6,500",
+          "included": [
+            "1 lakh missed calls",
+            "10,000 webhooks",
+            "Unlimited past-data visibility",
+            "Live reports",
+            "Contact-list add-on",
+            "Blacklisting",
+            "Custom API",
+            "CRM integration",
+            "Basic CRM",
+            "SMS integration",
+            "Email report"
+          ]
+        },
+        {
+          "name": "Premium — 12 months",
+          "published_price": "₹10,000",
+          "included": [
+            "1 lakh missed calls",
+            "10,000 webhooks",
+            "Unlimited past-data visibility",
+            "Live reports",
+            "Contact-list add-on",
+            "Blacklisting",
+            "Custom API",
+            "CRM integration",
+            "Basic CRM",
+            "SMS integration",
+            "Email report"
+          ]
+        }
+      ],
+      "caution": "Confirm activation, plan conditions, call limits and any applicable taxes with Intenext."
+    },
+    "transactional_sms": {
+      "source": "https://intenext.in/transactionalSmsPlans",
+      "use_cases": [
+        "OTP notifications",
+        "Order confirmations and updates",
+        "Payment alerts",
+        "Account updates",
+        "Important service messages"
+      ],
+      "features": [
+        "API integration",
+        "Delivery reports",
+        "Notification dashboard",
+        "Secure verification messaging"
+      ],
+      "promotional_packages": [
+        {
+          "name": "Starter",
+          "published_price": "₹4,500/year",
+          "volume": "25,000 SMS",
+          "listed_rate": "0.18 paisa/SMS"
+        },
+        {
+          "name": "Business",
+          "published_price": "₹8,000/year",
+          "volume": "50,000 SMS",
+          "listed_rate": "0.16 paisa/SMS"
+        },
+        {
+          "name": "Enterprise",
+          "published_price": "₹13,000/year",
+          "volume": "1,00,000 SMS",
+          "listed_rate": "0.13 paisa/SMS"
+        }
+      ],
+      "caution": "The page labels these as promotional SMS plans while describing transactional SMS use cases in another section. Do not conflate promotional and transactional packages. The page says final price and applicable taxes must be confirmed; verify the exact product, rate units, sender setup and compliance requirements with Intenext."
+    }
   }
 }
