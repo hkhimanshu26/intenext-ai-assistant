@@ -29,7 +29,7 @@ function App() {
     setLoading(true)
 
     try {
-      const apiBase = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000').replace(/\/$/, '')
+      const apiBase = (import.meta.env.VITE_API_BASE_URL || 'https://intenext-ai-assistant.onrender.com').replace(/\/$/, '')
       const response = await fetch(`${apiBase}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
