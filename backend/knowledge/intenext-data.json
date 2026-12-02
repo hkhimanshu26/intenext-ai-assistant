@@ -21,7 +21,10 @@
     "web_development_plans": "https://intenext.in/webDevelopmentPlans",
     "full_stack_training": "https://intenext.in/public/fullStackDeveloper",
     "digital_marketing": "https://intenext.in/digitalMarketing",
-    "public_internships": "https://intenext.in/public/internship"
+    "public_internships": "https://intenext.in/public/internship",
+    "web_development": "https://intenext.in/webDevelopment",
+    "digital_marketing_plans": "https://intenext.in/digitalMarketingPlans",
+    "internship_programme": "https://intenext.in/public/internship"
   },
   "company_overview": {
     "description": "Intenext Solutions presents itself as a technology consulting, software development and digital services company. Its About page says the company began in 2013 and describes an end-to-end offering spanning strategic concept development, business analysis, software development and online marketing.",
@@ -198,7 +201,9 @@
     "When asked about digital marketing, use digital_marketing_details to explain the published service scope and technical SEO approach. Never guarantee rankings or campaign outcomes.",
     "When asked about e-governance, use e_governance_details for the current solution catalogue, G2C/G2G/G2E/G2B models and implementation approach. Distinguish solution descriptions from completed client projects.",
     "When asked about full-stack training, use full_stack_training_details. Do not invent course duration, fees, batch dates or placement guarantees.",
-    "When asked about internships, use internship_details and do not claim a listed role is currently open without checking the live official page."
+    "When asked about internships, use internship_details and do not claim a listed role is currently open without checking the live official page.",
+    "When asked about digital marketing package prices, use digital_marketing_packages and state the monthly price, post count, lead target and listed ad credit accurately. Clearly say lead volumes are targets, not guarantees.",
+    "When asked about website development services beyond package inclusions, use web_development_packages.additional_service_capabilities. Explain custom development, e-commerce, CMS, responsive design, SEO and maintenance as service capabilities."
   ],
   "client_industries": [
     {
@@ -473,6 +478,14 @@
       "Explain that the listed package inclusions are the published scope. Confirm custom features, integrations, extra pages, hosting or renewal charges, content, timelines and any other exclusions directly with Intenext before purchase.",
       "For requirements outside the listed packages, recommend requesting a customised quotation through https://intenext.in/Contact.",
       "Do not assume these website packages apply to custom software, mobile apps, e-governance, digital marketing or other services."
+    ],
+    "additional_service_capabilities": [
+      "Custom web development tailored to brand and project requirements",
+      "E-commerce solutions",
+      "Content Management System (CMS) development",
+      "Responsive web design",
+      "SEO optimisation",
+      "Website maintenance and support"
     ]
   },
   "digital_marketing_details": {
@@ -672,5 +685,61 @@
       "Innovate"
     ],
     "caution": "The page describes internship tracks but does not confirm current openings or application status. Check the official internship page or contact Intenext before saying a role is currently available."
+  },
+  "digital_marketing_packages": {
+    "source": "https://intenext.in/digitalMarketingPlans",
+    "published_on_site": true,
+    "currency": "INR",
+    "billing_period": "per month",
+    "plans": [
+      {
+        "name": "Starter",
+        "published_price": "₹4,999/month",
+        "published_inclusions": [
+          "Social media page creation",
+          "8 social media posts",
+          "10–15 leads target",
+          "₹800 Facebook/Meta ads credit",
+          "Content writing",
+          "1 news portal press release",
+          "Facebook and Instagram management",
+          "1 video/reel"
+        ]
+      },
+      {
+        "name": "Basic (Growth Plan)",
+        "published_price": "₹9,999/month",
+        "published_inclusions": [
+          "Social media page creation",
+          "26 social media posts",
+          "20–25 leads target",
+          "₹3,000 Meta ads credit",
+          "Content writing",
+          "1 news portal press release",
+          "Facebook and Instagram management",
+          "3 videos/reels"
+        ]
+      },
+      {
+        "name": "Premium",
+        "published_price": "₹14,999/month",
+        "published_inclusions": [
+          "Social media page creation",
+          "45 social media posts",
+          "40–45 leads target",
+          "₹5,000 Meta ads credit",
+          "Content writing",
+          "1 news portal press release",
+          "Facebook and Instagram management",
+          "5 videos/reels"
+        ]
+      }
+    ],
+    "pricing_response_rules": [
+      "These are the prices and deliverables displayed on the official Digital Marketing Plans page; describe them as published monthly package details, not a guaranteed final quote.",
+      "Lead numbers are targets, not guaranteed results.",
+      "Confirm ad credit terms, campaign scope, platforms, deliverables and any exclusions with Intenext before purchase.",
+      "Do not confuse these monthly digital marketing packages with one-time website development package prices."
+    ]
   }
 }
