@@ -214,8 +214,57 @@ function answerFromKnowledge(message, history, knowledge) {
     ].filter(Boolean).join('\n\n')
   }
 
+  // Specific project and support intents must run before broad service and FAQ matching.
+  if (includesAny(q, ['custom crm', 'crm for my business', 'build a crm', 'develop a crm', 'crm system', 'crm software'])) {
+    const catalogue = (knowledge.software_development_details?.service_catalogue || []);
+    const crm = catalogue.find(item => normalise(item.name).includes('crm'));
+    return [
+      'Yes. Intenext lists custom CRM development as part of its software services.',
+      'A business CRM could be scoped to include:',
+      formatList([
+        'Lead and contact management',
+        'Sales pipeline and follow-up reminders',
+        'Customer interaction and activity history',
+        'Tasks, notes and team assignments',
+        'Dashboards and sales reports',
+        'Role-based access and integrations where required'
+      ]),
+      crm ? 'Published capability: ' + crm.details : '',
+      'These are possible modules to discuss, not a fixed off-the-shelf package. The team would first understand your sales process, users, existing tools and integrations before confirming scope, price or timeline.',
+      detailLink('Software development', knowledge.software_development_details?.source || knowledge.official_source_pages.software),
+      detailLink('Discuss your CRM requirement', contact.contact_page)
+    ].filter(Boolean).join('\\n\\n')
+  }
+
+  if (includesAny(q, ['hospital', 'hospitals', 'healthcare', 'clinic', 'medical centre', 'medical center'])) {
+    const data = knowledge.industry_solution_details || {};
+    const healthcare = (data.industries || []).find(item => normalise(item.name) === 'healthcare');
+    return [
+      'Intenext lists healthcare as an industry area for digital solutions. A hospital or clinic platform could be scoped around the workflows your organisation needs.',
+      'Possible modules to discuss:',
+      formatList(healthcare?.needs || ['Hospital administration', 'Appointments and scheduling', 'Patient-service workflows', 'Health portals', 'Digital records and reporting']),
+      'The exact design depends on whether the users are reception staff, clinicians, administrators or patients. Any patient-data system would also need appropriate privacy, security, access-control and regulatory review.',
+      'The published industry information describes solution areas; it does not confirm a specific hospital product or named hospital implementation.',
+      detailLink('Industry information', data.source || knowledge.official_source_pages.clients),
+      detailLink('Discuss a healthcare project', contact.contact_page)
+    ].join('\\n\\n')
+  }
+
+  if (includesAny(q, ['after software deployment', 'after deployment', 'post deployment', 'after launch', 'software maintenance', 'software support', 'maintain the software', 'ongoing support', 'bug fixes'])) {
+    const item = (knowledge.software_development_details?.service_catalogue || []).find(entry => normalise(entry.name).includes('maintenance'));
+    return [
+      'Intenext lists software maintenance and support for deployed systems.',
+      item ? item.details : 'Support can be discussed as part of the software project scope.',
+      'Depending on the agreement, you can ask the team to define:',
+      formatList(['Bug fixing and issue resolution','Security and dependency updates','Performance monitoring and optimisation','Feature enhancements','Backups and recovery arrangements','Support hours, response times and escalation process']),
+      'These are items to agree in the project contract; the public website does not specify a universal support SLA or maintenance package.',
+      detailLink('Software development', knowledge.software_development_details?.source || knowledge.official_source_pages.software),
+      detailLink('Discuss support requirements', contact.contact_page)
+    ].join('\\n\\n')
+  }
+
   // Richer knowledge routes: software services, industries, role details and FAQs.
-  if (includesAny(q, ['software development', 'custom software', 'web application', 'crm development', 'erp development', 'api development', 'software maintenance', 'mvp', 'after deployment', 'after launch', 'software support', 'maintain software', 'hospital', 'healthcare'])) {
+  if (includesAny(q, ['software development', 'custom software', 'web application', 'erp development', 'api development', 'mvp'])) {
     const data = knowledge.software_development_details || {}
     return [
       data.overview || 'Intenext describes end-to-end software development services.',
@@ -226,10 +275,10 @@ function answerFromKnowledge(message, history, knowledge) {
       data.important_note || '',
       detailLink('Software development', data.source || knowledge.official_source_pages.software),
       detailLink('Contact Intenext', contact.contact_page)
-    ].filter(Boolean).join('\\n\\n')
+    ].filter(Boolean).join('\n\n')
   }
 
-  if (includesAny(q, ['which industry', 'industries', 'industry solutions', 'healthcare', 'retail', 'education sector', 'government sector', 'msme', 'startup solution'])) {
+  if (includesAny(q, ['which industry', 'industries', 'industry solutions', 'retail', 'education sector', 'government sector', 'msme', 'startup solution'])) {
     const data = knowledge.industry_solution_details || {}
     const selected = (data.industries || []).filter(item => includesAny(q, [normalise(item.name)]))
     const entries = selected.length ? selected : (data.industries || [])
@@ -240,7 +289,7 @@ function answerFromKnowledge(message, history, knowledge) {
       data.important_note || '',
       detailLink('Explore client industries', data.source || knowledge.official_source_pages.clients),
       detailLink('Discuss your requirement', contact.contact_page)
-    ].join('\\n\\n')
+    ].join('\n\n')
   }
 
   if (includesAny(q, ['business development executive', 'business development job', 'bde role', 'bde job'])) {
@@ -255,7 +304,7 @@ function answerFromKnowledge(message, history, knowledge) {
       data.important_note || '',
       detailLink('View role information', data.source || knowledge.official_source_pages.careers),
       detailLink('Careers page', knowledge.official_source_pages.careers)
-    ].filter(Boolean).join('\\n\\n')
+    ].filter(Boolean).join('\n\n')
   }
 
   if (includesAny(q, ['full stack', 'full-stack', 'fullstack developer', 'full stack course', 'full stack curriculum'])) {
@@ -275,7 +324,7 @@ function answerFromKnowledge(message, history, knowledge) {
       data.important_note || '',
       detailLink('Full Stack training', data.source || knowledge.official_source_pages.full_stack_training),
       detailLink('Contact Intenext', contact.contact_page)
-    ].filter(Boolean).join('\\n\\n')
+    ].filter(Boolean).join('\n\n')
   }
 
   if (includesAny(q, ['difference between crm and erp', 'crm vs erp', 'crm and erp difference', 'compare crm and erp'])) {
@@ -287,7 +336,7 @@ function answerFromKnowledge(message, history, knowledge) {
       'Intenext lists custom CRM and ERP development. The right scope depends on your workflows, users and integrations.',
       detailLink('Software development', knowledge.official_source_pages.software),
       detailLink('Contact Intenext', contact.contact_page)
-    ].join('\\n\\n')
+    ].join('\n\n')
   }
 
   if (includesAny(q, ['startup', 'new business', 'new company', 'launch my business'])) {
@@ -300,7 +349,7 @@ function answerFromKnowledge(message, history, knowledge) {
       data.important_note || '',
       detailLink('Software development', data.source || knowledge.official_source_pages.software),
       detailLink('Discuss your idea', contact.contact_page)
-    ].filter(Boolean).join('\\n\\n')
+    ].filter(Boolean).join('\n\n')
   }
 
   const service = findService(q)
@@ -449,7 +498,7 @@ function answerFromKnowledge(message, history, knowledge) {
       'Intenext lists custom CRM and ERP development. The exact modules and integrations depend on your business requirements.',
       detailLink('Software development', knowledge.official_source_pages.software),
       detailLink('Contact Intenext', contact.contact_page)
-    ].join('\\n\\n')
+    ].join('\n\n')
   }
 
   const faqs = knowledge.conversation_faqs || []
