@@ -95,9 +95,9 @@ function answerFromKnowledge(message, history, knowledge) {
     { keys: ['restaurant', 'hotel', 'hospitality', 'cafe'], name: 'Hospitality' }
   ].find(item => includesAny(normalise(conversationText), item.keys))
   const visitorGoals = [
-    { keys: ['more leads', 'generate leads', 'sales', 'customers', 'follow up', 'follow-up'], label: 'lead generation and customer follow-up' },
+    { keys: ['generate more leads', 'more leads', 'generate leads', 'lead generation', 'sales enquiries', 'follow up', 'follow-up'], label: 'generating more leads and following up with prospects' },
     { keys: ['online presence', 'website', 'web presence'], label: 'building an online presence' },
-    { keys: ['online store', 'sell online', 'ecommerce', 'e-commerce'], label: 'selling products online' },
+    { keys: ['sell online', 'selling online', 'online store', 'ecommerce', 'e-commerce'], label: 'selling products online' },
     { keys: ['automate', 'automation', 'workflow', 'manual process'], label: 'automating business workflows' },
     { keys: ['manage patients', 'appointments', 'patient records'], label: 'managing patient-facing workflows' },
     { keys: ['manage students', 'admissions', 'student records'], label: 'managing education workflows' }
@@ -296,7 +296,16 @@ function answerFromKnowledge(message, history, knowledge) {
     ].filter(Boolean).join('\n\n')
   }
 
-  if (includesAny(q, ['which industry', 'industries', 'industry solutions', 'retail', 'education sector', 'government sector', 'msme', 'startup solution'])) {
+  // A business-type statement is context, not a request for the full industry directory.
+  if (
+    visitorIndustry &&
+    includesAny(q, ['i run', 'i own', 'my business', 'our business', 'we run', 'we own']) &&
+    !includesAny(q, ['recommend', 'suggest', 'services', 'solution', 'which industry', 'industry solutions'])
+  ) {
+    return 'Thanks for sharing. I’ll keep in mind that your business is in the ' + visitorIndustry.name.toLowerCase() + ' sector. What would you most like to improve—getting more leads, selling online, managing customers, or automating daily operations?';
+  }
+
+  if (includesAny(q, ['which industry', 'industries', 'industry solutions', 'clients by industry', 'industry capabilities', 'education sector', 'government sector', 'msme', 'startup solution'])) {
     const data = knowledge.industry_solution_details || {}
     const selected = (data.industries || []).filter(item => includesAny(q, [normalise(item.name)]))
     const entries = selected.length ? selected : (data.industries || [])
@@ -405,7 +414,7 @@ function answerFromKnowledge(message, history, knowledge) {
       formatList(recommendations),
       visitorGoals.length ? 'I have also taken into account your focus on ' + visitorGoals.map(item => item.label).join(' and ') + '.' : '',
       'This is an initial recommendation, not a fixed package. The best scope depends on your users, workflow, integrations and budget. Intenext can confirm feasibility, pricing and timelines after discussing the requirement.',
-      detailLink('Explore software services', knowledge.official_source_pages.software),
+      detailLink('Explore Intenext services', knowledge.website),
       detailLink('Contact Intenext', contact.contact_page)
     ].filter(Boolean).join('\n\n')
   }
