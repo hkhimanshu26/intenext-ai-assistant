@@ -42,7 +42,7 @@ const normalise = value => String(value || '')
   .replace(/\s+/g, ' ')
   .trim()
 
-const includesAny = (text, phrases) => phrases.some(phrase => text.includes(phrase))
+const includesAny = (text, phrases) => phrases.some(phrase => { const needle = normalise(phrase); return needle.length <= 2 ? (' ' + text + ' ').includes(' ' + needle + ' ') : text.includes(needle) })
 const formatList = items => items.map(item => '• ' + item).join('\n')
 const makeLink = (label, url) => label + ': ' + url
 
@@ -69,7 +69,7 @@ function answerFromKnowledge(message, history, knowledge) {
     { keys: ['website', 'web design', 'web development', 'web developer', 'website development'], name: 'Website design and development' },
     { keys: ['software', 'custom software', 'enterprise software', 'application development'], name: 'Software development' },
     { keys: ['digital marketing', 'seo', 'social media', 'online marketing', 'ppc'], name: 'Digital marketing and SEO' },
-    { keys: ['ui ux', 'ui', 'ux', 'graphic design', 'creative design', 'branding'], name: 'UI/UX and creative design' },
+    { keys: ['ui ux', 'user interface', 'user experience', 'graphic design', 'creative design', 'branding'], name: 'UI/UX and creative design' },
     { keys: ['mobile app', 'mobile application', 'android app', 'ios app', 'app development'], name: 'Mobile application development' },
     { keys: ['ivr', 'voice', 'voice call', 'interactive voice'], name: 'Voice IVR' },
     { keys: ['election', 'political campaign', 'campaigning', 'voter'], name: 'Political and election campaigning' },
@@ -79,7 +79,7 @@ function answerFromKnowledge(message, history, knowledge) {
   ]
 
   const findService = text => {
-    const match = serviceTopics.find(topic => includesAny(text, topic.keys))
+    const match = serviceTopics.filter(topic => includesAny(text, topic.keys)).sort((a,b) => Math.max(...b.keys.map(k => k.length)) - Math.max(...a.keys.map(k => k.length)))[0]
     if (!match) return null
     return services.find(item => normalise(item.name) === normalise(match.name)) || null
   }
@@ -177,8 +177,10 @@ function answerFromKnowledge(message, history, knowledge) {
     return [
       'The Full Stack Developer programme information covers:',
       formatList((data.learning_areas || []).map(item => item.name + ' — ' + item.details)),
-      'Technologies listed: Frontend: ' + (tech.frontend || []).join(', ') + '; Backend: ' + (tech.backend || []).join(', ') + '; Database: ' + (tech.database || []).join(', ') + '; Tools: ' + (tech.tools || []).join(', ') + '.',
-      'Project areas: ' + (data.project_areas || []).join(', ') + '.',
+      'Technologies: Frontend: ' + (tech.frontend || []).join(', ') + '; Frameworks and tools: ' + (tech.frameworks_and_tools || []).join(', ') + '; Backend: ' + (tech.backend || []).join(', ') + '; Database and deployment: ' + (tech.database_and_deployment || []).join(', ') + '.',
+      'Learning roadmap:', formatList((data.curriculum || []).map(item => item.stage + ': ' + item.topics.join(', '))),
+      'Practice projects:', formatList(data.practice_projects || []),
+      'Career pathways: ' + (data.career_pathways || []).join(', ') + '.',
       data.candidate_profile || '',
       data.caution || '',
       detailLink('Full Stack Developer information', data.source || knowledge.official_source_pages.full_stack_developer),
@@ -210,6 +212,95 @@ function answerFromKnowledge(message, history, knowledge) {
       detailLink('Digital marketing services', data.source || knowledge.official_source_pages.digital_marketing),
       detailLink('Contact Intenext', contact.contact_page)
     ].filter(Boolean).join('\n\n')
+  }
+
+  // Richer knowledge routes: software services, industries, role details and FAQs.
+  if (includesAny(q, ['software development', 'custom software', 'web application', 'crm development', 'erp development', 'api development', 'software maintenance', 'mvp', 'after deployment', 'after launch', 'software support', 'maintain software', 'hospital', 'healthcare'])) {
+    const data = knowledge.software_development_details || {}
+    return [
+      data.overview || 'Intenext describes end-to-end software development services.',
+      'Software services:',
+      formatList((data.service_catalogue || []).map(item => item.name + ' — ' + item.details)),
+      'Typical delivery lifecycle: ' + (data.delivery_lifecycle || []).join(' → ') + '.',
+      'Who this can suit: ' + (data.suitability || []).join('; ') + '.',
+      data.important_note || '',
+      detailLink('Software development', data.source || knowledge.official_source_pages.software),
+      detailLink('Contact Intenext', contact.contact_page)
+    ].filter(Boolean).join('\\n\\n')
+  }
+
+  if (includesAny(q, ['which industry', 'industries', 'industry solutions', 'healthcare', 'retail', 'education sector', 'government sector', 'msme', 'startup solution'])) {
+    const data = knowledge.industry_solution_details || {}
+    const selected = (data.industries || []).filter(item => includesAny(q, [normalise(item.name)]))
+    const entries = selected.length ? selected : (data.industries || [])
+    return [
+      data.overview || 'Intenext describes digital solutions for a range of industry groups.',
+      formatList(entries.map(item => item.name + ': ' + item.needs.join(', '))),
+      'To identify a suitable solution, consider the organisation type, users, workflow, integrations and desired outcome.',
+      data.important_note || '',
+      detailLink('Explore client industries', data.source || knowledge.official_source_pages.clients),
+      detailLink('Discuss your requirement', contact.contact_page)
+    ].join('\\n\\n')
+  }
+
+  if (includesAny(q, ['business development executive', 'business development job', 'bde role', 'bde job'])) {
+    const data = knowledge.business_development_role || {}
+    return [
+      data.title + ' — ' + data.employment_type + ', ' + data.location + '.',
+      data.overview || '',
+      'Responsibilities:',
+      formatList(data.responsibilities || []),
+      'Skills and requirements:',
+      formatList(data.skills_and_requirements || []),
+      data.important_note || '',
+      detailLink('View role information', data.source || knowledge.official_source_pages.careers),
+      detailLink('Careers page', knowledge.official_source_pages.careers)
+    ].filter(Boolean).join('\\n\\n')
+  }
+
+  if (includesAny(q, ['full stack', 'full-stack', 'fullstack developer', 'full stack course', 'full stack curriculum'])) {
+    const data = knowledge.full_stack_training_details || {}
+    const tech = data.technologies || {}
+    return [
+      data.overview || 'The programme covers frontend, backend, databases and APIs.',
+      'Frontend: ' + (tech.frontend || []).join(', '),
+      'Frameworks and tools: ' + (tech.frameworks_and_tools || []).join(', '),
+      'Backend: ' + (tech.backend || []).join(', '),
+      'Database and deployment: ' + (tech.database_and_deployment || []).join(', '),
+      'Learning roadmap:',
+      formatList((data.curriculum || []).map(item => item.stage + ': ' + item.topics.join(', '))),
+      'Practice projects:',
+      formatList(data.practice_projects || []),
+      'Possible career pathways: ' + (data.career_pathways || []).join(', ') + '.',
+      data.important_note || '',
+      detailLink('Full Stack training', data.source || knowledge.official_source_pages.full_stack_training),
+      detailLink('Contact Intenext', contact.contact_page)
+    ].filter(Boolean).join('\\n\\n')
+  }
+
+  if (includesAny(q, ['difference between crm and erp', 'crm vs erp', 'crm and erp difference', 'compare crm and erp'])) {
+    return [
+      'CRM and ERP support different parts of a business.',
+      '**CRM (Customer Relationship Management):** Helps manage leads, contacts, sales opportunities, customer communication and support requests.',
+      '**ERP (Enterprise Resource Planning):** Helps coordinate internal operations such as finance, inventory, procurement, HR and workflows.',
+      '**In short:** CRM focuses on customer relationships; ERP connects internal business processes.',
+      'Intenext lists custom CRM and ERP development. The right scope depends on your workflows, users and integrations.',
+      detailLink('Software development', knowledge.official_source_pages.software),
+      detailLink('Contact Intenext', contact.contact_page)
+    ].join('\\n\\n')
+  }
+
+  if (includesAny(q, ['startup', 'new business', 'new company', 'launch my business'])) {
+    const data = knowledge.software_development_details || {}
+    return [
+      'For a startup, begin by identifying the first customer problem and the essential features for an initial release.',
+      'Possible service areas to consider:',
+      formatList(['A responsive website or landing page to explain the product and collect enquiries','A minimum viable web application for the core workflow','A CRM to organise leads, customer conversations and sales follow-ups','A mobile app if customers need mobile-first access','UI/UX design to map the user journey']),
+      'To recommend a suitable combination, tell me what your startup does and who will use the product.',
+      data.important_note || '',
+      detailLink('Software development', data.source || knowledge.official_source_pages.software),
+      detailLink('Discuss your idea', contact.contact_page)
+    ].filter(Boolean).join('\\n\\n')
   }
 
   const service = findService(q)
@@ -359,70 +450,6 @@ function answerFromKnowledge(message, history, knowledge) {
       detailLink('Software development', knowledge.official_source_pages.software),
       detailLink('Contact Intenext', contact.contact_page)
     ].join('\\n\\n')
-  }
-
-  // Richer knowledge routes: software services, industries, role details and FAQs.
-  if (includesAny(q, ['software development', 'custom software', 'web application', 'crm development', 'erp development', 'api development', 'software maintenance', 'mvp', 'after deployment', 'after launch', 'software support', 'maintain software', 'hospital', 'healthcare'])) {
-    const data = knowledge.software_development_details || {}
-    return [
-      data.overview || 'Intenext describes end-to-end software development services.',
-      'Software services:',
-      formatList((data.service_catalogue || []).map(item => item.name + ' — ' + item.details)),
-      'Typical delivery lifecycle: ' + (data.delivery_lifecycle || []).join(' → ') + '.',
-      'Who this can suit: ' + (data.suitability || []).join('; ') + '.',
-      data.important_note || '',
-      detailLink('Software development', data.source || knowledge.official_source_pages.software),
-      detailLink('Contact Intenext', contact.contact_page)
-    ].filter(Boolean).join('\\n\\n')
-  }
-
-  if (includesAny(q, ['which industry', 'industries', 'industry solutions', 'healthcare', 'retail', 'education sector', 'government sector', 'msme', 'startup solution'])) {
-    const data = knowledge.industry_solution_details || {}
-    const selected = (data.industries || []).filter(item => includesAny(q, [normalise(item.name)]))
-    const entries = selected.length ? selected : (data.industries || [])
-    return [
-      data.overview || 'Intenext describes digital solutions for a range of industry groups.',
-      formatList(entries.map(item => item.name + ': ' + item.needs.join(', '))),
-      'To identify a suitable solution, consider the organisation type, users, workflow, integrations and desired outcome.',
-      data.important_note || '',
-      detailLink('Explore client industries', data.source || knowledge.official_source_pages.clients),
-      detailLink('Discuss your requirement', contact.contact_page)
-    ].join('\\n\\n')
-  }
-
-  if (includesAny(q, ['business development executive', 'business development job', 'bde role', 'bde job'])) {
-    const data = knowledge.business_development_role || {}
-    return [
-      data.title + ' — ' + data.employment_type + ', ' + data.location + '.',
-      data.overview || '',
-      'Responsibilities:',
-      formatList(data.responsibilities || []),
-      'Skills and requirements:',
-      formatList(data.skills_and_requirements || []),
-      data.important_note || '',
-      detailLink('View role information', data.source || knowledge.official_source_pages.careers),
-      detailLink('Careers page', knowledge.official_source_pages.careers)
-    ].filter(Boolean).join('\\n\\n')
-  }
-
-  if (includesAny(q, ['full stack', 'full-stack', 'fullstack developer', 'full stack course', 'full stack curriculum'])) {
-    const data = knowledge.full_stack_training_details || {}
-    const tech = data.technologies || {}
-    return [
-      data.overview || 'The programme covers frontend, backend, databases and APIs.',
-      'Frontend: ' + (tech.frontend || []).join(', '),
-      'Frameworks and tools: ' + (tech.frameworks_and_tools || []).join(', '),
-      'Backend: ' + (tech.backend || []).join(', '),
-      'Database and deployment: ' + (tech.database_and_deployment || []).join(', '),
-      'Learning roadmap:',
-      formatList((data.curriculum || []).map(item => item.stage + ': ' + item.topics.join(', '))),
-      'Practice projects:',
-      formatList(data.practice_projects || []),
-      'Possible career pathways: ' + (data.career_pathways || []).join(', ') + '.',
-      data.important_note || '',
-      detailLink('Full Stack training', data.source || knowledge.official_source_pages.full_stack_training),
-      detailLink('Contact Intenext', contact.contact_page)
-    ].filter(Boolean).join('\\n\\n')
   }
 
   const faqs = knowledge.conversation_faqs || []
