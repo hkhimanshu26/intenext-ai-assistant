@@ -142,7 +142,7 @@ function answerFromKnowledge(message, history, knowledge) {
       'These are published website prices. Custom features, extra pages, integrations, hosting or renewal charges, content and timelines should be confirmed in a final quotation.',
       detailLink('View website plans', data.source || knowledge.official_source_pages.web_development_plans),
       detailLink('Request a quotation', contact.contact_page)
-    ].filter(Boolean).join('\\n\\n')
+    ].filter(Boolean).join('\n\n')
   }
 
   if (includesAny(q, ['types of websites', 'website types', 'what types of website', 'what types of websites', 'what websites can', 'kind of websites', 'kinds of websites'])) {
@@ -162,7 +162,7 @@ function answerFromKnowledge(message, history, knowledge) {
       'The exact website type and features should be selected according to your business goals, users and required integrations.',
       detailLink('Website development', knowledge.official_source_pages.web_development),
       detailLink('Discuss your website', contact.contact_page)
-    ].join('\\n\\n')
+    ].join('\n\n')
   }
 
   if (includesAny(q, ['website development process', 'website development steps', 'process of developing a website', 'how does website development work', 'website project process'])) {
@@ -173,10 +173,10 @@ function answerFromKnowledge(message, history, knowledge) {
       'The exact activities, milestones, technologies and delivery schedule depend on the project scope and should be confirmed with Intenext.',
       detailLink('Website development', knowledge.official_source_pages.web_development),
       detailLink('Contact Intenext', contact.contact_page)
-    ].join('\\n\\n')
+    ].join('\n\n')
   }
 
-  if (includesAny(q, ['ecommerce website', 'e-commerce website', 'online store', 'sell online', 'build an online shop'])) {
+  if (includesAny(q, ['ecommerce website', 'e-commerce website', 'e commerce website', 'online store', 'sell online', 'build an online shop'])) {
     const item = (knowledge.software_development_details?.service_catalogue || []).find(entry => normalise(entry.name).includes('e-commerce'))
     return [
       'Yes. Intenext lists e-commerce platform development as a software capability.',
@@ -184,7 +184,7 @@ function answerFromKnowledge(message, history, knowledge) {
       'The required catalogue, checkout, payment options, inventory workflow and integrations should be confirmed during requirement discovery.',
       detailLink('Website development', knowledge.official_source_pages.web_development),
       detailLink('Discuss an e-commerce project', contact.contact_page)
-    ].join('\\n\\n')
+    ].join('\n\n')
   }
 
   if (includesAny(q, ['digital marketing package', 'digital marketing packages', 'marketing plan', 'marketing plans', 'digital marketing price', 'digital marketing pricing'])) {
@@ -494,7 +494,7 @@ function answerFromKnowledge(message, history, knowledge) {
       'I can summarise what Intenext publishes, but I cannot verify that it is objectively different or better than every competitor without an independent comparison.',
       makeLink('About Intenext', knowledge.official_source_pages.about),
       makeLink('Contact Intenext', contact.contact_page)
-    ].filter(Boolean).join('\\n\\n')
+    ].filter(Boolean).join('\n\n')
   }
 
   const service = findService(q)
