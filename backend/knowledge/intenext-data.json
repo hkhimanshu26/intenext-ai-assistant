@@ -621,69 +621,116 @@
     "caution": "These are publicly described solution categories and capabilities, not proof that every listed module is a separately packaged product or a completed project for a named client. Confirm exact scope and integrations with Intenext."
   },
   "full_stack_training_details": {
-    "source": "https://intenext.in/fullStackDeveloper",
-    "learning_areas": [
-      {
-        "name": "Frontend Development",
-        "details": "Responsive, user-friendly interfaces using HTML, CSS, JavaScript and modern frontend technologies."
-      },
-      {
-        "name": "Backend Development",
-        "details": "Server-side functionality, application logic, authentication systems and backend modules."
-      },
-      {
-        "name": "Database Management",
-        "details": "Database structures, queries and secure application data management."
-      },
-      {
-        "name": "API Integration",
-        "details": "REST API development and integration between frontend applications and backend services."
-      },
-      {
-        "name": "Testing and Debugging",
-        "details": "Identify technical issues, troubleshoot bugs and improve application performance."
-      },
-      {
-        "name": "Team Collaboration",
-        "details": "Work with designers, developers and project teams to deliver software."
-      }
-    ],
+    "overview": "Intenext's Full Stack Developer training page describes learning to build complete web applications, from responsive frontend interfaces through backend logic, databases and APIs.",
     "technologies": {
       "frontend": [
         "HTML5",
         "CSS3",
         "JavaScript",
-        "Bootstrap",
-        "Tailwind CSS"
+        "Responsive UI"
+      ],
+      "frameworks_and_tools": [
+        "React / framework basics",
+        "Bootstrap / Tailwind",
+        "Git",
+        "GitHub"
       ],
       "backend": [
         "PHP",
         "Node.js",
-        "MVC Architecture",
-        "REST APIs"
+        "Server logic",
+        "REST APIs",
+        "Authentication"
       ],
-      "database": [
+      "database_and_deployment": [
         "MySQL",
-        "MongoDB",
-        "SQL Queries",
-        "Database Design"
-      ],
-      "tools": [
-        "Git",
-        "GitHub",
-        "VS Code",
-        "Postman"
+        "MongoDB basics",
+        "CRUD",
+        "Hosting basics"
       ]
     },
-    "project_areas": [
-      "Business web applications",
-      "Dashboards and admin panels",
-      "Business management systems",
-      "E-commerce product and order workflows",
-      "Digital platforms and API integrations"
+    "curriculum": [
+      {
+        "stage": "Web Development Fundamentals",
+        "topics": [
+          "HTML structure",
+          "CSS styling",
+          "Responsive layouts",
+          "Forms",
+          "JavaScript fundamentals",
+          "DOM manipulation"
+        ]
+      },
+      {
+        "stage": "Interactive Frontend Development",
+        "topics": [
+          "Reusable UI components",
+          "Event handling",
+          "Form validation",
+          "API consumption"
+        ]
+      },
+      {
+        "stage": "Backend Programming",
+        "topics": [
+          "Server-side programming",
+          "Request handling",
+          "Application logic",
+          "Sessions",
+          "Authentication",
+          "CRUD"
+        ]
+      },
+      {
+        "stage": "Database Management",
+        "topics": [
+          "Database design",
+          "SQL queries",
+          "Relationships",
+          "Data validation",
+          "Secure database connections"
+        ]
+      },
+      {
+        "stage": "APIs, Git and Integration",
+        "topics": [
+          "REST APIs",
+          "Frontend-backend integration",
+          "Git",
+          "GitHub",
+          "Debugging"
+        ]
+      },
+      {
+        "stage": "Projects, Testing and Deployment",
+        "topics": [
+          "Complete web application",
+          "Testing workflows",
+          "Bug fixing",
+          "Deployment fundamentals",
+          "Maintenance"
+        ]
+      }
     ],
-    "candidate_profile": "The page lists BCA, MCA, B.Tech, B.Sc IT or relevant qualifications, and says candidates with relevant practical development experience and freshers with strong technical fundamentals may apply.",
-    "caution": "Do not infer current openings, course fees, duration, batches, eligibility for a specific cohort or placement guarantees. The page describes a role/programme context; direct visitors to Intenext for current details."
+    "practice_projects": [
+      "Admin dashboard with login concepts, tables, forms and database operations",
+      "E-commerce website with product listings, categories, cart and basic order workflow",
+      "Management application for students, employees or tasks with search and persistent data"
+    ],
+    "career_pathways": [
+      "Full Stack Developer",
+      "Frontend Developer",
+      "Backend Developer",
+      "Web Application Developer"
+    ],
+    "intended_learners": [
+      "Students and freshers",
+      "Working professionals",
+      "Freelancers",
+      "Aspiring entrepreneurs"
+    ],
+    "important_note": "The official page says the final technology stack can be aligned with the training batch. Duration, fees, schedule and available learning mode must be confirmed with Intenext. Employment is not guaranteed; career outcomes depend on skills, portfolio, experience and employer requirements.",
+    "source": "https://intenext.in/public/fullStackDeveloper"
   },
   "internship_details": {
     "source": "https://intenext.in/public/internship",
