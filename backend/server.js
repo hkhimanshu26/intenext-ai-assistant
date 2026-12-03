@@ -349,6 +349,76 @@ function answerFromKnowledge(message, history, knowledge) {
     if (match) return match.solution + ': ' + match.details + '\n\n' + makeLink('E-governance solutions', knowledge.official_source_pages.e_governance_solutions)
   }
 
+  // Richer knowledge routes: software services, industries, role details and FAQs.
+  if (includesAny(q, ['software development', 'custom software', 'web application', 'crm development', 'erp development', 'api development', 'software maintenance', 'mvp'])) {
+    const data = knowledge.software_development_details || {}
+    return [
+      data.overview || 'Intenext describes end-to-end software development services.',
+      'Software services:',
+      formatList((data.service_catalogue || []).map(item => item.name + ' — ' + item.details)),
+      'Typical delivery lifecycle: ' + (data.delivery_lifecycle || []).join(' → ') + '.',
+      'Who this can suit: ' + (data.suitability || []).join('; ') + '.',
+      data.important_note || '',
+      detailLink('Software development', data.source || knowledge.official_source_pages.software),
+      detailLink('Contact Intenext', contact.contact_page)
+    ].filter(Boolean).join('\\n\\n')
+  }
+
+  if (includesAny(q, ['which industry', 'industries', 'industry solutions', 'healthcare', 'retail', 'education sector', 'government sector', 'msme', 'startup solution'])) {
+    const data = knowledge.industry_solution_details || {}
+    const selected = (data.industries || []).filter(item => includesAny(q, [normalise(item.name)]))
+    const entries = selected.length ? selected : (data.industries || [])
+    return [
+      data.overview || 'Intenext describes digital solutions for a range of industry groups.',
+      formatList(entries.map(item => item.name + ': ' + item.needs.join(', '))),
+      'To identify a suitable solution, consider the organisation type, users, workflow, integrations and desired outcome.',
+      data.important_note || '',
+      detailLink('Explore client industries', data.source || knowledge.official_source_pages.clients),
+      detailLink('Discuss your requirement', contact.contact_page)
+    ].join('\\n\\n')
+  }
+
+  if (includesAny(q, ['business development executive', 'business development job', 'bde role', 'bde job'])) {
+    const data = knowledge.business_development_role || {}
+    return [
+      data.title + ' — ' + data.employment_type + ', ' + data.location + '.',
+      data.overview || '',
+      'Responsibilities:',
+      formatList(data.responsibilities || []),
+      'Skills and requirements:',
+      formatList(data.skills_and_requirements || []),
+      data.important_note || '',
+      detailLink('View role information', data.source || knowledge.official_source_pages.careers),
+      detailLink('Careers page', knowledge.official_source_pages.careers)
+    ].filter(Boolean).join('\\n\\n')
+  }
+
+  if (includesAny(q, ['full stack', 'full-stack', 'fullstack developer', 'full stack course', 'full stack curriculum'])) {
+    const data = knowledge.full_stack_training_details || {}
+    const tech = data.technologies || {}
+    return [
+      data.overview || 'The Full Stack Developer training covers frontend, backend, databases and APIs.',
+      'Technology areas:',
+      'Frontend: ' + (tech.frontend || []).join(', '),
+      'Frameworks and tools: ' + (tech.frameworks_and_tools || []).join(', '),
+      'Backend: ' + (tech.backend || []).join(', '),
+      'Database and deployment: ' + (tech.database_and_deployment || []).join(', '),
+      'Learning roadmap:',
+      formatList((data.curriculum || []).map(item => item.stage + ' — ' + item.topics.join(', '))),
+      'Practice projects: ' + (data.practice_projects || []).join('; ') + '.',
+      data.important_note || '',
+      detailLink('Full Stack training', data.source || knowledge.official_source_pages.full_stack_training),
+      detailLink('Contact Intenext', contact.contact_page)
+    ].filter(Boolean).join('\\n\\n')
+  }
+
+  const faqs = knowledge.conversation_faqs || []
+  const faqMatch = faqs.find(item => {
+    const questionWords = normalise(item.q).split(' ').filter(word => word.length > 3)
+    return questionWords.length && questionWords.filter(word => q.includes(word)).length >= Math.min(2, questionWords.length)
+  })
+  if (faqMatch) return faqMatch.a + (faqMatch.source ? '\\n\\nOfficial information: ' + faqMatch.source : '')
+
   return [
     'I can answer questions using Intenext’s published company information. You can ask me about a specific service, careers and internships, training programmes, company background, associated initiatives, portfolio information or contact details.',
     'I don’t want to guess when a detail is not available in the verified information.',
