@@ -349,8 +349,20 @@ function answerFromKnowledge(message, history, knowledge) {
     if (match) return match.solution + ': ' + match.details + '\n\n' + makeLink('E-governance solutions', knowledge.official_source_pages.e_governance_solutions)
   }
 
+  if (includesAny(q, ['difference between crm and erp', 'crm vs erp', 'crm and erp difference', 'compare crm and erp'])) {
+    return [
+      'CRM and ERP solve different but complementary business problems.',
+      '**CRM (Customer Relationship Management):** Focuses on customer-facing work such as managing leads, contacts, sales opportunities, customer communication and service interactions.',
+      '**ERP (Enterprise Resource Planning):** Focuses on internal business operations such as finance, inventory, procurement, HR and operational workflows.',
+      '**In simple terms:** CRM helps manage customer relationships; ERP helps coordinate the resources and processes that run the organisation.',
+      'Intenext lists custom CRM and ERP development. The exact modules and integrations depend on your business requirements.',
+      detailLink('Software development', knowledge.official_source_pages.software),
+      detailLink('Contact Intenext', contact.contact_page)
+    ].join('\\n\\n')
+  }
+
   // Richer knowledge routes: software services, industries, role details and FAQs.
-  if (includesAny(q, ['software development', 'custom software', 'web application', 'crm development', 'erp development', 'api development', 'software maintenance', 'mvp'])) {
+  if (includesAny(q, ['software development', 'custom software', 'web application', 'crm development', 'erp development', 'api development', 'software maintenance', 'mvp', 'after deployment', 'after launch', 'software support', 'maintain software', 'hospital', 'healthcare'])) {
     const data = knowledge.software_development_details || {}
     return [
       data.overview || 'Intenext describes end-to-end software development services.',
@@ -397,15 +409,16 @@ function answerFromKnowledge(message, history, knowledge) {
     const data = knowledge.full_stack_training_details || {}
     const tech = data.technologies || {}
     return [
-      data.overview || 'The Full Stack Developer training covers frontend, backend, databases and APIs.',
-      'Technology areas:',
+      data.overview || 'The programme covers frontend, backend, databases and APIs.',
       'Frontend: ' + (tech.frontend || []).join(', '),
       'Frameworks and tools: ' + (tech.frameworks_and_tools || []).join(', '),
       'Backend: ' + (tech.backend || []).join(', '),
       'Database and deployment: ' + (tech.database_and_deployment || []).join(', '),
       'Learning roadmap:',
-      formatList((data.curriculum || []).map(item => item.stage + ' — ' + item.topics.join(', '))),
-      'Practice projects: ' + (data.practice_projects || []).join('; ') + '.',
+      formatList((data.curriculum || []).map(item => item.stage + ': ' + item.topics.join(', '))),
+      'Practice projects:',
+      formatList(data.practice_projects || []),
+      'Possible career pathways: ' + (data.career_pathways || []).join(', ') + '.',
       data.important_note || '',
       detailLink('Full Stack training', data.source || knowledge.official_source_pages.full_stack_training),
       detailLink('Contact Intenext', contact.contact_page)
