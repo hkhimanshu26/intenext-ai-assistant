@@ -187,17 +187,126 @@ function answerFromKnowledge(message, history, knowledge) {
     ].join('\n\n')
   }
 
-  if (includesAny(q, ['digital marketing package', 'digital marketing packages', 'marketing plan', 'marketing plans', 'digital marketing price', 'digital marketing pricing'])) {
-    const data = knowledge.digital_marketing_packages || {}
-    const plans = (data.plans || []).map(plan =>
+  // Digital marketing intents are handled before broad service matching.
+  const digitalMarketingContext = previousUserMessages.some(item =>
+    includesAny(item, ['digital marketing', 'social media marketing', 'seo', 'ppc', 'online marketing'])
+  )
+  const digitalMarketingData = knowledge.digital_marketing_packages || {}
+  const digitalPlans = digitalMarketingData.plans || []
+  const selectedDigitalPlan = () => {
+    if (includesAny(q, ['starter'])) return digitalPlans.filter(plan => normalise(plan.name).includes('starter'))
+    if (includesAny(q, ['premium'])) return digitalPlans.filter(plan => normalise(plan.name).includes('premium'))
+    if (includesAny(q, ['basic', 'growth'])) return digitalPlans.filter(plan => normalise(plan.name).includes('basic') || normalise(plan.name).includes('growth'))
+    return []
+  }
+  const asksDigitalMarketingPrice = includesAny(q, [
+    'digital marketing cost', 'digital marketing price', 'digital marketing pricing',
+    'cost of digital marketing', 'price of digital marketing', 'how much for digital marketing',
+    'how much does digital marketing', 'marketing service cost', 'marketing services cost'
+  ])
+  const asksDigitalPackage = includesAny(q, [
+    'digital marketing package', 'digital marketing packages', 'marketing plan', 'marketing plans',
+    'digital marketing plan', 'digital marketing plans'
+  ]) || (digitalMarketingContext && includesAny(q, ['starter', 'basic', 'growth', 'premium', 'package', 'plan']))
+
+  if (asksDigitalMarketingPrice || asksDigitalPackage) {
+    const selected = selectedDigitalPlan()
+    const plansToShow = selected.length ? selected : digitalPlans
+    const rendered = plansToShow.map(plan =>
       plan.name + ' — ' + plan.published_price + '\n' + formatList(plan.published_inclusions || [])
     )
     return [
-      'Intenext publishes these monthly digital marketing plans:',
-      plans.join('\n\n'),
-      'Important: lead volumes are targets, not guaranteed results. Confirm campaign scope, ad-credit terms, platforms, deliverables and exclusions before purchase.',
-      detailLink('View digital marketing plans', data.source || knowledge.website),
+      selected.length ? 'Published digital marketing package details:' : 'Intenext publishes these monthly digital marketing plans:',
+      rendered.join('\n\n'),
+      'Lead volumes are targets, not guaranteed results. Confirm ad-credit terms, campaign scope, platforms, deliverables and exclusions with Intenext.',
+      detailLink('View digital marketing plans', digitalMarketingData.source || knowledge.official_source_pages.digital_marketing_plans),
       detailLink('Contact Intenext', contact.contact_page)
+    ].join('\n\n')
+  }
+
+  if (includesAny(q, ['does intenext provide social media marketing', 'social media marketing', 'manage my social media', 'manage social media accounts', 'social media account management', 'manage company social'])) {
+    const plans = digitalPlans
+    const platformInclusions = [...new Set(plans.flatMap(plan => plan.published_inclusions || []).filter(item => /facebook and instagram management/i.test(item)))]
+    return [
+      'Yes. Intenext lists social media marketing as one of its digital marketing services.',
+      'Its published monthly plans specifically include Facebook and Instagram management, along with social media posts and content creation.',
+      'The exact account scope, posting schedule, creative requirements and campaign responsibilities should be confirmed for your business.',
+      detailLink('Digital marketing services', knowledge.official_source_pages.digital_marketing),
+      detailLink('View monthly plans', digitalMarketingData.source || knowledge.official_source_pages.digital_marketing_plans),
+      detailLink('Contact Intenext', contact.contact_page)
+    ].join('\n\n')
+  }
+
+  if (includesAny(q, ['which social media platforms', 'what social media platforms', 'social platforms', 'platforms can intenext help', 'which platforms does intenext'])) {
+    return [
+      'The published digital marketing plans explicitly mention Facebook and Instagram management.',
+      'The public plan information reviewed does not confirm a complete list of other supported social platforms. Ask Intenext to confirm whether platforms such as LinkedIn or YouTube are included in your required scope.',
+      detailLink('View digital marketing plans', digitalMarketingData.source || knowledge.official_source_pages.digital_marketing_plans),
+      detailLink('Contact Intenext', contact.contact_page)
+    ].join('\n\n')
+  }
+
+  if (includesAny(q, ['what is seo', 'why is seo important', 'seo meaning', 'explain seo', 'importance of seo'])) {
+    const data = knowledge.digital_marketing_details || {}
+    return [
+      'SEO (search engine optimisation) is the work of improving a website so that it is easier for search engines and visitors to understand and discover.',
+      'For a business, SEO can support online visibility and help relevant visitors find its products or services. It does not guarantee a particular ranking, lead volume or sale.',
+      'Intenext describes a technical SEO approach that includes:',
+      formatList(data.technical_seo_approach || []),
+      data.caution || '',
+      detailLink('Digital marketing services', data.source || knowledge.official_source_pages.digital_marketing),
+      detailLink('Contact Intenext', contact.contact_page)
+    ].join('\n\n')
+  }
+
+  if (includesAny(q, ['google ads', 'google adwords', 'run google ads', 'google advertising'])) {
+    const data = knowledge.digital_marketing_details || {}
+    return [
+      'Intenext lists pay-per-click (PPC) advertising as a digital marketing service.',
+      'The published service information reviewed does not specifically confirm Google Ads as a platform. Contact Intenext to confirm whether Google Search, Display or other Google Ads campaign management is available for your requirements.',
+      data.caution || '',
+      detailLink('Digital marketing services', data.source || knowledge.official_source_pages.digital_marketing),
+      detailLink('Contact Intenext', contact.contact_page)
+    ].filter(Boolean).join('\n\n')
+  }
+
+  if (includesAny(q, ['generate leads', 'lead generation', 'get more leads', 'more leads through', 'leads through digital marketing'])) {
+    return [
+      'Intenext’s published digital marketing plans include lead-volume targets:',
+      formatList(digitalPlans.map(plan => plan.name + ': ' + ((plan.published_inclusions || []).find(item => /leads target/i.test(item)) || 'No lead target listed'))),
+      'These figures are targets, not guaranteed results. Actual outcomes depend on the market, audience, offer, campaign budget, website and implementation.',
+      detailLink('View digital marketing plans', digitalMarketingData.source || knowledge.official_source_pages.digital_marketing_plans),
+      detailLink('Discuss lead generation', contact.contact_page)
+    ].join('\n\n')
+  }
+
+  if (includesAny(q, ['how long to see results', 'how long does it take', 'when will i see results', 'digital marketing results', 'seo results timeline', 'time to see results'])) {
+    const data = knowledge.digital_marketing_details || {}
+    return [
+      'There is no fixed results timeline published by Intenext for every digital marketing campaign.',
+      'The time required can vary with the starting condition of your website, competition, target audience, budget, campaign type and consistency of implementation. SEO and paid campaigns can behave differently.',
+      'Intenext should review your goals and current online presence before suggesting a realistic schedule. No specific ranking, lead volume or ROI should be treated as guaranteed.',
+      detailLink('Digital marketing services', data.source || knowledge.official_source_pages.digital_marketing),
+      detailLink('Contact Intenext', contact.contact_page)
+    ].join('\n\n')
+  }
+
+  if (includesAny(q, ['monthly digital marketing reports', 'monthly reports', 'campaign reports', 'reporting included', 'performance reports'])) {
+    return [
+      'The published digital marketing package information reviewed does not explicitly confirm monthly performance reports as an included deliverable.',
+      'You can ask Intenext whether reporting is available and which metrics, reporting frequency and campaign channels would be covered in your proposed scope.',
+      detailLink('View digital marketing plans', digitalMarketingData.source || knowledge.official_source_pages.digital_marketing_plans),
+      detailLink('Contact Intenext', contact.contact_page)
+    ].join('\n\n')
+  }
+
+  if (includesAny(q, ['customise a digital marketing package', 'customize a digital marketing package', 'custom digital marketing package', 'customise digital marketing', 'customize digital marketing', 'customised marketing plan', 'customized marketing plan'])) {
+    return [
+      'Intenext publishes Starter, Basic (Growth) and Premium monthly digital marketing plans.',
+      'The public plan information does not specify a formal custom-package policy. You can contact Intenext to discuss your business goals, target audience, platforms, content needs and advertising budget, then confirm whether a tailored scope can be offered.',
+      'Do not assume that every listed inclusion, ad credit or lead target will remain unchanged in a customised proposal.',
+      detailLink('View digital marketing plans', digitalMarketingData.source || knowledge.official_source_pages.digital_marketing_plans),
+      detailLink('Request a discussion', contact.contact_page)
     ].join('\n\n')
   }
 
