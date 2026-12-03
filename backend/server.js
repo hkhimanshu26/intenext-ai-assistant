@@ -103,6 +103,10 @@ function answerFromKnowledge(message, history, knowledge) {
     { keys: ['manage students', 'admissions', 'student records'], label: 'managing education workflows' }
   ].filter(item => includesAny(normalise(conversationText), item.keys))
   const detailLink = (label, url) => makeLink(label, url)
+
+  if (includesAny(q, ['official website', 'intenext website', 'company website', 'website link', 'website url', 'homepage', 'home page'])) {
+    return 'Official Intenext website: ' + (knowledge.website || knowledge.official_source_pages.home)
+  }
   const renderPlans = plans => formatList((plans || []).map(plan =>
     plan.name + ' — ' + plan.published_price +
     (plan.volume ? ' — ' + plan.volume : '') +
@@ -113,16 +117,74 @@ function answerFromKnowledge(message, history, knowledge) {
 
   // Specific knowledge routes run before broad service matching so detailed
   // package, product and programme questions are answered from their sections.
-  if (includesAny(q, ['website package', 'website packages', 'web development package', 'web development packages', 'website plan', 'website plans', 'web design price', 'website price', 'website pricing'])) {
+  const websitePackageContext = previousUserMessages.some(item =>
+    includesAny(item, ['website', 'web development', 'website package', 'website development'])
+  )
+  const asksWebsitePackage = includesAny(q, [
+    'website package', 'website packages', 'web development package', 'web development packages',
+    'website plan', 'website plans', 'web design price', 'website price', 'website pricing',
+    'website development cost', 'website development price', 'cost of website', 'price of website',
+    'how much for a website', 'website cost'
+  ]) || (websitePackageContext && includesAny(q, ['starter', 'basic', 'growth', 'premium', 'package', 'plan']))
+
+  if (asksWebsitePackage) {
     const data = knowledge.web_development_packages || {}
+    const packages = data.packages || []
+    let selected = null
+    if (includesAny(q, ['growth', 'basic'])) selected = packages.filter(plan => normalise(plan.name).includes('basic') || normalise(plan.name).includes('growth'))
+    else if (includesAny(q, ['premium'])) selected = packages.filter(plan => normalise(plan.name).includes('premium'))
+    else if (includesAny(q, ['starter'])) selected = packages.filter(plan => normalise(plan.name).includes('starter'))
+    const plansToShow = selected?.length ? selected : packages
     return [
-      'Intenext publishes these website development packages:',
-      renderPlans(data.packages),
-      'Additional capabilities: ' + (data.additional_service_capabilities || []).join('; ') + '.',
+      selected?.length ? 'Published website package details:' : 'Intenext publishes these website development packages:',
+      renderPlans(plansToShow),
+      !selected?.length ? 'Additional capabilities: ' + (data.additional_service_capabilities || []).join('; ') + '.' : '',
       'These are published website prices. Custom features, extra pages, integrations, hosting or renewal charges, content and timelines should be confirmed in a final quotation.',
-      detailLink('View website plans', data.source || knowledge.website),
+      detailLink('View website plans', data.source || knowledge.official_source_pages.web_development_plans),
       detailLink('Request a quotation', contact.contact_page)
-    ].join('\n\n')
+    ].filter(Boolean).join('\\n\\n')
+  }
+
+  if (includesAny(q, ['types of websites', 'website types', 'what types of website', 'what types of websites', 'what websites can', 'kind of websites', 'kinds of websites'])) {
+    const data = knowledge.web_development_packages || {}
+    const capabilities = data.additional_service_capabilities || []
+    return [
+      'Intenext describes several website and web-platform capabilities, including:',
+      formatList([
+        'Business and organisational websites',
+        'E-commerce websites and online stores',
+        'Content Management System (CMS) websites',
+        'Custom web development for project-specific requirements',
+        'Responsive websites for different screen sizes',
+        'Web applications for business workflows'
+      ]),
+      'The published capability list also includes: ' + capabilities.join('; ') + '.',
+      'The exact website type and features should be selected according to your business goals, users and required integrations.',
+      detailLink('Website development', knowledge.official_source_pages.web_development),
+      detailLink('Discuss your website', contact.contact_page)
+    ].join('\\n\\n')
+  }
+
+  if (includesAny(q, ['website development process', 'website development steps', 'process of developing a website', 'how does website development work', 'website project process'])) {
+    const lifecycle = knowledge.software_development_details?.delivery_lifecycle || []
+    return [
+      'A website project can follow this delivery lifecycle:',
+      formatList(lifecycle),
+      'The exact activities, milestones, technologies and delivery schedule depend on the project scope and should be confirmed with Intenext.',
+      detailLink('Website development', knowledge.official_source_pages.web_development),
+      detailLink('Contact Intenext', contact.contact_page)
+    ].join('\\n\\n')
+  }
+
+  if (includesAny(q, ['ecommerce website', 'e-commerce website', 'online store', 'sell online', 'build an online shop'])) {
+    const item = (knowledge.software_development_details?.service_catalogue || []).find(entry => normalise(entry.name).includes('e-commerce'))
+    return [
+      'Yes. Intenext lists e-commerce platform development as a software capability.',
+      item ? item.details : 'An e-commerce project can be scoped around product browsing, online ordering and business operations.',
+      'The required catalogue, checkout, payment options, inventory workflow and integrations should be confirmed during requirement discovery.',
+      detailLink('Website development', knowledge.official_source_pages.web_development),
+      detailLink('Discuss an e-commerce project', contact.contact_page)
+    ].join('\\n\\n')
   }
 
   if (includesAny(q, ['digital marketing package', 'digital marketing packages', 'marketing plan', 'marketing plans', 'digital marketing price', 'digital marketing pricing'])) {
@@ -251,7 +313,7 @@ function answerFromKnowledge(message, history, knowledge) {
       'These are possible modules to discuss, not a fixed off-the-shelf package. The team would first understand your sales process, users, existing tools and integrations before confirming scope, price or timeline.',
       detailLink('Software development', knowledge.software_development_details?.source || knowledge.official_source_pages.software),
       detailLink('Discuss your CRM requirement', contact.contact_page)
-    ].filter(Boolean).join('\\n\\n')
+    ].filter(Boolean).join('\n\n')
   }
 
   if (includesAny(q, ['hospital', 'hospitals', 'healthcare', 'clinic', 'medical centre', 'medical center'])) {
@@ -265,7 +327,7 @@ function answerFromKnowledge(message, history, knowledge) {
       'The published industry information describes solution areas; it does not confirm a specific hospital product or named hospital implementation.',
       detailLink('Industry information', data.source || knowledge.official_source_pages.clients),
       detailLink('Discuss a healthcare project', contact.contact_page)
-    ].join('\\n\\n')
+    ].join('\n\n')
   }
 
   if (includesAny(q, ['after software deployment', 'after deployment', 'post deployment', 'after launch', 'software maintenance', 'software support', 'maintain the software', 'ongoing support', 'bug fixes'])) {
@@ -278,7 +340,7 @@ function answerFromKnowledge(message, history, knowledge) {
       'These are items to agree in the project contract; the public website does not specify a universal support SLA or maintenance package.',
       detailLink('Software development', knowledge.software_development_details?.source || knowledge.official_source_pages.software),
       detailLink('Discuss support requirements', contact.contact_page)
-    ].join('\\n\\n')
+    ].join('\n\n')
   }
 
   // Richer knowledge routes: software services, industries, role details and FAQs.
@@ -417,6 +479,22 @@ function answerFromKnowledge(message, history, knowledge) {
       detailLink('Explore Intenext services', knowledge.website),
       detailLink('Contact Intenext', contact.contact_page)
     ].filter(Boolean).join('\n\n')
+  }
+
+  if (includesAny(q, ['what makes intenext different', 'why choose intenext', 'why should i choose intenext', 'what is unique about intenext'])) {
+    const company = knowledge.company_overview || {}
+    return [
+      'Based on Intenext’s published information, its positioning includes:',
+      formatList([
+        'An end-to-end approach described across concept development, business analysis, software development and online marketing',
+        'A broad service range covering websites, custom software, digital marketing, UI/UX, mobile applications, IVR, automation, e-governance and e-commerce',
+        'Experience and service areas described for businesses, institutions and public-sector organisations'
+      ]),
+      company.description || '',
+      'I can summarise what Intenext publishes, but I cannot verify that it is objectively different or better than every competitor without an independent comparison.',
+      makeLink('About Intenext', knowledge.official_source_pages.about),
+      makeLink('Contact Intenext', contact.contact_page)
+    ].filter(Boolean).join('\\n\\n')
   }
 
   const service = findService(q)
@@ -573,7 +651,7 @@ function answerFromKnowledge(message, history, knowledge) {
     const questionWords = normalise(item.q).split(' ').filter(word => word.length > 3)
     return questionWords.length && questionWords.filter(word => q.includes(word)).length >= Math.min(2, questionWords.length)
   })
-  if (faqMatch) return faqMatch.a + (faqMatch.source ? '\\n\\nOfficial information: ' + faqMatch.source : '')
+  if (faqMatch) return faqMatch.a + (faqMatch.source ? '\n\nOfficial information: ' + faqMatch.source : '')
 
   return [
     'I can answer questions using Intenext’s published company information. You can ask me about a specific service, careers and internships, training programmes, company background, associated initiatives, portfolio information or contact details.',
