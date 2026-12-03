@@ -753,3 +753,104 @@ h1,h2,h3,h4,
 @media(max-width:560px){
   .assistant-mark{background:linear-gradient(145deg,#4b4b43,#292a29)}
 }
+
+
+/* Intenext brand theme — aligned with the original navy/purple identity */
+:root{color:#20213b;background:#f7f7fc;color-scheme:light}
+.app-shell{
+  --ink:#20213b;--muted:#77788f;--green:#5146a8;--green-2:#7165cf;--line:#e7e5f2;
+  background:
+    radial-gradient(ellipse at 8% 18%,#eeecfb 0,transparent 38%),
+    radial-gradient(ellipse at 92% 82%,#f0effa 0,transparent 35%),
+    #f8f8fc;
+}
+.orb-one{background:#dedbf6;opacity:.42}
+.orb-two{background:#e8e5fb;opacity:.5}
+.site-header{border-color:#e8e6f1}
+.brand-symbol,.assistant-mark{
+  background:linear-gradient(145deg,#37315f,#1e2142);
+  box-shadow:0 6px 18px #29234d20;
+}
+.brand-wordmark{color:#20213b}
+.brand-wordmark>span{color:#7165cf}
+.brand-wordmark small,.availability,.welcome-copy{color:#77788f}
+.availability i,.online-pulse{background:#7669d5;box-shadow:0 0 0 4px #7669d51c}
+.header-link,.mobile-info-toggle{color:#5146a8;border-color:#e4e1f3;background:#fff}
+.header-link:hover,.mobile-info-toggle:hover{border-color:#c9c3ef;background:#fbfaff}
+.eyebrow{color:#5b50b5;border-color:#e3e0f5;background:#fff}
+.eyebrow-line,.footer-dot{background:#776bd5}
+.welcome-panel h1{color:#20213b}
+.welcome-panel h1 em{
+  background:linear-gradient(100deg,#5146a8 0%,#7468d6 58%,#958be8 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.feature-item{border-color:#e8e5f3;background:linear-gradient(110deg,#ffffffed,#fbfaffd9);box-shadow:0 5px 18px #322b6d0b}
+.feature-item:hover{border-color:#d3cef1;box-shadow:0 10px 24px #322b6d13}
+.feature-icon{border-color:#e6e2f6;background:linear-gradient(145deg,#fff,#f1efff);color:#6257bd}
+.feature-item strong{color:#292944}
+.feature-item small,.trust-note small,.assistant-identity p,.starter-copy small{color:#85849a}
+.trust-note{border-color:#e6e2f3;background:linear-gradient(110deg,#f1efff,#fff);box-shadow:0 7px 22px #322b6d0b}
+.trust-icon,.starter-icon{background:linear-gradient(145deg,#f0eeff,#e8e4ff);color:#6257bd}
+.trust-note strong{color:#3e3b65}
+.welcome-footer{color:#9291a5}
+.assistant-panel{border-color:#e8e5f2;box-shadow:0 28px 85px #28234a17,0 3px 12px #28234a09}
+.assistant-panel:before{background:linear-gradient(90deg,#5146a8 0%,#7669d5 55%,#b0a8f0 100%)}
+.assistant-topbar{background:linear-gradient(105deg,#f8f7ff 0%,#fff 72%);border-color:#ebe9f5}
+.assistant-title-wrap .chatbot-kicker,.message-meta>span:first-child,.starter-heading{color:#6257bd}
+.assistant-identity h2{color:#282744}
+.secure-label,.message-author,.message-meta{color:#9291a5}
+.tool-button{border-color:#eae8f3;background:#fff;color:#85839a}
+.tool-button:hover{background:#f2f0ff;color:#5146a8;border-color:#d8d3f4}
+.conversation{scrollbar-color:#d9d5ed transparent;background:linear-gradient(180deg,#fff 0%,#fbfaff 100%)}
+.conversation::-webkit-scrollbar-thumb{background:#d9d5ed}
+.conversation-divider span{background:#eeecf6}
+.conversation-divider small{color:#8279c5}
+.welcome-bot,.message-avatar{background:#eeecfb;color:#5146a8;box-shadow:0 4px 12px #322b6d12}
+.welcome-bubble{border-color:#e8e5f4;background:#f5f3ff;color:#55536f}
+.starter-card{border-color:#e9e6f4;background:#fff;box-shadow:0 3px 10px #322b6d08}
+.starter-card:hover{border-color:#d4cff1;background:#fcfbff;box-shadow:0 7px 18px #322b6d10}
+.starter-copy strong{color:#35334f}
+.starter-arrow{color:#aaa7bd}
+.starter-card:hover .starter-arrow{color:#6257bd}
+.message-verified{color:#8175ce}
+.assistant-response{border-color:#e8e5f4;background:#f7f6fc;color:#4d4b65}
+.user-response{background:linear-gradient(135deg,#5146a8,#37315f);box-shadow:0 5px 16px #5146a82b}
+.answer-paragraph strong{color:#5146a8}
+.answer-list li{border-color:#ebe8f4;background:#fff}
+.answer-list li:before{background:#776bd5}
+.formatted-answer a{color:#5146a8;border-color:#d7d2f1}
+.formatted-answer a:hover{color:#393078;border-color:#a9a0e8}
+.typing-indicator i{background:#776bd5}
+.quick-prompts{border-color:#ebe8f4}
+.quick-prompts>span,.composer-footnote{color:#9291a5}
+.quick-prompts button{border-color:#e8e5f2;background:#fff;color:#77758e}
+.quick-prompts button:hover:not(:disabled){background:#f3f1ff;border-color:#d6d1f1;color:#5146a8}
+.composer-area{background:#f8f7fc;border-color:#ebe8f4}
+.message-composer{border-color:#e7e4f1;background:#fff;box-shadow:0 4px 16px #322b6d08}
+.message-composer:focus-within{border-color:#9d94e2;box-shadow:0 0 0 4px #776bd51b,0 5px 18px #322b6d0d}
+.message-composer input{color:#292844}
+.message-composer input::placeholder{color:#aaa8bb}
+.message-composer button,.enquiry-actions button{background:linear-gradient(145deg,#7165cf,#5146a8);box-shadow:0 5px 12px #5146a82e}
+.message-composer button:hover:not(:disabled),.enquiry-actions button:hover{background:linear-gradient(145deg,#8176dc,#5b50b5)}
+.message-composer button:disabled{background:#eeecf5;color:#aaa8bb}
+.composer-footnote span:first-child,.app-footer a{color:#6257bd}
+.app-footer{border-color:#e8e6f1;color:#9291a5}
+.app-footer a:hover{color:#393078}
+.service-explorer{border-color:#e7e3f3;background:linear-gradient(145deg,#fff,#f4f2ff)}
+.service-explorer-heading strong{color:#373451}
+.service-explorer-heading small{color:#85839a}
+.service-count{background:#eeecfb;color:#5146a8}
+.service-option{border-color:#e9e6f4;background:#fff;color:#514f69}
+.service-option:hover{border-color:#d5d0f0;background:#fbfaff;box-shadow:0 5px 13px #322b6d10}
+.service-option-icon{background:#f0eeff;color:#6257bd}
+.service-option-arrow{color:#aaa5cf}
+.enquiry-panel{border-color:#e7e3f2;background:linear-gradient(145deg,#fff,#f3f1ff);box-shadow:0 8px 24px #322b6d0b}
+.enquiry-heading strong{color:#373451}
+.enquiry-heading small,.enquiry-actions>span{color:#85839a}
+.enquiry-close{color:#85839a}
+.enquiry-fields label{color:#514f69}
+.enquiry-fields label span{color:#aaa7bb}
+.enquiry-fields input,.enquiry-fields select,.enquiry-fields textarea{border-color:#e8e5f2;background:#fff;color:#292844}
+.enquiry-fields input:focus,.enquiry-fields select:focus,.enquiry-fields textarea:focus{border-color:#9d94e2;box-shadow:0 0 0 3px #776bd51b}
+.enquiry-consent{color:#85839a}
+.enquiry-consent input{accent-color:#6257bd}
