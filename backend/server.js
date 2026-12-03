@@ -84,6 +84,24 @@ function answerFromKnowledge(message, history, knowledge) {
     return services.find(item => normalise(item.name) === normalise(match.name)) || null
   }
 
+  const conversationText = [...historyWithoutCurrent.map(item => item.content), message].join(' ').toLowerCase()
+  const visitorIndustry = [
+    { keys: ['hospital', 'healthcare', 'clinic', 'doctor', 'medical'], name: 'Healthcare' },
+    { keys: ['retail', 'shop', 'store', 'ecommerce', 'e-commerce', 'online store'], name: 'Retail and e-commerce' },
+    { keys: ['school', 'college', 'university', 'education', 'coaching institute'], name: 'Education' },
+    { keys: ['government', 'municipality', 'public sector', 'department'], name: 'Government and public sector' },
+    { keys: ['startup', 'new business', 'new company', 'founder'], name: 'Startup' },
+    { keys: ['real estate', 'property', 'realtor'], name: 'Real estate' },
+    { keys: ['restaurant', 'hotel', 'hospitality', 'cafe'], name: 'Hospitality' }
+  ].find(item => includesAny(normalise(conversationText), item.keys))
+  const visitorGoals = [
+    { keys: ['more leads', 'generate leads', 'sales', 'customers', 'follow up', 'follow-up'], label: 'lead generation and customer follow-up' },
+    { keys: ['online presence', 'website', 'web presence'], label: 'building an online presence' },
+    { keys: ['online store', 'sell online', 'ecommerce', 'e-commerce'], label: 'selling products online' },
+    { keys: ['automate', 'automation', 'workflow', 'manual process'], label: 'automating business workflows' },
+    { keys: ['manage patients', 'appointments', 'patient records'], label: 'managing patient-facing workflows' },
+    { keys: ['manage students', 'admissions', 'student records'], label: 'managing education workflows' }
+  ].filter(item => includesAny(normalise(conversationText), item.keys))
   const detailLink = (label, url) => makeLink(label, url)
   const renderPlans = plans => formatList((plans || []).map(plan =>
     plan.name + ' — ' + plan.published_price +
@@ -350,6 +368,46 @@ function answerFromKnowledge(message, history, knowledge) {
       detailLink('Software development', data.source || knowledge.official_source_pages.software),
       detailLink('Discuss your idea', contact.contact_page)
     ].filter(Boolean).join('\n\n')
+  }
+
+  if (includesAny(q, ['recommend', 'recommendation', 'suggest', 'suitable service', 'best service', 'what should i choose', 'what do you suggest', 'solution for my business', 'what would work for me'])) {
+    if (!visitorIndustry && !visitorGoals.length) {
+      return 'I can suggest a more relevant combination if you share your business type and the main thing you want to improve—for example, getting more leads, selling online, managing customers or automating operations.\\n\\n' + detailLink('Explore Intenext services', knowledge.website)
+    }
+
+    let recommendations = []
+    if (visitorIndustry?.name === 'Healthcare') {
+      recommendations = ['Custom software for relevant hospital or clinic workflows', 'A professional website or health-service portal', 'Digital marketing where patient awareness and enquiries are a priority']
+    } else if (visitorIndustry?.name === 'Retail and e-commerce') {
+      recommendations = ['An e-commerce website or online store', 'A CRM to organise customer enquiries and follow-ups', 'Digital marketing to improve online reach and product discovery']
+    } else if (visitorIndustry?.name === 'Education') {
+      recommendations = ['A website for courses, admissions and enquiries', 'Custom software for the specific education workflows you need', 'Digital marketing to reach prospective learners']
+    } else if (visitorIndustry?.name === 'Government and public sector') {
+      recommendations = ['E-governance solutions for digital service delivery', 'Workflow management to coordinate internal processes', 'Custom software based on department-specific requirements']
+    } else if (visitorIndustry?.name === 'Startup') {
+      recommendations = ['A website or landing page to explain the product', 'A minimum viable web application for the core customer problem', 'UI/UX design to shape the user journey']
+    } else if (visitorIndustry?.name === 'Real estate') {
+      recommendations = ['A website to present properties and collect enquiries', 'A CRM to organise leads and follow-ups', 'Digital marketing to reach prospective buyers or tenants']
+    } else if (visitorIndustry?.name === 'Hospitality') {
+      recommendations = ['A website to present services and receive enquiries', 'Digital marketing to improve local and online visibility', 'Custom software if you need to digitise internal workflows']
+    }
+
+    if (visitorGoals.some(item => item.label === 'lead generation and customer follow-up') && !recommendations.some(item => item.toLowerCase().includes('crm'))) {
+      recommendations.push('A CRM to organise leads, customer conversations and follow-ups')
+    }
+    if (visitorGoals.some(item => item.label === 'automating business workflows') && !recommendations.some(item => item.toLowerCase().includes('software'))) {
+      recommendations.push('Custom software or workflow automation for repetitive processes')
+    }
+
+    const contextLabel = visitorIndustry ? 'Based on what you shared about your ' + visitorIndustry.name.toLowerCase() + ' organisation' : 'Based on the goals you mentioned'
+    return [
+      contextLabel + ', these Intenext service areas may be worth exploring:',
+      formatList(recommendations),
+      visitorGoals.length ? 'I have also taken into account your focus on ' + visitorGoals.map(item => item.label).join(' and ') + '.' : '',
+      'This is an initial recommendation, not a fixed package. The best scope depends on your users, workflow, integrations and budget. Intenext can confirm feasibility, pricing and timelines after discussing the requirement.',
+      detailLink('Explore software services', knowledge.official_source_pages.software),
+      detailLink('Contact Intenext', contact.contact_page)
+    ].filter(Boolean).join('\\n\\n')
   }
 
   const service = findService(q)
