@@ -547,3 +547,36 @@ a{color:inherit}
 @media(min-width:1500px){
   .workspace{padding-top:24px}
 }
+
+
+/* Layout correction — remove excessive vertical centering/blank space */
+.workspace{
+  margin:0 auto;
+  padding:30px 0 28px;
+  align-items:start;
+}
+.welcome-panel{
+  min-height:0;
+  height:100%;
+  justify-content:flex-start;
+  gap:0;
+  padding:12px 0 8px;
+}
+.welcome-panel h1{margin-top:19px;margin-bottom:13px}
+.feature-stack{margin-top:23px;gap:9px}
+.trust-note{margin-top:20px}
+.welcome-footer{margin-top:18px}
+@media(min-width:1500px){
+  .workspace{padding-top:30px;padding-bottom:26px}
+}
+@media(max-width:820px){
+  .workspace{margin:0 auto;padding:24px 0 22px;align-items:start}
+  .welcome-panel{height:auto;min-height:0;padding:8px 0 2px}
+  .feature-stack{margin-top:17px}
+  .trust-note{margin-top:12px}
+  .welcome-footer{margin-top:10px}
+}
+@media(max-width:560px){
+  .workspace{padding-top:16px;padding-bottom:16px}
+  .welcome-panel{padding-top:3px}
+}
