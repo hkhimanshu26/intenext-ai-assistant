@@ -372,7 +372,7 @@ function answerFromKnowledge(message, history, knowledge) {
 
   if (includesAny(q, ['recommend', 'recommendation', 'suggest', 'suitable service', 'best service', 'what should i choose', 'what do you suggest', 'solution for my business', 'what would work for me'])) {
     if (!visitorIndustry && !visitorGoals.length) {
-      return 'I can suggest a more relevant combination if you share your business type and the main thing you want to improve—for example, getting more leads, selling online, managing customers or automating operations.\\n\\n' + detailLink('Explore Intenext services', knowledge.website)
+      return 'I can suggest a more relevant combination if you share your business type and the main thing you want to improve—for example, getting more leads, selling online, managing customers or automating operations.\n\n' + detailLink('Explore Intenext services', knowledge.website)
     }
 
     let recommendations = []
@@ -407,7 +407,7 @@ function answerFromKnowledge(message, history, knowledge) {
       'This is an initial recommendation, not a fixed package. The best scope depends on your users, workflow, integrations and budget. Intenext can confirm feasibility, pricing and timelines after discussing the requirement.',
       detailLink('Explore software services', knowledge.official_source_pages.software),
       detailLink('Contact Intenext', contact.contact_page)
-    ].filter(Boolean).join('\\n\\n')
+    ].filter(Boolean).join('\n\n')
   }
 
   const service = findService(q)
