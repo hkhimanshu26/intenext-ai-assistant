@@ -78,7 +78,15 @@ function FormattedAnswer({ content }) {
 }
 
 function App() {
-  const [messages, setMessages] = useState([initialMessage])
+  const [messages, setMessages] = useState(() => {
+    try {
+      const saved = sessionStorage.getItem('intenext-assistant-conversation')
+      const parsed = saved ? JSON.parse(saved) : null
+      return Array.isArray(parsed) && parsed.length ? parsed.slice(-40) : [initialMessage]
+    } catch {
+      return [initialMessage]
+    }
+  })
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -88,6 +96,14 @@ function App() {
   const [enquiry, setEnquiry] = useState({ name: '', email: '', company: '', service: 'Website design and development', details: '', consent: false })
   const chatBodyRef = useRef(null)
   const inputRef = useRef(null)
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('intenext-assistant-conversation', JSON.stringify(messages.slice(-40)))
+    } catch {
+      // Conversation remains available in component state if browser storage is unavailable.
+    }
+  }, [messages])
 
   useEffect(() => {
     if (chatBodyRef.current) chatBodyRef.current.scrollTo({ top: chatBodyRef.current.scrollHeight, behavior: 'smooth' })
