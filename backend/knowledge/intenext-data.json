@@ -1,7 +1,7 @@
 {
   "company": "Intenext Solutions",
   "website": "https://intenext.in/",
-  "knowledge_reviewed_on": "2026-12-02",
+  "knowledge_reviewed_on": "2026-12-03",
   "official_source_pages": {
     "home": "https://intenext.in/",
     "about": "https://intenext.in/about/",
@@ -29,7 +29,11 @@
     "ivr_plans": "https://intenext.in/ivrPlans",
     "toll_free_plans": "https://intenext.in/tollFreePlans",
     "missed_call_plans": "https://intenext.in/missedCallPlans",
-    "transactional_sms": "https://intenext.in/transactionalSmsPlans"
+    "transactional_sms": "https://intenext.in/transactionalSmsPlans",
+    "software_development": "https://intenext.in/software",
+    "industries": "https://intenext.in/clients",
+    "business_development_role": "https://intenext.in/bde",
+    "software": "https://intenext.in/software"
   },
   "company_overview": {
     "description": "Intenext Solutions presents itself as a technology consulting, software development and digital services company. Its About page says the company began in 2013 and describes an end-to-end offering spanning strategic concept development, business analysis, software development and online marketing.",
@@ -977,5 +981,241 @@
       ],
       "caution": "The page labels these as promotional SMS plans while describing transactional SMS use cases in another section. Do not conflate promotional and transactional packages. The page says final price and applicable taxes must be confirmed; verify the exact product, rate units, sender setup and compliance requirements with Intenext."
     }
-  }
+  },
+  "software_development_details": {
+    "overview": "Intenext describes end-to-end software development covering concept, architecture, design, development, deployment, maintenance and scaling. It positions its work for startups building MVPs, enterprises modernising systems and institutions needing tailored platforms.",
+    "service_catalogue": [
+      {
+        "name": "Custom software development",
+        "details": "Software tailored to an organisation's business processes, requirements and objectives."
+      },
+      {
+        "name": "Web application development",
+        "details": "Responsive, secure and performance-oriented web applications."
+      },
+      {
+        "name": "Mobile application development",
+        "details": "Native and cross-platform mobile applications intended to improve user experience and engagement."
+      },
+      {
+        "name": "CRM and ERP development",
+        "details": "Custom CRM and ERP platforms aligned with organisational workflows and goals."
+      },
+      {
+        "name": "UI/UX design",
+        "details": "User-centred interfaces designed for usability, clarity and interaction."
+      },
+      {
+        "name": "Software maintenance and support",
+        "details": "Ongoing maintenance, updates and support for deployed systems."
+      },
+      {
+        "name": "E-commerce platform development",
+        "details": "Online commerce platforms with capabilities such as payment gateway integration and inventory management."
+      },
+      {
+        "name": "API development and integration",
+        "details": "APIs and integrations that allow systems to exchange data and work together."
+      }
+    ],
+    "delivery_lifecycle": [
+      "Requirement discovery and business understanding",
+      "Solution planning and architecture",
+      "User experience and interface design",
+      "Development and integration",
+      "Testing and quality checks",
+      "Deployment and launch",
+      "Maintenance, updates and scaling"
+    ],
+    "engagement_principles": [
+      "Tailor the solution to the client's processes and objectives",
+      "Use clear communication and regular progress updates",
+      "Work iteratively with an agile and transparent approach",
+      "Discuss ongoing support and maintenance according to project scope"
+    ],
+    "suitability": [
+      "Startups developing a minimum viable product",
+      "Businesses replacing manual or disconnected workflows",
+      "Enterprises modernising legacy systems",
+      "Institutions needing tailored digital platforms"
+    ],
+    "important_note": "The website describes service capabilities, not a fixed technology stack, delivery timeline, standard price or guaranteed result. Confirm exact technologies, scope, milestones, hosting, security requirements, support and costs with Intenext.",
+    "source": "https://intenext.in/software"
+  },
+  "industry_solution_details": {
+    "overview": "Intenext's Clients page describes industry groups and example digital solution areas. These examples indicate areas of service capability and should not be represented as proof that every listed product has been delivered to a named client.",
+    "industries": [
+      {
+        "name": "Government and public sector",
+        "needs": [
+          "E-governance platforms",
+          "Digital automation",
+          "Public service portals",
+          "Workflow and administrative systems"
+        ]
+      },
+      {
+        "name": "Education",
+        "needs": [
+          "School ERP systems",
+          "E-learning platforms",
+          "Institutional mobile applications",
+          "Education administration"
+        ]
+      },
+      {
+        "name": "Healthcare",
+        "needs": [
+          "Hospital management systems",
+          "Telemedicine applications",
+          "Health portals",
+          "Digital health-service administration"
+        ]
+      },
+      {
+        "name": "Retail and e-commerce",
+        "needs": [
+          "Online stores",
+          "Point-of-sale systems",
+          "Customer engagement tools",
+          "E-commerce platforms"
+        ]
+      },
+      {
+        "name": "Political and campaigning",
+        "needs": [
+          "Election campaign automation",
+          "IVR services",
+          "Targeted outreach tools",
+          "Voter engagement support"
+        ]
+      },
+      {
+        "name": "Corporate and MSMEs",
+        "needs": [
+          "Business websites",
+          "Branding",
+          "Digital marketing campaigns",
+          "Custom enterprise software"
+        ]
+      }
+    ],
+    "qualification_questions": [
+      "What type of organisation do you represent?",
+      "What process or customer problem should the solution address?",
+      "Who will use the platform: customers, employees, administrators or citizens?",
+      "Do you need a website, mobile app, internal software or an integrated platform?",
+      "Are there existing systems or data that must be integrated?"
+    ],
+    "important_note": "Industry examples are published on the Clients page as areas served or solution categories. Do not invent named customer projects, implementation outcomes or client references.",
+    "source": "https://intenext.in/clients"
+  },
+  "business_development_role": {
+    "title": "Business Development Executive",
+    "location": "Patna, Bihar",
+    "employment_type": "Full-time",
+    "overview": "The published role focuses on identifying business opportunities, developing client relationships, understanding customer requirements, presenting suitable solutions and supporting business growth.",
+    "responsibilities": [
+      "Research and identify potential clients and business opportunities",
+      "Build and maintain professional client relationships",
+      "Understand customer needs and coordinate suitable service discussions",
+      "Present Intenext services and support sales conversations",
+      "Collaborate with sales and marketing teams",
+      "Contribute to assigned business development objectives"
+    ],
+    "skills_and_requirements": [
+      "Strong communication and interpersonal skills",
+      "Negotiation and relationship-building ability",
+      "Proactive and goal-oriented mindset",
+      "Bachelor's degree in Business Administration, Marketing or a related field as listed on the role page",
+      "Experience in business development, sales or a related role as listed on the role page",
+      "Familiarity with CRM software is an advantage",
+      "Willingness to travel as required"
+    ],
+    "important_note": "The role page describes a Business Development Executive position, but its current vacancy status may change. Ask visitors to check the live careers page before applying.",
+    "source": "https://intenext.in/bde"
+  },
+  "audience_guidance": [
+    {
+      "audience": "Startup founder",
+      "guidance": "Ask about the idea, target users, core workflow and launch goals; then explain relevant options such as an MVP, website, mobile app or custom software without assuming budget or scope."
+    },
+    {
+      "audience": "Small or medium business",
+      "guidance": "Explore its current website, customer acquisition, sales workflow and operational pain points; relevant areas may include web development, digital marketing, CRM/ERP and automation."
+    },
+    {
+      "audience": "Government or public institution",
+      "guidance": "Clarify department, users, administrative process, citizen-facing requirements, reporting and integrations; then explain relevant e-governance solution areas."
+    },
+    {
+      "audience": "Student or job seeker",
+      "guidance": "Clarify whether the person wants training, an internship or a job; keep course details and vacancies subject to current confirmation on official pages."
+    },
+    {
+      "audience": "Existing organisation seeking growth",
+      "guidance": "Ask what is already in place, what is not working and what outcome is desired before suggesting a service or combination of services."
+    }
+  ],
+  "conversation_faqs": [
+    {
+      "q": "What does Intenext do?",
+      "a": "Intenext describes itself as a technology consulting, software development and digital services company. Its published areas include website and software development, digital marketing, UI/UX, mobile apps, IVR, election campaigning, automation, e-governance and e-commerce.",
+      "source": "https://intenext.in/about/"
+    },
+    {
+      "q": "Can Intenext build custom software?",
+      "a": "Yes. Its software page describes custom software, web applications, mobile applications, CRM and ERP, e-commerce platforms, API integration, UI/UX and maintenance/support. Exact scope should be discussed with the team.",
+      "source": "https://intenext.in/software"
+    },
+    {
+      "q": "Does Intenext provide CRM or ERP development?",
+      "a": "The software page lists custom CRM and ERP development tailored to an organisation's processes and goals. The exact modules, integrations and deployment requirements need project scoping.",
+      "source": "https://intenext.in/software"
+    },
+    {
+      "q": "Does Intenext work with startups?",
+      "a": "The software page specifically describes support for startups developing an MVP, alongside enterprises modernising legacy systems and institutions seeking tailored platforms.",
+      "source": "https://intenext.in/software"
+    },
+    {
+      "q": "Which industries does Intenext serve?",
+      "a": "The Clients page lists government and public sector, education, healthcare, retail and e-commerce, political and campaigning, and corporate and MSMEs. It gives examples of digital solution areas for these sectors.",
+      "source": "https://intenext.in/clients"
+    },
+    {
+      "q": "Can a solution be customised?",
+      "a": "Intenext describes tailored software and digital solutions. The team needs to understand the organisation's workflows, users, integrations and scope before confirming a proposed solution.",
+      "source": "https://intenext.in/software"
+    },
+    {
+      "q": "Does Intenext provide support after launch?",
+      "a": "The software page lists software maintenance and support, including ongoing maintenance and updates. The specific support arrangement should be confirmed in the project agreement.",
+      "source": "https://intenext.in/software"
+    },
+    {
+      "q": "Where is Intenext located?",
+      "a": "The published contact details list its office in Raja Bazar, Patna, Bihar, India. Visitors can use the official contact page for directions and current contact information.",
+      "source": "https://intenext.in/Contact"
+    },
+    {
+      "q": "How can I request a quotation?",
+      "a": "Share the type of solution, goals, required features, users and any existing systems. Intenext can then discuss scope and prepare a project-specific quotation through its contact page.",
+      "source": "https://intenext.in/Contact"
+    }
+  ],
+  "chatbot_response_guidelines": [
+    "Answer the user's actual question first, then add only the most useful supporting detail.",
+    "Use a clear structure: short direct answer, relevant details, caveats where needed, and one useful next step.",
+    "For comparisons, compare the same dimensions across options and state when a detail is not published.",
+    "For recommendations, ask a concise clarifying question if business context is essential; otherwise offer conditional guidance rather than asserting one solution is best.",
+    "For project enquiries, help the visitor describe goals, users, key features, integrations, timeline and constraints. Do not promise a price or delivery date.",
+    "Use conversational context for short follow-ups such as 'more', 'compare them', 'what about price', 'how to apply' and 'tell me details'. Resolve the topic from recent conversation turns.",
+    "If the user asks an ambiguous question, ask one focused clarifying question instead of returning a long generic list.",
+    "When several services may fit, explain how they relate and distinguish core service from optional integration.",
+    "Never claim the chatbot has submitted an enquiry, booked a meeting, applied for a job or contacted staff. The current enquiry form only prepares an email draft for the visitor to send.",
+    "Use official source links when available. Do not say information is verified live unless a live check was actually performed.",
+    "Do not expose internal knowledge-base structure or mention matching rules to visitors.",
+    "Keep answers concise by default; expand when the visitor asks for details, steps, a comparison or a complete list."
+  ]
 }
